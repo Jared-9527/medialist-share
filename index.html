@@ -101,7 +101,7 @@ h2.sec{font-family:"Noto Serif TC",serif}
 }
 nav button.on,.chip.on,#viewResults,.gold,#soundBtn,.ovSound{color:#000!important;-webkit-text-fill-color:#000!important;text-align:center!important}
 #viewResults{display:block;text-align:center!important}
-</style></head><body><!-- v20261226-inline-black-gold -->
+</style></head><body><!-- v20261226-gate-fix -->
 <div id="soundGate"><div class="box"><h2>部分內容會有聲音</h2><p>點開封面時，部分電影預告與動畫 OP 會自動播放。開啟聲音，體驗最完整；之後隨時能從右上角的喇叭靜音。</p><button class="gold" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="gate(true)">開啟聲音</button> <button class="btn" onclick="gate(false)">靜音瀏覽</button></div></div>
 <header>
 <div class="brand"><h1>Jared 影視記錄分享</h1><p id="subtitle">已看完 113 部・觀看中 5 部・SSS 神作 14 部</p></div>
@@ -183,7 +183,7 @@ function card(t){let date=t.finishDate||t.premiere||'';
  <h3>${esc(t.title)}${t.season&&t.season!=='-'?` <small style="color:var(--muted)">S${esc(t.season)}</small>`:''}</h3>
  <span class="metaPill">${esc(t.category)}${date?`・${esc(date)}`:''}</span></article>`}
 function toggleView(){let l=$('#grid').classList.toggle('list');$('#viewBtn').textContent=l?'格狀':'清單'}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');['wall','review','sss','stats'].forEach(x=>$('#tab-'+x).hidden=x!==b.dataset.tab});paintGold()});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');['wall','review','sss','stats'].forEach(x=>$('#tab-'+x).hidden=x!==b.dataset.tab);paintGold()});
 let audioEl=null;
 let curDetail=null,chorusPlaying=true;
 function stageHTML(t){let start=t.opChorusStart!=null?t.opChorusStart:0;
