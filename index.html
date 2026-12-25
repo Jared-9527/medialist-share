@@ -37,7 +37,7 @@ select{background:var(--chip);color:var(--text);border:none;border-radius:999px;
 .card{cursor:pointer;position:relative;background:transparent}
 .poster{position:relative;border-radius:12px;overflow:hidden}
 .card img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;border-radius:12px}
-.badge{position:absolute;top:8px;background:rgba(10,10,10,.72);color:#fff;border-radius:7px;padding:2px 8px;font-size:13px;font-weight:900;backdrop-filter:blur(4px)}
+.badge{position:absolute;top:8px;z-index:5;pointer-events:none;background:rgba(10,10,10,.72);color:#fff;border-radius:7px;padding:2px 8px;font-size:13px;font-weight:900;backdrop-filter:blur(4px)}
 .badge.rate{left:8px;color:var(--gold2)}
 .badge.imdb{right:8px;color:var(--gold2);font-size:12px}
 .card h3{margin:10px 2px 7px;font-size:16px;line-height:1.35}
