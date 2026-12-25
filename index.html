@@ -101,13 +101,13 @@ h2.sec{font-family:"Noto Serif TC",serif}
 }
 nav button.on,.chip.on,#viewResults,.gold,#soundBtn,.ovSound{color:#000!important;-webkit-text-fill-color:#000!important;text-align:center!important}
 #viewResults{display:block;text-align:center!important}
-</style></head><body><!-- v20261226-black-gold-text -->
-<div id="soundGate"><div class="box"><h2>部分內容會有聲音</h2><p>點開封面時，部分電影預告與動畫 OP 會自動播放。開啟聲音，體驗最完整；之後隨時能從右上角的喇叭靜音。</p><button class="gold" onclick="gate(true)">開啟聲音</button> <button class="btn" onclick="gate(false)">靜音瀏覽</button></div></div>
+</style></head><body><!-- v20261226-inline-black-gold -->
+<div id="soundGate"><div class="box"><h2>部分內容會有聲音</h2><p>點開封面時，部分電影預告與動畫 OP 會自動播放。開啟聲音，體驗最完整；之後隨時能從右上角的喇叭靜音。</p><button class="gold" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="gate(true)">開啟聲音</button> <button class="btn" onclick="gate(false)">靜音瀏覽</button></div></div>
 <header>
 <div class="brand"><h1>Jared 影視記錄分享</h1><p id="subtitle">已看完 113 部・觀看中 5 部・SSS 神作 14 部</p></div>
-<nav><button data-tab="wall" class="on">海報牆</button><button data-tab="review">回顧</button><button data-tab="sss">SSS 殿堂</button><button data-tab="stats">統計</button></nav>
+<nav><button data-tab="wall" class="on" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center">海報牆</button><button data-tab="review">回顧</button><button data-tab="sss">SSS 殿堂</button><button data-tab="stats">統計</button></nav>
 <div class="search"><input id="q" placeholder="搜尋作品、標籤、演員、簡評…"></div>
-<button id="soundBtn" onclick="toggleSound()" title="聲音開關">🔊</button>
+<button id="soundBtn" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="toggleSound()" title="聲音開關">🔊</button>
 </header>
 <main>
 <section id="tab-wall">
@@ -115,7 +115,7 @@ nav button.on,.chip.on,#viewResults,.gold,#soundBtn,.ovSound{color:#000!importan
 <div class="widthCtl"><span>卡片寬度</span><input type="range" min="160" max="340" value="190" oninput="setCW(this.value)"><span id="cwVal">190px</span><button class="pillBtn" onclick="toggleView()" id="viewBtn">清單</button></div></div>
 <div id="filters"><div id="filterRows"></div>
 <div class="frow" id="activeChips"></div>
-<button id="viewResults" onclick="toggleFilters(true)">看結果（140 部）</button></div>
+<button id="viewResults" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center!important;display:block;width:100%" onclick="toggleFilters(true)">看結果（140 部）</button></div>
 <div id="resultCount"></div>
 <div id="grid"></div></section>
 <section id="tab-review" hidden></section><section id="tab-sss" hidden></section><section id="tab-stats" hidden></section>
@@ -142,7 +142,7 @@ function init(){
  let html='';
  [['rating','個人評分','全部評分',['SSS','SS','S','A+','A','B','C-','']],['category','類別','全部類別'],['status','狀態','全部狀態']].forEach(([k,label,allLabel,order])=>{
   let c=counts(k),keys=order?order.filter(x=>x===''||c[x]):Object.keys(c).sort((a,b)=>c[b]-c[a]);
-  html+=`<div class="frow"><span class="flabel">${label}</span><button class="chip on" data-all="${k}">${allLabel}</button>`+keys.map(v=>`<button class="chip" data-k="${k}" data-v="${esc(v)}">${esc(v||'未評分')}</button>`).join('')+'</div>';
+  html+=`<div class="frow"><span class="flabel">${label}</span><button class="chip on" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" data-all="${k}">${allLabel}</button>`+keys.map(v=>`<button class="chip" data-k="${k}" data-v="${esc(v)}">${esc(v||'未評分')}</button>`).join('')+'</div>';
   if(k==='category'){let tc=counts('tags');
    html+=`<div class="frow"><span class="flabel">標籤</span><select id="tagSel"><option value="">全部標籤</option>`+Object.keys(tc).sort((a,b)=>tc[b]-tc[a]).map(v=>`<option value="${esc(v)}">${esc(v)} ${tc[v]}</option>`).join('')+'</select></div>'}
  });
@@ -156,10 +156,12 @@ function init(){
  Object.keys(counts('platforms')).sort().forEach(p=>$('#platform').innerHTML+=`<option>${esc(p)}</option>`);
  $('#tagSel').onchange=e=>{tagFilter=e.target.value;render()};
  ['q','year','platform','sort'].forEach(id=>$('#'+id).oninput=render);
- render();review();sss();stats();
+ render();review();sss();stats();paintGold();
 }
+function paintGold(){document.querySelectorAll('nav button.on,.chip.on,#viewResults,.gold,#soundBtn,.ovSound').forEach(e=>{e.style.setProperty('color','#000','important');e.style.setProperty('-webkit-text-fill-color','#000','important');e.style.setProperty('text-align','center','important')});
+document.querySelectorAll('nav button:not(.on),.chip:not(.on)').forEach(e=>{e.style.removeProperty('color');e.style.removeProperty('-webkit-text-fill-color')})}
 function syncChips(){document.querySelectorAll('.chip[data-k]').forEach(b=>b.classList.toggle('on',filters[b.dataset.k].has(b.dataset.v)));
- document.querySelectorAll('.chip[data-all]').forEach(b=>b.classList.toggle('on',filters[b.dataset.all].size===0))}
+ document.querySelectorAll('.chip[data-all]').forEach(b=>b.classList.toggle('on',filters[b.dataset.all].size===0));paintGold()}
 const rank={SSS:7,SS:6,S:5,'A+':4,A:3,B:2,'C-':1,'':0};
 function filtered(){let q=$('#q').value.toLowerCase();
  return T.filter(t=>(!filters.rating.size||filters.rating.has(t.rating))&&(!filters.category.size||filters.category.has(t.category))&&(!filters.status.size||filters.status.has(t.status))&&(!tagFilter||t.tags.includes(tagFilter))&&(!$('#year').value||(t.premiere||'').startsWith($('#year').value))&&(!$('#platform').value||t.platforms.includes($('#platform').value))&&(!q||JSON.stringify(t).toLowerCase().includes(q)))}
@@ -167,10 +169,10 @@ function render(){let list=filtered(),s=$('#sort').value;
  list.sort((a,b)=>s==='rating'?rank[b.rating]-rank[a.rating]:s==='imdb'?(b.imdbRating||0)-(a.imdbRating||0):s==='premiere'?(b.premiere||'').localeCompare(a.premiere||''):(b.finishDate||'').localeCompare(a.finishDate||''));
  $('#resultCount').textContent=list.length===T.length?'':`找到 ${list.length} 部（全部共 ${T.length} 部）`;
  $('#viewResults').textContent=`看結果（${list.length} 部）`;
- let act=[];Object.entries(filters).forEach(([k,set])=>set.forEach(v=>act.push(`<button class="chip on" onclick="removeFilter('${k}','${esc(v)}')">${esc(v||'未評分')} ✕</button>`)));
- if(tagFilter)act.push(`<button class="chip on" onclick="removeTag()">${esc(tagFilter)} ✕</button>`);
+ let act=[];Object.entries(filters).forEach(([k,set])=>set.forEach(v=>act.push(`<button class="chip on" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="removeFilter('${k}','${esc(v)}')">${esc(v||'未評分')} ✕</button>`)));
+ if(tagFilter)act.push(`<button class="chip on" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="removeTag()">${esc(tagFilter)} ✕</button>`);
  $('#activeChips').innerHTML=act.join('')+(act.length?'<button class="chip" onclick="clearFilters()">清除全部篩選</button>':'');
- $('#grid').innerHTML=list.map(card).join('')||'<p>沒有符合的作品</p>'}
+ $('#grid').innerHTML=list.map(card).join('')||'<p>沒有符合的作品</p>';paintGold()}
 function removeFilter(k,v){filters[k].delete(v);syncChips();render()}
 function removeTag(){tagFilter='';$('#tagSel').value='';render()}
 function clearFilters(){Object.values(filters).forEach(s=>s.clear());tagFilter='';$('#tagSel').value='';syncChips();render()}
@@ -181,14 +183,14 @@ function card(t){let date=t.finishDate||t.premiere||'';
  <h3>${esc(t.title)}${t.season&&t.season!=='-'?` <small style="color:var(--muted)">S${esc(t.season)}</small>`:''}</h3>
  <span class="metaPill">${esc(t.category)}${date?`・${esc(date)}`:''}</span></article>`}
 function toggleView(){let l=$('#grid').classList.toggle('list');$('#viewBtn').textContent=l?'格狀':'清單'}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');['wall','review','sss','stats'].forEach(x=>$('#tab-'+x).hidden=x!==b.dataset.tab)});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');['wall','review','sss','stats'].forEach(x=>$('#tab-'+x).hidden=x!==b.dataset.tab});paintGold()});
 let audioEl=null;
 let curDetail=null,chorusPlaying=true;
 function stageHTML(t){let start=t.opChorusStart!=null?t.opChorusStart:0;
  let inner=t.videoId?`<iframe id="ytFrame" src="https://www.youtube-nocookie.com/embed/${t.videoId}?autoplay=1&mute=${sound?0:1}&start=${Math.floor(start)}&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`:`<img src="${t.coverLarge}">`;
  return `<div class="stage">${inner}
  ${t.imdbRating?`<span class="ov ovImdb">IMDb ${t.imdbRating}</span>`:''}
- <button class="ov ovSound" onclick="detailSound()">${sound?'🔊 聲音開':'🔊 點我開聲音'}</button>
+ <button class="ov ovSound" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="detailSound()">${sound?'🔊 聲音開':'🔊 點我開聲音'}</button>
  <div class="ov ovTopR"><button class="ovPill" onclick="seekVideo(${t.id},0)">↺ 從頭播</button>${t.videoId?`<a class="ovPill" target="_blank" href="https://www.youtube.com/watch?v=${t.videoId}">YouTube ↗</a>`:''}</div>
  ${t.videoKind?`<span class="ov ovKind">${esc(t.videoKind)}</span>`:''}
  ${t.opChorusStart!=null?`<button class="ov ovChorus" id="chorusBtn" onclick="toggleChorus()">♪ 副歌播放中・點我暫停</button>`:''}
