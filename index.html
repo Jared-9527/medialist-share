@@ -89,7 +89,7 @@ function card(t){return `<article class="card" onclick="openDetail(${t.id})"><im
 function toggleView(){$('#grid').classList.toggle('list')}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');['wall','review','sss','stats'].forEach(x=>$('#tab-'+x).hidden=x!==b.dataset.tab)});
 let audioEl=null;
-function openDetail(id){let t=T.find(x=>x.id===id),start=t.videoKind==='OP'?(t.opChorusStart??46):0;
+function openDetail(id){let t=T.find(x=>x.id===id),start=t.opChorusStart!=null?t.opChorusStart:0;
  let stage='';
  if(t.videoId)stage=`<div class="stage"><iframe src="https://www.youtube-nocookie.com/embed/${t.videoId}?autoplay=1&mute=${sound?0:1}&start=${Math.floor(start)}&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
  <p><button class="btn" onclick="seekVideo(${t.id},0)">從頭播</button> ${t.opChorusStart?`<button class="btn" onclick="seekVideo(${t.id},${t.opChorusStart})">跳到副歌</button>`:''} <a class="btn" target="_blank" href="https://www.youtube.com/watch?v=${t.videoId}">在 YouTube 開啟</a></p>`;
@@ -105,6 +105,8 @@ function openDetail(id){let t=T.find(x=>x.id===id),start=t.videoKind==='OP'?(t.o
 function seekVideo(id,sec){let t=T.find(x=>x.id===id);document.querySelector('#stageBox iframe').src=`https://www.youtube-nocookie.com/embed/${t.videoId}?autoplay=1&mute=${sound?0:1}&start=${Math.floor(sec)}&rel=0`}
 function closeDetail(){if(audioEl){audioEl.pause();audioEl=null}$('#detail').innerHTML='';$('#dlg').close()}
 $('#dlg').addEventListener('close',()=>{if(audioEl)audioEl.pause()});
+$('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))closeDetail()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#dlg').open)closeDetail()});
 function review(){let mins=0,skipped=0;T.forEach(t=>{let e=parseFloat(t.episodes);if(t.category==='電影'||t.category==='動畫電影')mins+=t.episodeMinutes;else if(e>0)mins+=e*t.episodeMinutes;else skipped++});
  let groups={};T.forEach(t=>{let k=t.finishDate?t.finishDate.slice(0,7):'不可考';(groups[k]=groups[k]||[]).push(t)});
  $('#tab-review').innerHTML=`<h2>回顧</h2><p>共 ${T.length} 部・總觀看時數估算約 ${Math.round(mins/60)} 小時（${skipped} 部因集數空白／未開始未計入）</p>`+
