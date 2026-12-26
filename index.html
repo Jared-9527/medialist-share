@@ -831,7 +831,7 @@ function showArea(a,s){
  if(filmArea&&!(function(){try{return sessionStorage.gateDone}catch(e){return 1}})())$('#soundGate').style.display='flex';
  if(!filmArea)$('#soundGate').style.display='none';
  try{history.replaceState(null,'','#'+a+'/'+sub[a])}catch(e){}
- if(!filmArea&&prevArea!=='game')animateGameHud();
+ if(!filmArea)animateGameHud();
  paintGold();window.scrollTo({top:0});
 }
 document.querySelectorAll('.bigTabs button').forEach(b=>b.onclick=()=>showArea(b.dataset.area));
@@ -848,7 +848,7 @@ const gTotalH=Math.round(G.reduce((s,g)=>s+g.playtimeMinutes,0)/60);
 const gPlayed=G.filter(g=>g.playtimeMinutes>0),gFull=G.filter(g=>g.achievementsTotal&&g.achievementsUnlocked===g.achievementsTotal);
 gameSubtitle=`${G.length} 款遊戲・${gTotalH.toLocaleString()} 小時・已玩 ${gPlayed.length} 款`;
 $('#hudGames').textContent=G.length;$('#hudHours').textContent=gTotalH.toLocaleString();$('#hudPlayed').textContent=gPlayed.length;
-/* 遊戲 HUD 數字跳動：進遊戲區從 0 快速增加、接近目標變慢（easeOutQuart） */
+/* 遊戲 HUD 數字跳動：每次切換（大標籤／子分頁）都從 0 快速增加、接近目標變慢（easeOutQuart） */
 let hudRaf=0;
 function animateGameHud(){
  const items=[['hudGames',G.length],['hudHours',gTotalH],['hudPlayed',gPlayed.length]];
