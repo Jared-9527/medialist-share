@@ -42,6 +42,7 @@ select{background:var(--chip);color:var(--text);border:none;border-radius:999px;
 .badge.imdb{right:8px;color:var(--gold2);font-size:12px}
 .card h3{margin:10px 2px 7px;font-size:16px;line-height:1.35}
 .metaPill{display:inline-block;background:var(--chip);color:#cfc9ba;border-radius:999px;padding:4px 11px;font-size:12.5px;margin:0 4px 4px 0}
+.cardReview{margin:8px 2px 0;font-size:13.5px;line-height:1.55;color:var(--muted);text-align:left}
 body.light .metaPill{color:#5a4f38}
 .hover{position:absolute;inset:auto 0 0 0;background:rgba(0,0,0,.85);color:#fff;padding:12px;opacity:0;transition:.2s;font-size:13px;border-radius:0 0 12px 12px}
 .poster:hover .hover{opacity:1}
@@ -84,7 +85,7 @@ h2.sec{font-family:"Noto Serif TC",serif}
  nav{order:3;width:100%;justify-content:space-between}nav button{padding:7px 12px;font-size:14px}
  .search{flex:1}.widthCtl{display:none}main{padding:10px 10px 40px}
  #grid{grid-template-columns:repeat(3,1fr);gap:16px 8px}.card h3{font-size:13px}.metaPill{font-size:11px;padding:3px 8px}
- .badge{font-size:11px;padding:1px 6px}.badge.imdb{font-size:10px}
+ .badge{font-size:11px;padding:1px 6px}.badge.imdb{font-size:10px}.cardReview{font-size:11.5px;margin-top:6px}
  #tagSel{min-width:200px}.flabel{min-width:60px;font-size:14px}
  dialog{width:100vw;max-width:none;height:auto;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;margin:auto auto 0}
  .detail{display:flex;flex-direction:column;height:auto;min-height:0}
@@ -177,12 +178,12 @@ function render(){let list=filtered(),s=$('#sort').value;
 function removeFilter(k,v){filters[k].delete(v);syncChips();render()}
 function removeTag(){tagFilter='';$('#tagSel').value='';render()}
 function clearFilters(){Object.values(filters).forEach(s=>s.clear());tagFilter='';$('#tagSel').value='';$('#year').value='';$('#platform').value='';$('#q').value='';syncChips();render()}
-function card(t){let date=t.finishDate||t.premiere||'';
+function card(t){let date=t.finishDate||'不可考';
  return `<article class="card" onclick="openDetail(${t.id})"><div class="poster"><img loading="lazy" src="${t.coverThumb}" alt="${esc(t.title)}">
  ${t.rating?`<span class="badge rate">${esc(t.rating)}</span>`:''}<span class="badge imdb">IMDb ${t.imdbRating??'—'}</span>
  <div class="hover">${esc(t.category)}・${esc(t.status)}<br>${esc(t.platforms.join('、'))}<br>${esc(t.review)}<br>看完 ${esc(t.finishDate||'不可考')}</div></div>
  <h3>${esc(t.title)}${t.season&&t.season!=='-'?` <small style="color:var(--muted)">S${esc(t.season)}</small>`:''}</h3>
- <span class="metaPill">${esc(t.category)}${date?`・${esc(date)}`:''}</span></article>`}
+ <span class="metaPill">${esc(t.category)}・${esc(date)}</span>${t.review?`<p class="cardReview">「${esc(t.review)}」</p>`:''}</article>`}
 function toggleView(){let l=$('#grid').classList.toggle('list');$('#viewBtn').textContent=l?'格狀':'清單'}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');['wall','review','sss','stats'].forEach(x=>$('#tab-'+x).hidden=x!==b.dataset.tab);paintGold()});
 let audioEl=null;
@@ -230,7 +231,7 @@ function review(){let mins=0,skipped=0;T.forEach(t=>{let e=parseFloat(t.episodes
  let groups={};T.forEach(t=>{let d=dateKey(t.finishDate),k=d?Math.floor(d/10000)+'/'+String(Math.floor(d/100)%100).padStart(2,'0'):'不可考';(groups[k]=groups[k]||[]).push(t)});
  $('#tab-review').innerHTML=`<h2 class="sec">回顧</h2><p>共 ${T.length} 部・總觀看時數估算約 ${Math.round(mins/60)} 小時（${skipped} 部因集數空白／未開始未計入）</p>`+
  Object.keys(groups).sort((a,b)=>a==='不可考'?1:b==='不可考'?-1:b.localeCompare(a)).map(k=>`<h3>${k}（${groups[k].length} 部）</h3><div class="sss">${groups[k].sort((a,b)=>dateKey(b.finishDate)-dateKey(a.finishDate)).map(card).join('')}</div>`).join('')}
-function sss(){$('#tab-sss').innerHTML='<h2 class="sec">SSS 殿堂</h2><div class="sss">'+T.filter(t=>t.rating==='SSS').map(t=>`<div>${card(t)}<blockquote>${esc(t.review)}</blockquote></div>`).join('')+'</div><h2 class="sec">SS</h2><div class="sss">'+T.filter(t=>t.rating==='SS').map(card).join('')+'</div>'}
+function sss(){$('#tab-sss').innerHTML='<h2 class="sec">SSS 殿堂</h2><div class="sss">'+T.filter(t=>t.rating==='SSS').map(card).join('')+'</div><h2 class="sec">SS</h2><div class="sss">'+T.filter(t=>t.rating==='SS').map(card).join('')+'</div>'}
 function stats(){let html='<h2 class="sec">統計</h2><div class="cols">';
  [['category','類別'],['rating','評分'],['status','狀態'],['platforms','平台'],['tags','標籤']].forEach(([k,label])=>{let c=counts(k),max=Math.max(...Object.values(c));
   html+=`<div><h3>${label}</h3>`+Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([v,n])=>`<div class="bar" onclick="statJump('${k}','${esc(v)}')"><span style="width:110px">${esc(v)||'未評分'}</span><i style="width:${n/max*55}%"></i>${n}</div>`).join('')+'</div>'});
