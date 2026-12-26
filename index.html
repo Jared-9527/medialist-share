@@ -745,7 +745,6 @@ body.light.gameArea .gSpecRow{border-bottom-color:rgba(20,30,50,.13)}
 </section>
 <section id="tab-gannual" hidden>
 <section class="gHero"><div class="bg" id="heroBg"></div><div class="veil"></div><div class="in">
-<h2>我的遊戲庫</h2><p>不評分，只看年份與時數——玩過的都在這裡。</p>
 <div class="gStats" id="gStats"></div></div></section>
 <h2 class="sec">Steam 年度回顧</h2><p class="secSub">2022–2026 每年玩了什麼，前三名點封面看詳情</p>
 <section class="gReplays" id="replays"></section>
@@ -851,27 +850,29 @@ $('#hudGames').textContent=G.length;$('#hudHours').textContent=gTotalH.toLocaleS
 /* 遊戲 HUD 數字跳動：每次切換（大標籤／子分頁）都從 0 快速增加、接近目標變慢（easeOutQuart） */
 let hudRaf=0;
 function animateGameHud(){
- const items=[['hudGames',G.length],['hudHours',gTotalH],['hudPlayed',gPlayed.length]];
+ const items=[['hudGames',G.length],['hudHours',gTotalH],['hudPlayed',gPlayed.length]].map(([id,v])=>[$('#'+id),v])
+  .concat([...document.querySelectorAll('#gStats b')].map(el=>[el,+el.dataset.v]));
  cancelAnimationFrame(hudRaf);
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){items.forEach(([id,v])=>$('#'+id).textContent=v.toLocaleString());return}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){items.forEach(([el,v])=>el.textContent=v.toLocaleString());return}
  const dur=1500,t0=performance.now();
- items.forEach(([id])=>$('#'+id).textContent='0');
+ items.forEach(([el])=>el.textContent='0');
  function frame(now){
   let done=true;
-  items.forEach(([id,target],i)=>{
-   let p=Math.min(1,Math.max(0,(now-t0-i*90)/dur));
+  items.forEach(([el,target],i)=>{
+   let p=Math.min(1,Math.max(0,(now-t0-(i%6)*90)/dur));
    if(p<1)done=false;
    let e=1-Math.pow(1-p,4);
-   $('#'+id).textContent=Math.round(target*e).toLocaleString();
+   el.textContent=Math.round(target*e).toLocaleString();
   });
   if(!done)hudRaf=requestAnimationFrame(frame);
-  else items.forEach(([id,v])=>$('#'+id).textContent=v.toLocaleString());
+  else items.forEach(([el,v])=>el.textContent=v.toLocaleString());
  }
  hudRaf=requestAnimationFrame(frame);
 }
 const top5=[...G].sort((a,b)=>b.playtimeMinutes-a.playtimeMinutes).slice(0,5);
 $('#heroBg').innerHTML=top5.map(g=>`<img src="${gCover(g)}" alt="">`).join('');
-$('#gStats').innerHTML=[[G.length,'GAMES'],[gTotalH.toLocaleString(),'HRS PLAYED'],[gPlayed.length,'PLAYED'],[G.length-gPlayed.length,'UNPLAYED'],[G.reduce((s,g)=>s+(g.achievementsUnlocked||0),0).toLocaleString(),'ACHIEVEMENTS'],[gFull.length,'PLATINUM']].map(x=>`<div class="gStat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+const gStatVals=[G.length,gTotalH,gPlayed.length,G.length-gPlayed.length,G.reduce((s,g)=>s+(g.achievementsUnlocked||0),0),gFull.length];
+$('#gStats').innerHTML=gStatVals.map((v,i)=>`<div class="gStat"><b data-v="${v}">${v.toLocaleString()}</b><span>${['GAMES','HRS PLAYED','PLAYED','UNPLAYED','ACHIEVEMENTS','PLATINUM'][i]}</span></div>`).join('');
 const EXTRA={'MIMESIS':2827200,'Soulmask':2646460,'Realm of the Mad God Exalt':200210};
 $('#replays').innerHTML=[...R].sort((a,b)=>b.year-a.year).map(r=>{
  const tops=(r.top||[]).map((t,i)=>{const nm=t[0],g=byName(nm),h=t[1];
