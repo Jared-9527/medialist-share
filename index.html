@@ -173,7 +173,7 @@ body.light .gStat,body.light .gReplay,body.light .recentCard,body.light .gBox{ba
 .recentYear .y{font-family:"Noto Serif TC",serif;font-size:40px;font-weight:900}
 .recentYear span{color:var(--muted)}
 .recentList{display:grid;grid-template-columns:repeat(auto-fill,minmax(430px,1fr));gap:14px;margin-top:14px}
-.recentCard{position:relative;display:flex;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;overflow:hidden;text-align:left;color:inherit;font-family:inherit;width:100%}
+.recentCard{content-visibility:auto;contain-intrinsic-size:auto 160px;position:relative;display:flex;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;overflow:hidden;text-align:left;color:inherit;font-family:inherit;width:100%}
 .recentCard .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.16;filter:blur(2px)}
 .recentCard>img{position:relative;width:92px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;flex:none}
 .recentCard .rc{position:relative;min-width:0}
@@ -210,6 +210,27 @@ html.locked,body.locked{overflow:hidden;overscroll-behavior:none}
  .subTabs{order:4}
  .search{order:5;flex-basis:100%}
 }
+
+/* 遊戲類型：彩色標籤勾選（弟弟版樣式） */
+.gGenreWrap{position:relative}
+#gGenreBtn{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:15px;font-family:inherit;cursor:pointer;font-weight:700}
+#gGenreBtn.on{border-color:var(--gold);color:var(--gold)}
+.gGenrePanel{position:absolute;top:calc(100% + 8px);left:0;z-index:20;width:min(92vw,440px);background:#12172a;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+body.light .gGenrePanel{background:#fffaf0}
+.gGenrePanel .andRow{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);cursor:pointer;font-size:16px}
+.gGenreGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;padding:16px 0}
+.gGenreItem{display:flex;align-items:center;gap:10px;cursor:pointer}
+.gGenreItem input,.gGenrePanel .andRow input{width:22px;height:22px;flex:none;accent-color:var(--gold);cursor:pointer}
+.gTagPill{display:inline-block;border-radius:999px;padding:4px 14px;font-weight:900;font-size:15px;white-space:nowrap}
+#gGenreClear{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:9px 20px;font-size:15px;font-family:inherit;cursor:pointer}
+@media(max-width:1023px){.gGenrePanel{left:auto;right:0}}
+/* 影視詳情手機：劇名與內容同邊距對齊 */
+@media(max-width:1023px){
+ .detail h2{margin:18px 16px 4px}
+ .detail .seasonLine,.detail .reviewLine,.detail .platformLine,.detail .tagRow,.detail .infoGrid,.detail .notes,.detail .actorsLine{margin-left:16px;margin-right:16px}
+ .detail .reviewLine{margin-top:14px;margin-bottom:14px}
+ .closeBtn{position:fixed;top:14px;right:14px;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+}
 </style></head><body><!-- v20261226-gate-fix -->
 <div id="soundGate" style="display:none"><div class="box"><div class="spk">🔊</div><h2>部分內容會有聲音</h2><p>點開封面時，部分電影預告與動畫 OP 會自動播放。開啟聲音，體驗最完整；之後隨時能從右上角的喇叭靜音。</p><button class="gold" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="gate(true)">開啟聲音</button><button class="mute" onclick="gate(false)">靜音瀏覽</button></div></div>
 <header>
@@ -243,7 +264,12 @@ html.locked,body.locked{overflow:hidden;overscroll-behavior:none}
 <button class="gChip" data-f="unplayed" onclick="gSetF(this)">未開</button>
 <button class="gChip" data-f="full" onclick="gSetF(this)">全成就</button>
 <select id="gyear" onchange="gRender()"><option value="">發行年份</option></select>
-<select id="ggenre" onchange="gRender()"><option value="">類型</option></select>
+<div class="gGenreWrap"><button id="gGenreBtn" type="button" onclick="gToggleGenre(event)">全部類型 ▾</button>
+<div class="gGenrePanel" id="gGenrePanel" hidden>
+<label class="andRow"><input type="checkbox" id="gGenreAnd" onchange="gRender()">要同時符合勾選的類型</label>
+<div class="gGenreGrid" id="gGenreGrid"></div>
+<button id="gGenreClear" type="button" onclick="gClearGenres()">清除類型</button>
+</div></div>
 <select id="gsort" onchange="gRender()"><option value="hours">時數多→少</option><option value="new">發行新→舊</option><option value="old">發行舊→新</option><option value="ach">成就完成度</option><option value="name">名稱</option></select>
 </div>
 <section class="gGrid" id="gGrid"></section>
@@ -364,13 +390,23 @@ $('#replays').innerHTML=[...R].sort((a,b)=>b.year-a.year).map(r=>{
  <div class="nums"><span><b>${r.played}</b> 玩過</span><span><b>${r.fresh}</b> 新玩</span><span><b>${r.demos}</b> 試玩版</span><span><b>${r.achievements}</b> 成就</span></div>
  <div class="podium">${tops}</div></article>`}).join('');
 [...new Set(G.map(g=>g.releaseYear).filter(Boolean))].sort((a,b)=>b-a).forEach(y=>$('#gyear').innerHTML+=`<option>${y}</option>`);
-[...new Set(G.flatMap(g=>g.genres||[]))].sort().forEach(y=>$('#ggenre').innerHTML+=`<option>${esc(y)}</option>`);
+const GGENRE_COLORS={'動作':['#3a2a26','#e08a6c'],'角色扮演':['#17324a','#5db2e8'],'冒險':['#3a2340','#d98ad9'],'策略':['#173a2e','#4cc9a0'],'模擬':['#33291d','#c9a86c'],'休閒':['#3d1f33','#e87ab8'],'獨立製作':['#3d1f33','#e87ab8'],'大型多人連線':['#173a2e','#4cc9a0'],'免費遊玩':['#17324a','#5db2e8'],'搶先體驗':['#3a2a26','#e08a6c'],'競速':['#3d3317','#e8c84c'],'運動':['#2e1f45','#a98ae8']};
+const GGENRE_LABEL={'獨立製作':'獨立','大型多人連線':'多人'};
+const gGenreSel=new Set();
+(function(){let c={};G.forEach(g=>(g.genres||[]).forEach(x=>c[x]=(c[x]||0)+1));
+ $('#gGenreGrid').innerHTML=Object.keys(c).sort((a,b)=>c[b]-c[a]).map(x=>{let col=GGENRE_COLORS[x]||['#262c3d','#c9d2e8'];
+  return `<label class="gGenreItem"><input type="checkbox" value="${esc(x)}" onchange="gGenreChange(this)"><span class="gTagPill" style="background:${col[0]};color:${col[1]}">${esc(GGENRE_LABEL[x]||x)}</span></label>`}).join('')})();
+function gToggleGenre(e){e.stopPropagation();$('#gGenrePanel').hidden=!$('#gGenrePanel').hidden}
+document.addEventListener('click',e=>{let p=$('#gGenrePanel');if(p&&!p.hidden&&!e.target.closest('.gGenreWrap'))p.hidden=true});
+function gGenreChange(el){el.checked?gGenreSel.add(el.value):gGenreSel.delete(el.value);gGenreBtn();gRender()}
+function gClearGenres(){gGenreSel.clear();document.querySelectorAll('#gGenreGrid input').forEach(i=>i.checked=false);gGenreBtn();gRender()}
+function gGenreBtn(){let b=$('#gGenreBtn');b.textContent=gGenreSel.size?`類型（${gGenreSel.size}）▾`:'全部類型 ▾';b.classList.toggle('on',gGenreSel.size>0)}
 let gF='all';function gSetF(el){gF=el.dataset.f;document.querySelectorAll('.gChip').forEach(c=>c.classList.toggle('on',c===el));gRender()}
 function gRender(){
- let q=$('#gq').value.toLowerCase(),yv=$('#gyear').value,gv=$('#ggenre').value;
+ let q=$('#gq').value.toLowerCase(),yv=$('#gyear').value;
  let list=G.filter(g=>(!q||(g.name+g.nameEn).toLowerCase().includes(q))
   &&(gF==='all'||(gF==='played'&&g.playtimeMinutes>0)||(gF==='unplayed'&&!g.playtimeMinutes)||(gF==='full'&&gFull.includes(g)))
-  &&(!yv||g.releaseYear==yv)&&(!gv||(g.genres||[]).includes(gv)));
+  &&(!yv||g.releaseYear==yv)&&(!gGenreSel.size||($('#gGenreAnd').checked?[...gGenreSel].every(x=>(g.genres||[]).includes(x)):[...gGenreSel].some(x=>(g.genres||[]).includes(x)))));
  const s=$('#gsort').value;
  list.sort((a,b)=>s==='hours'?b.playtimeMinutes-a.playtimeMinutes:s==='new'?(b.releaseYear||0)-(a.releaseYear||0):s==='old'?(a.releaseYear||9999)-(b.releaseYear||9999):s==='ach'?((b.achievementsUnlocked||0)/(b.achievementsTotal||1))-((a.achievementsUnlocked||0)/(a.achievementsTotal||1)):a.name.localeCompare(b.name,'zh-Hant'));
  $('#gCount').textContent=list.length+' 款';
@@ -402,7 +438,7 @@ function recentCard(g,extra){
  const when=exact?`最後遊玩 ${exact.replaceAll('-','/')}`:(effLastYear(g)?`最後遊玩 ${effLastYear(g)} 年（月份待補）`:'最後遊玩日期待補');
  const ach=g.achievementsTotal?`🏆 ${g.achievementsUnlocked}/${g.achievementsTotal}（${Math.round(g.achievementsUnlocked/g.achievementsTotal*100)}%）<span class="ach" style="display:block;width:min(260px,60vw)"><i style="display:block;height:100%;width:${Math.round(g.achievementsUnlocked/g.achievementsTotal*100)}%;background:var(--gold)"></i></span>`:'';
  return `<button class="recentCard" ${extra?'':`onclick="openM(${G.indexOf(g)})"`}>
- <img class="bgimg" src="${gCover(g)}" alt=""><img loading="lazy" src="${gCover(g)}" alt="">
+ <img class="bgimg" loading="lazy" decoding="async" src="${gCover(g)}" alt=""><img loading="lazy" src="${gCover(g)}" alt="">
  <span class="rc"><h3>${esc(g.name)}</h3><p class="when">${when}${g.firstYear?`（第一次 ${g.firstYear}）`:''}</p>
  <span class="gMeta">PC</span> <span class="hrs">${fmtH(g)}</span> ${ach?`<span style="color:var(--muted)">${ach}</span>`:''}</span></button>`;
 }
