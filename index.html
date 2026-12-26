@@ -424,6 +424,26 @@ body.gameArea .kv span{font-family:"JetBrains Mono","Noto Sans TC",monospace;fon
  .gTrophy{width:23px;height:23px;right:5px;top:5px}
  body.gameArea .recentYear .y{font-size:26px}
 }
+/* ===== 遊戲海報牆手機不溢出：3 欄完整顯示、卡片資訊精簡 =====
+   根因：grid 1fr 預設 minmax(auto,1fr)，卡片內 nowrap 標題／微標的
+   min-content 把欄寬撐超過螢幕。改 minmax(0,1fr)＋min-width:0 鎖死欄寬。 */
+html,body{overflow-x:clip;max-width:100%}
+.gGrid{width:100%;max-width:100%;grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr))}
+.gCard,.gPoster{min-width:0;max-width:100%}
+.gCard img{max-width:100%}
+.gCard h3,.gMetaLine,.achText{min-width:0;max-width:100%}
+#tab-gwall{min-width:0;max-width:100%}
+@media(max-width:1023px){
+ .gGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
+ .gCard{padding:4px 4px 7px;overflow:hidden}
+ .gCard h3{font-size:12.5px;margin:7px 1px 3px}
+ .gMetaLine{display:none}
+ .gAchWrap{padding-top:7px}
+ .ach{margin:0 1px}
+ .achText{font-size:10.5px;letter-spacing:0;margin:5px 1px 0}
+ .gBadge{font-size:10.5px;padding:1px 5px;left:4px;top:4px}
+ .gTrophy{width:21px;height:21px;right:4px;top:4px}
+}
 </style></head><body><!-- v20261226-gate-fix -->
 <div id="soundGate" style="display:none"><div class="box"><div class="spk">🔊</div><h2>部分內容會有聲音</h2><p>點開封面時，部分電影預告與動畫 OP 會自動播放。開啟聲音，體驗最完整；之後隨時能從右上角的喇叭靜音。</p><button class="gold" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="gate(true)">開啟聲音</button><button class="mute" onclick="gate(false)">靜音瀏覽</button></div></div>
 <header>
