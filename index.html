@@ -211,19 +211,67 @@ html.locked,body.locked{overflow:hidden;overscroll-behavior:none}
  .search{order:5;flex-basis:100%}
 }
 
-/* 遊戲類型：彩色標籤勾選（弟弟版樣式） */
-.gGenreWrap{position:relative}
-#gGenreBtn{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:15px;font-family:inherit;cursor:pointer;font-weight:700}
-#gGenreBtn.on{border-color:var(--gold);color:var(--gold)}
-.gGenrePanel{position:absolute;top:calc(100% + 8px);left:0;z-index:20;width:min(92vw,440px);background:#12172a;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
-body.light .gGenrePanel{background:#fffaf0}
-.gGenrePanel .andRow{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);cursor:pointer;font-size:16px}
-.gGenreGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;padding:16px 0}
-.gGenreItem{display:flex;align-items:center;gap:10px;cursor:pointer}
-.gGenreItem input,.gGenrePanel .andRow input{width:22px;height:22px;flex:none;accent-color:var(--gold);cursor:pointer}
-.gTagPill{display:inline-block;border-radius:999px;padding:4px 14px;font-weight:900;font-size:15px;white-space:nowrap}
-#gGenreClear{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:9px 20px;font-size:15px;font-family:inherit;cursor:pointer}
-@media(max-width:1023px){.gGenrePanel{left:auto;right:0}}
+/* ===== 遊戲區：有質感的電競感（深色、切角、克制發光，金色為主、青色點綴） ===== */
+body.gameArea{background:
+ radial-gradient(1100px 520px at 85% -10%,rgba(56,189,248,.10),transparent 60%),
+ radial-gradient(900px 500px at -10% 20%,rgba(232,184,75,.07),transparent 55%),
+ radial-gradient(800px 600px at 50% 115%,rgba(124,92,246,.08),transparent 60%),
+ repeating-linear-gradient(0deg,rgba(148,184,255,.035) 0 1px,transparent 1px 44px),
+ repeating-linear-gradient(90deg,rgba(148,184,255,.035) 0 1px,transparent 1px 44px),
+ linear-gradient(180deg,#0a0e18,#0d1017 40%,#0a0d15);
+ background-attachment:fixed}
+body.light.gameArea{background:
+ radial-gradient(1000px 480px at 85% -10%,rgba(56,150,200,.12),transparent 60%),
+ radial-gradient(800px 460px at -10% 20%,rgba(200,150,40,.10),transparent 55%),
+ repeating-linear-gradient(0deg,rgba(90,110,160,.05) 0 1px,transparent 1px 44px),
+ repeating-linear-gradient(90deg,rgba(90,110,160,.05) 0 1px,transparent 1px 44px),
+ linear-gradient(180deg,#f6f0e2,#f4efe4);background-attachment:fixed}
+#tab-grecent .sec,#tab-gwall .sec,#tab-gannual .sec{letter-spacing:.06em}
+#tab-gwall h2.sec,#tab-gannual h2.sec{border-left:4px solid var(--gold);padding-left:12px;text-shadow:0 0 18px rgba(232,184,75,.25)}
+.gBar{background:linear-gradient(120deg,rgba(18,24,40,.92),rgba(13,18,30,.88));border-block:1px solid rgba(94,200,235,.28);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(148,210,255,.08)}
+body.light .gBar{background:rgba(255,250,240,.92)}
+.gBar #gq{border-radius:4px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);border-color:rgba(94,200,235,.35)}
+.gBar #gq:focus{outline:none;border-color:rgba(94,200,235,.8);box-shadow:0 0 0 1px rgba(94,200,235,.5),0 0 16px rgba(56,189,248,.25)}
+/* 彩色勾選面板（狀態/年份/類型/排序共用） */
+.gPickWrap{position:relative}
+.gPickBtn{background:linear-gradient(160deg,#1b2338,#141a2a);color:var(--text);border:1px solid rgba(94,200,235,.35);border-radius:4px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);padding:10px 18px;font-size:15px;font-family:inherit;cursor:pointer;font-weight:700;transition:border-color .15s,box-shadow .15s}
+body.light .gPickBtn{background:linear-gradient(160deg,#fffdf6,#f3ead6)}
+.gPickBtn:hover{border-color:rgba(94,200,235,.75);box-shadow:0 0 14px rgba(56,189,248,.22)}
+.gPickBtn.on{border-color:var(--gold);color:var(--gold);box-shadow:0 0 14px rgba(232,184,75,.28),inset 0 0 12px rgba(232,184,75,.08)}
+.gPickPanel{position:absolute;top:calc(100% + 8px);left:0;z-index:25;width:min(calc(100vw - 24px),440px);max-height:min(72dvh,620px);overflow:auto;background:linear-gradient(165deg,#141b2e,#0f1422);border:1px solid rgba(94,200,235,.4);border-radius:6px;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);padding:16px;filter:drop-shadow(0 22px 44px rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(56,189,248,.14))}
+body.light .gPickPanel{background:linear-gradient(165deg,#fffdf6,#f7efdc)}
+.gPickPanel .andRow{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid rgba(94,200,235,.25);cursor:pointer;font-size:16px}
+.gPickGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 10px;padding:16px 0}
+.gPickGrid.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gPickItem{display:flex;align-items:center;gap:10px;cursor:pointer;min-width:0}
+.gPickItem input,.gPickPanel .andRow input{width:22px;height:22px;flex:none;accent-color:#38bdf8;cursor:pointer}
+.gTagPill{display:inline-block;border-radius:4px;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px);padding:4px 14px;font-weight:900;font-size:15px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.gPickClear{background:transparent;color:var(--text);border:1px solid rgba(94,200,235,.4);border-radius:4px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);padding:9px 20px;font-size:15px;font-family:inherit;cursor:pointer}
+.gPickClear:hover{border-color:var(--gold);color:var(--gold)}
+/* 遊戲卡片／最近遊玩／回顧：切角＋細邊＋hover 微光 */
+.gCard{transition:transform .16s}
+.gCard:hover{transform:translateY(-3px)}
+.gPoster{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+.gCard:hover .gPoster{filter:drop-shadow(0 10px 22px rgba(0,0,0,.5)) drop-shadow(0 0 12px rgba(56,189,248,.35))}
+.gCard img{border-radius:0}
+.gBadge{border-radius:3px;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);border:1px solid rgba(232,184,75,.45)}
+.gMeta{border-radius:3px;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.ach i{background:linear-gradient(90deg,#38bdf8,var(--gold));box-shadow:0 0 8px rgba(56,189,248,.45)}
+.recentCard{background:linear-gradient(120deg,rgba(27,35,56,.92),rgba(17,22,36,.92));border:1px solid rgba(94,200,235,.22);border-left:3px solid rgba(232,184,75,.65);border-radius:6px;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);transition:border-color .15s,box-shadow .15s}
+body.light .recentCard{background:linear-gradient(120deg,#fffdf6,#f5edd9)}
+.recentCard:hover{border-color:rgba(94,200,235,.55);box-shadow:0 0 18px rgba(56,189,248,.16)}
+.recentCard>img{border-radius:4px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.recentYear{border-bottom:1px solid rgba(94,200,235,.3)}
+.recentYear .y{text-shadow:0 0 20px rgba(56,189,248,.22)}
+.gHero{border:1px solid rgba(94,200,235,.35);border-radius:8px;clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px);box-shadow:0 18px 44px rgba(0,0,0,.45),0 0 24px rgba(56,189,248,.10)}
+.gStat{background:rgba(13,18,30,.88);border:1px solid rgba(94,200,235,.3);border-radius:5px;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.gStat b{text-shadow:0 0 14px rgba(232,184,75,.35)}
+.gReplay{background:linear-gradient(160deg,rgba(30,39,62,.95),rgba(16,21,34,.95));border:1px solid rgba(94,200,235,.25);border-radius:8px;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+body.light .gReplay{background:linear-gradient(160deg,#fffdf6,#f3ead6)}
+.gReplay .y{text-shadow:0 0 18px rgba(232,184,75,.3)}
+.podium img{border-radius:4px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.rank{border-radius:3px;clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
+.gBox{border:1px solid rgba(94,200,235,.4);border-radius:8px;clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px);box-shadow:0 0 28px rgba(56,189,248,.14)}
 /* 影視詳情手機：劇名與內容同邊距對齊 */
 @media(max-width:1023px){
  .detail h2{margin:18px 16px 4px}
@@ -259,18 +307,20 @@ body.light .gGenrePanel{background:#fffaf0}
 <h2 class="sec">遊戲收藏</h2><p class="secSub" id="gCount"></p>
 <div class="gBar">
 <input id="gq" placeholder="搜尋遊戲…" oninput="gRender()">
-<button class="gChip on" data-f="all" onclick="gSetF(this)">全部</button>
-<button class="gChip" data-f="played" onclick="gSetF(this)">已玩</button>
-<button class="gChip" data-f="unplayed" onclick="gSetF(this)">未開</button>
-<button class="gChip" data-f="full" onclick="gSetF(this)">全成就</button>
-<select id="gyear" onchange="gRender()"><option value="">發行年份</option></select>
-<div class="gGenreWrap"><button id="gGenreBtn" type="button" onclick="gToggleGenre(event)">全部類型 ▾</button>
-<div class="gGenrePanel" id="gGenrePanel" hidden>
+<div class="gPickWrap"><button class="gPickBtn" id="gStatusBtn" type="button" onclick="gTogglePick(event,'gStatusPanel')">全部狀態 ▾</button>
+<div class="gPickPanel" id="gStatusPanel" hidden><div class="gPickGrid" id="gStatusGrid"></div>
+<button class="gPickClear" type="button" onclick="gClearPick('status')">清除狀態</button></div></div>
+<div class="gPickWrap"><button class="gPickBtn" id="gYearBtn" type="button" onclick="gTogglePick(event,'gYearPanel')">發行年份 ▾</button>
+<div class="gPickPanel" id="gYearPanel" hidden><div class="gPickGrid cols3" id="gYearGrid"></div>
+<button class="gPickClear" type="button" onclick="gClearPick('year')">清除年份</button></div></div>
+<div class="gPickWrap"><button class="gPickBtn" id="gGenreBtn" type="button" onclick="gTogglePick(event,'gGenrePanel')">全部類型 ▾</button>
+<div class="gPickPanel" id="gGenrePanel" hidden>
 <label class="andRow"><input type="checkbox" id="gGenreAnd" onchange="gRender()">要同時符合勾選的類型</label>
-<div class="gGenreGrid" id="gGenreGrid"></div>
-<button id="gGenreClear" type="button" onclick="gClearGenres()">清除類型</button>
+<div class="gPickGrid" id="gGenreGrid"></div>
+<button class="gPickClear" type="button" onclick="gClearPick('genre')">清除類型</button>
 </div></div>
-<select id="gsort" onchange="gRender()"><option value="hours">時數多→少</option><option value="new">發行新→舊</option><option value="old">發行舊→新</option><option value="ach">成就完成度</option><option value="name">名稱</option></select>
+<div class="gPickWrap"><button class="gPickBtn on" id="gSortBtn" type="button" onclick="gTogglePick(event,'gSortPanel')">時數多→少 ▾</button>
+<div class="gPickPanel" id="gSortPanel" hidden><div class="gPickGrid" id="gSortGrid"></div></div></div>
 </div>
 <section class="gGrid" id="gGrid"></section>
 </section>
@@ -359,7 +409,7 @@ function showArea(a,s){
  $('#subTabs').innerHTML=SUBS[a].map(([k,l])=>`<button data-sub="${k}" class="${sub[a]===k?'on':''}">${l}</button>`).join('');
  document.querySelectorAll('#subTabs button').forEach(b=>b.onclick=()=>showArea(a,b.dataset.sub));
  ['wall','sss','stats','grecent','gwall','gannual'].forEach(x=>{let el=$('#tab-'+x);if(el)el.hidden=x!==sub[a]});
- let filmArea=a==='film';
+ let filmArea=a==='film';document.body.classList.toggle('gameArea',!filmArea);
  document.querySelector('.search').style.display=filmArea?'':'none';
  $('#soundBtn').style.display=filmArea?'':'none';
  $('#subtitle').textContent=filmArea?filmSubtitle:gameSubtitle;
@@ -389,25 +439,45 @@ $('#replays').innerHTML=[...R].sort((a,b)=>b.year-a.year).map(r=>{
  return `<article class="gReplay"><div class="y">${r.year}</div>
  <div class="nums"><span><b>${r.played}</b> 玩過</span><span><b>${r.fresh}</b> 新玩</span><span><b>${r.demos}</b> 試玩版</span><span><b>${r.achievements}</b> 成就</span></div>
  <div class="podium">${tops}</div></article>`}).join('');
-[...new Set(G.map(g=>g.releaseYear).filter(Boolean))].sort((a,b)=>b-a).forEach(y=>$('#gyear').innerHTML+=`<option>${y}</option>`);
+const GYEAR_COLORS=[['#17324a','#5db2e8'],['#3a2340','#d98ad9'],['#173a2e','#4cc9a0'],['#3a2a26','#e08a6c'],['#2e1f45','#a98ae8'],['#3d3317','#e8c84c']];
+[...new Set(G.map(g=>g.releaseYear).filter(Boolean))].sort((a,b)=>b-a).forEach((y,i)=>{let col=GYEAR_COLORS[i%GYEAR_COLORS.length];$('#gYearGrid').innerHTML+=`<label class="gPickItem"><input type="checkbox" value="${y}" onchange="gYearChange(this)"><span class="gTagPill" style="background:${col[0]};color:${col[1]}">${y}</span></label>`});
 const GGENRE_COLORS={'動作':['#3a2a26','#e08a6c'],'角色扮演':['#17324a','#5db2e8'],'冒險':['#3a2340','#d98ad9'],'策略':['#173a2e','#4cc9a0'],'模擬':['#33291d','#c9a86c'],'休閒':['#3d1f33','#e87ab8'],'獨立製作':['#3d1f33','#e87ab8'],'大型多人連線':['#173a2e','#4cc9a0'],'免費遊玩':['#17324a','#5db2e8'],'搶先體驗':['#3a2a26','#e08a6c'],'競速':['#3d3317','#e8c84c'],'運動':['#2e1f45','#a98ae8']};
 const GGENRE_LABEL={'獨立製作':'獨立','大型多人連線':'多人'};
 const gGenreSel=new Set();
 (function(){let c={};G.forEach(g=>(g.genres||[]).forEach(x=>c[x]=(c[x]||0)+1));
  $('#gGenreGrid').innerHTML=Object.keys(c).sort((a,b)=>c[b]-c[a]).map(x=>{let col=GGENRE_COLORS[x]||['#262c3d','#c9d2e8'];
-  return `<label class="gGenreItem"><input type="checkbox" value="${esc(x)}" onchange="gGenreChange(this)"><span class="gTagPill" style="background:${col[0]};color:${col[1]}">${esc(GGENRE_LABEL[x]||x)}</span></label>`}).join('')})();
-function gToggleGenre(e){e.stopPropagation();$('#gGenrePanel').hidden=!$('#gGenrePanel').hidden}
-document.addEventListener('click',e=>{let p=$('#gGenrePanel');if(p&&!p.hidden&&!e.target.closest('.gGenreWrap'))p.hidden=true});
-function gGenreChange(el){el.checked?gGenreSel.add(el.value):gGenreSel.delete(el.value);gGenreBtn();gRender()}
-function gClearGenres(){gGenreSel.clear();document.querySelectorAll('#gGenreGrid input').forEach(i=>i.checked=false);gGenreBtn();gRender()}
-function gGenreBtn(){let b=$('#gGenreBtn');b.textContent=gGenreSel.size?`類型（${gGenreSel.size}）▾`:'全部類型 ▾';b.classList.toggle('on',gGenreSel.size>0)}
-let gF='all';function gSetF(el){gF=el.dataset.f;document.querySelectorAll('.gChip').forEach(c=>c.classList.toggle('on',c===el));gRender()}
+  return `<label class="gPickItem"><input type="checkbox" value="${esc(x)}" onchange="gGenreChange(this)"><span class="gTagPill" style="background:${col[0]};color:${col[1]}">${esc(GGENRE_LABEL[x]||x)}</span></label>`}).join('')})();
+/* 彩色勾選面板：狀態/年份/類型多選、排序單選；面板夾在視窗內不溢出 */
+const gStatusSel=new Set(),gYearSel=new Set();let gSort='hours';
+const GSTATUS=[['played','已玩','#12303d','#4cc9e8'],['unplayed','未開','#2c2c38','#b9c2d8'],['full','全成就','#3d3317','#e8c84c']];
+$('#gStatusGrid').innerHTML=GSTATUS.map(([v,l,bg,fg])=>`<label class="gPickItem"><input type="checkbox" value="${v}" onchange="gStatusChange(this)"><span class="gTagPill" style="background:${bg};color:${fg}">${l}</span></label>`).join('');
+const GSORTS=[['hours','時數多→少','#3d3317','#e8c84c'],['new','發行新→舊','#17324a','#5db2e8'],['old','發行舊→新','#3a2340','#d98ad9'],['ach','成就完成度','#173a2e','#4cc9a0'],['name','名稱','#3a2a26','#e08a6c']];
+$('#gSortGrid').innerHTML=GSORTS.map(([v,l,bg,fg])=>`<label class="gPickItem"><input type="checkbox" value="${v}" ${v===gSort?'checked':''} onchange="gSortChange(this)"><span class="gTagPill" style="background:${bg};color:${fg}">${l}</span></label>`).join('');
+function gTogglePick(e,id){e.stopPropagation();let p=$('#'+id),open=p.hidden;
+ document.querySelectorAll('.gPickPanel').forEach(x=>x.hidden=true);
+ if(open){p.hidden=false;p.style.left='0px';
+  let r=p.parentElement.getBoundingClientRect(),w=p.offsetWidth;
+  let shift=Math.min(0,innerWidth-12-(r.left+w));shift=Math.max(shift,12-r.left);
+  p.style.left=shift+'px'}}
+document.addEventListener('click',e=>{if(!e.target.closest('.gPickWrap'))document.querySelectorAll('.gPickPanel').forEach(x=>x.hidden=true)});
+function gPickBtn(id,label,n){let b=$('#'+id);b.textContent=n?`${label}（${n}）▾`:`${label} ▾`;b.classList.toggle('on',n>0)}
+function gStatusChange(el){el.checked?gStatusSel.add(el.value):gStatusSel.delete(el.value);gPickBtn('gStatusBtn',gStatusSel.size?'狀態':'全部狀態',gStatusSel.size);gRender()}
+function gYearChange(el){el.checked?gYearSel.add(+el.value):gYearSel.delete(+el.value);gPickBtn('gYearBtn','發行年份',gYearSel.size);gRender()}
+function gGenreChange(el){el.checked?gGenreSel.add(el.value):gGenreSel.delete(el.value);gPickBtn('gGenreBtn',gGenreSel.size?'類型':'全部類型',gGenreSel.size);gRender()}
+function gSortChange(el){if(!el.checked){el.checked=true;return}gSort=el.value;
+ document.querySelectorAll('#gSortGrid input').forEach(i=>i.checked=i===el);
+ let l=GSORTS.find(x=>x[0]===gSort)[1];let b=$('#gSortBtn');b.textContent=l+' ▾';b.classList.add('on');gRender()}
+function gClearPick(kind){
+ if(kind==='status'){gStatusSel.clear();document.querySelectorAll('#gStatusGrid input').forEach(i=>i.checked=false);gPickBtn('gStatusBtn','全部狀態',0)}
+ if(kind==='year'){gYearSel.clear();document.querySelectorAll('#gYearGrid input').forEach(i=>i.checked=false);gPickBtn('gYearBtn','發行年份',0)}
+ if(kind==='genre'){gGenreSel.clear();document.querySelectorAll('#gGenreGrid input').forEach(i=>i.checked=false);gPickBtn('gGenreBtn','全部類型',0)}
+ gRender()}
 function gRender(){
- let q=$('#gq').value.toLowerCase(),yv=$('#gyear').value;
+ let q=$('#gq').value.toLowerCase();
  let list=G.filter(g=>(!q||(g.name+g.nameEn).toLowerCase().includes(q))
-  &&(gF==='all'||(gF==='played'&&g.playtimeMinutes>0)||(gF==='unplayed'&&!g.playtimeMinutes)||(gF==='full'&&gFull.includes(g)))
-  &&(!yv||g.releaseYear==yv)&&(!gGenreSel.size||($('#gGenreAnd').checked?[...gGenreSel].every(x=>(g.genres||[]).includes(x)):[...gGenreSel].some(x=>(g.genres||[]).includes(x)))));
- const s=$('#gsort').value;
+  &&(!gStatusSel.size||[...gStatusSel].some(f=>(f==='played'&&g.playtimeMinutes>0)||(f==='unplayed'&&!g.playtimeMinutes)||(f==='full'&&gFull.includes(g))))
+  &&(!gYearSel.size||gYearSel.has(g.releaseYear))&&(!gGenreSel.size||($('#gGenreAnd').checked?[...gGenreSel].every(x=>(g.genres||[]).includes(x)):[...gGenreSel].some(x=>(g.genres||[]).includes(x)))));
+ const s=gSort;
  list.sort((a,b)=>s==='hours'?b.playtimeMinutes-a.playtimeMinutes:s==='new'?(b.releaseYear||0)-(a.releaseYear||0):s==='old'?(a.releaseYear||9999)-(b.releaseYear||9999):s==='ach'?((b.achievementsUnlocked||0)/(b.achievementsTotal||1))-((a.achievementsUnlocked||0)/(a.achievementsTotal||1)):a.name.localeCompare(b.name,'zh-Hant'));
  $('#gCount').textContent=list.length+' 款';
  $('#gGrid').innerHTML=list.map(g=>{const pct=g.achievementsTotal?Math.round(g.achievementsUnlocked/g.achievementsTotal*100):null;
