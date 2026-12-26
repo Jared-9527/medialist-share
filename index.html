@@ -98,6 +98,7 @@ h2.sec{font-family:"Noto Serif TC",serif}
 }
 nav button.on,.chip.on,#viewResults,.gold,#soundBtn{color:#000!important;font-weight:700!important;-webkit-text-fill-color:#000!important;text-align:center!important;forced-color-adjust:none}
 #viewResults{display:block;text-align:center!important}
+@media(min-width:1024px){.closeBtn{display:none}}
 </style></head><body><!-- v20261226-gate-fix -->
 <div id="soundGate"><div class="box"><h2>部分內容會有聲音</h2><p>點開封面時，部分電影預告與動畫 OP 會自動播放。開啟聲音，體驗最完整；之後隨時能從右上角的喇叭靜音。</p><button class="gold" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="gate(true)">開啟聲音</button> <button class="btn" onclick="gate(false)">靜音瀏覽</button></div></div>
 <header>
@@ -186,8 +187,6 @@ let curDetail=null,chorusPlaying=true;
 function stageHTML(t){let start=t.opChorusStart!=null?t.opChorusStart:0;
  let inner=t.videoId?`<iframe id="ytFrame" src="https://www.youtube-nocookie.com/embed/${t.videoId}?autoplay=1&mute=${sound?0:1}&start=${Math.floor(start)}&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`:`<img src="${t.coverLarge}">`;
  return `<div class="stage">${inner}
- <div class="ov ovTopR"><button class="ovPill" onclick="detailSound()" title="聲音開關">${sound?'🔊':'🔇'}</button><button class="ovPill" onclick="seekVideo(${t.id},0)">↺ 從頭播</button>${t.videoId?`<a class="ovPill" target="_blank" href="https://www.youtube.com/watch?v=${t.videoId}">YouTube ↗</a>`:''}</div>
- ${t.opChorusStart!=null?`<button class="ov ovChorus" id="chorusBtn" onclick="toggleChorus()">♪ 副歌播放中・點我暫停</button>`:''}
  </div>`}
 function detailSound(){if(!sound){sound=true;localStorage.sound='1';updSound()}else{sound=false;localStorage.sound='0';updSound()}
  if(curDetail){let t=curDetail;document.querySelector('.stage').outerHTML=stageHTML(t);chorusPlaying=true}}
