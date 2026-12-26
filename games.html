@@ -86,7 +86,8 @@ const played=G.filter(g=>g.playtimeMinutes>0),full=G.filter(g=>g.achievementsTot
 stats.innerHTML=[[G.length,'款遊戲'],[totalH.toLocaleString(),'總時數'],[played.length,'已玩'],[G.length-played.length,'未開'],[G.reduce((s,g)=>s+(g.achievementsUnlocked||0),0).toLocaleString(),'解鎖成就'],[full.length,'全成就']].map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
 replays.innerHTML=[...R].sort((a,b)=>b.year-a.year).map(r=>{
  const tops=(r.top||r.topGames||[]).map((t,i)=>{const nm=Array.isArray(t)?t[0]:t.name;const g=byName(nm);const h=Array.isArray(t)?t[1]:t.hours;
-  return `<figure ${g?`onclick="openM(${G.indexOf(g)})"`:''}>${g?`<img src="${cover(g)}">`:`<img src="" style="aspect-ratio:2/3">`}<figcaption><span class="rank">${i+1}</span>${nm}<br><span class="h">${h} 小時</span></figcaption></figure>`}).join('');
+  const EXTRA={'MIMESIS':2827200,'Soulmask':2646460,'Realm of the Mad God Exalt':200210};const src=g?cover(g):(EXTRA[nm]?'games-covers/'+EXTRA[nm]+'.jpg':'');
+  return `<figure ${g?`onclick="openM(${G.indexOf(g)})"`:''}><img src="${src}"><figcaption><span class="rank">${i+1}</span>${nm}<br><span class="h">${h} 小時</span></figcaption></figure>`}).join('');
  return `<article class="replay"><div class="y">${r.year}</div>
  <div class="nums"><span><b>${r.played??r.games??r.count??''}</b> 玩過</span><span><b>${r.fresh??r.new??''}</b> 新玩</span><span><b>${r.demos??0}</b> 試玩版</span><span><b>${r.achievements??''}</b> 成就</span></div>
  <div class="podium">${tops}</div></article>`}).join('');
