@@ -279,6 +279,31 @@ body.light .gReplay{background:linear-gradient(160deg,#fffdf6,#f3ead6)}
  .detail .reviewLine{margin-top:14px;margin-bottom:14px}
  .closeBtn{position:fixed;top:14px;right:14px;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 }
+/* 遊戲篩選面板：標籤不截斷；手機底部抽屜（面板已移至 body，不受 sticky 篩選列影響） */
+.gPickPanel{z-index:60;overscroll-behavior:contain}
+.gPickHead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid rgba(94,200,235,.25);font-weight:900;font-size:17px}
+.gPickClose{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid rgba(94,200,235,.4);background:rgba(13,18,30,.6);color:var(--text);font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit}
+body.light .gPickClose{background:rgba(255,250,240,.8)}
+.gPickClose:hover{border-color:var(--gold);color:var(--gold)}
+.gPickPanel .andRow{padding-top:14px}
+.gTagPill{flex:none;max-width:none;overflow:visible;text-overflow:clip;padding:4px 12px}
+.gPickItem{gap:8px}
+#gPickBackdrop{position:fixed;inset:0;background:rgba(4,6,10,.58);backdrop-filter:blur(3px);z-index:55}
+@media(max-width:1023px){
+ .gPickPanel{position:fixed;left:12px;right:12px;bottom:12px;top:auto;width:auto;max-width:560px;margin-inline:auto;max-height:min(78dvh,640px);padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+ .gPickGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+ .gPickGrid.cols3{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}
+ #gYearGrid .gTagPill{padding:5px 9px}
+ .gPickItem input,.gPickPanel .andRow input{width:24px;height:24px}
+ .gPickClose{width:44px;height:44px}
+}
+@media(max-width:374px){
+ .gPickPanel{padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+ .gPickGrid{gap:14px 10px}
+ .gTagPill{padding:4px 9px;font-size:14px}
+ #gYearGrid .gTagPill{padding:5px 7px}
+ .gPickItem input,.gPickPanel .andRow input{width:22px;height:22px}
+}
 </style></head><body><!-- v20261226-gate-fix -->
 <div id="soundGate" style="display:none"><div class="box"><div class="spk">🔊</div><h2>部分內容會有聲音</h2><p>點開封面時，部分電影預告與動畫 OP 會自動播放。開啟聲音，體驗最完整；之後隨時能從右上角的喇叭靜音。</p><button class="gold" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="gate(true)">開啟聲音</button><button class="mute" onclick="gate(false)">靜音瀏覽</button></div></div>
 <header>
@@ -308,19 +333,19 @@ body.light .gReplay{background:linear-gradient(160deg,#fffdf6,#f3ead6)}
 <div class="gBar">
 <input id="gq" placeholder="搜尋遊戲…" oninput="gRender()">
 <div class="gPickWrap"><button class="gPickBtn" id="gStatusBtn" type="button" onclick="gTogglePick(event,'gStatusPanel')">全部狀態 ▾</button>
-<div class="gPickPanel" id="gStatusPanel" hidden><div class="gPickGrid" id="gStatusGrid"></div>
+<div class="gPickPanel" id="gStatusPanel" hidden><div class="gPickHead"><span>狀態</span><button class="gPickClose" type="button" aria-label="關閉" onclick="gClosePicks()">✕</button></div><div class="gPickGrid" id="gStatusGrid"></div>
 <button class="gPickClear" type="button" onclick="gClearPick('status')">清除狀態</button></div></div>
 <div class="gPickWrap"><button class="gPickBtn" id="gYearBtn" type="button" onclick="gTogglePick(event,'gYearPanel')">發行年份 ▾</button>
-<div class="gPickPanel" id="gYearPanel" hidden><div class="gPickGrid cols3" id="gYearGrid"></div>
+<div class="gPickPanel" id="gYearPanel" hidden><div class="gPickHead"><span>發行年份</span><button class="gPickClose" type="button" aria-label="關閉" onclick="gClosePicks()">✕</button></div><div class="gPickGrid cols3" id="gYearGrid"></div>
 <button class="gPickClear" type="button" onclick="gClearPick('year')">清除年份</button></div></div>
 <div class="gPickWrap"><button class="gPickBtn" id="gGenreBtn" type="button" onclick="gTogglePick(event,'gGenrePanel')">全部類型 ▾</button>
-<div class="gPickPanel" id="gGenrePanel" hidden>
+<div class="gPickPanel" id="gGenrePanel" hidden><div class="gPickHead"><span>類型</span><button class="gPickClose" type="button" aria-label="關閉" onclick="gClosePicks()">✕</button></div>
 <label class="andRow"><input type="checkbox" id="gGenreAnd" onchange="gRender()">要同時符合勾選的類型</label>
 <div class="gPickGrid" id="gGenreGrid"></div>
 <button class="gPickClear" type="button" onclick="gClearPick('genre')">清除類型</button>
 </div></div>
 <div class="gPickWrap"><button class="gPickBtn on" id="gSortBtn" type="button" onclick="gTogglePick(event,'gSortPanel')">時數多→少 ▾</button>
-<div class="gPickPanel" id="gSortPanel" hidden><div class="gPickGrid" id="gSortGrid"></div></div></div>
+<div class="gPickPanel" id="gSortPanel" hidden><div class="gPickHead"><span>排序</span><button class="gPickClose" type="button" aria-label="關閉" onclick="gClosePicks()">✕</button></div><div class="gPickGrid" id="gSortGrid"></div></div></div>
 </div>
 <section class="gGrid" id="gGrid"></section>
 </section>
@@ -335,6 +360,7 @@ body.light .gReplay{background:linear-gradient(160deg,#fffdf6,#f3ead6)}
 <button id="themeBtn" onclick="toggleTheme()">☀ 淺色</button>
 <dialog id="dlg"><div id="detail"></div></dialog>
 <div class="gModal" id="gModal" onclick="if(event.target===this)closeM()"><div class="gBoxWrap"><button class="gClose" type="button" aria-label="關閉" onclick="closeM()">✕</button><div class="gBox" id="gBox"></div></div></div>
+<div id="gPickBackdrop" hidden onclick="gClosePicks()"></div>
 <script src="games-data.js"></script>
 <script>
 let filmSubtitle='已看完 113 部・觀看中 5 部・SSS 神作 14 部',gameSubtitle='',area='film',sub={film:'wall',game:'grecent'};
@@ -453,13 +479,33 @@ const GSTATUS=[['played','已玩','#12303d','#4cc9e8'],['unplayed','未開','#2c
 $('#gStatusGrid').innerHTML=GSTATUS.map(([v,l,bg,fg])=>`<label class="gPickItem"><input type="checkbox" value="${v}" onchange="gStatusChange(this)"><span class="gTagPill" style="background:${bg};color:${fg}">${l}</span></label>`).join('');
 const GSORTS=[['hours','時數多→少','#3d3317','#e8c84c'],['new','發行新→舊','#17324a','#5db2e8'],['old','發行舊→新','#3a2340','#d98ad9'],['ach','成就完成度','#173a2e','#4cc9a0'],['name','名稱','#3a2a26','#e08a6c']];
 $('#gSortGrid').innerHTML=GSORTS.map(([v,l,bg,fg])=>`<label class="gPickItem"><input type="checkbox" value="${v}" ${v===gSort?'checked':''} onchange="gSortChange(this)"><span class="gTagPill" style="background:${bg};color:${fg}">${l}</span></label>`).join('');
+/* 面板移至 body：手機固定底部抽屜、PC 絕對定位都不受 sticky 篩選列的 backdrop-filter 影響 */
+document.querySelectorAll('.gPickPanel').forEach(p=>document.body.appendChild(p));
+let gPickLocked=false;
+function gClosePicks(){document.querySelectorAll('.gPickPanel').forEach(x=>x.hidden=true);
+ let bd=$('#gPickBackdrop');if(bd)bd.hidden=true;
+ if(gPickLocked){document.documentElement.classList.remove('locked');document.body.classList.remove('locked');gPickLocked=false}}
 function gTogglePick(e,id){e.stopPropagation();let p=$('#'+id),open=p.hidden;
- document.querySelectorAll('.gPickPanel').forEach(x=>x.hidden=true);
- if(open){p.hidden=false;p.style.left='0px';
-  let r=p.parentElement.getBoundingClientRect(),w=p.offsetWidth;
-  let shift=Math.min(0,innerWidth-12-(r.left+w));shift=Math.max(shift,12-r.left);
-  p.style.left=shift+'px'}}
-document.addEventListener('click',e=>{if(!e.target.closest('.gPickWrap'))document.querySelectorAll('.gPickPanel').forEach(x=>x.hidden=true)});
+ gClosePicks();if(!open)return;
+ p.hidden=false;
+ if(matchMedia('(max-width:1023px)').matches){
+  /* 手機：底部抽屜，left/right 各 12px 滿寬置中，不靠 JS 量測 */
+  p.style.left='';p.style.top='';p.scrollTop=0;
+  $('#gPickBackdrop').hidden=false;
+  document.documentElement.classList.add('locked');document.body.classList.add('locked');gPickLocked=true;
+ }else{
+  /* PC：貼在按鈕下方，左右夾在視窗內（量測後再校正一次） */
+  let btn=e.currentTarget.getBoundingClientRect(),w=p.offsetWidth,vw=document.documentElement.clientWidth;
+  let left=Math.min(Math.max(12,btn.left),Math.max(12,vw-12-w));
+  p.style.left=(left+scrollX)+'px';p.style.top=(btn.bottom+8+scrollY)+'px';
+  let r=p.getBoundingClientRect();
+  if(r.right>vw-12)p.style.left=(parseFloat(p.style.left)-(r.right-(vw-12)))+'px';
+  r=p.getBoundingClientRect();
+  if(r.left<12)p.style.left=(parseFloat(p.style.left)+(12-r.left))+'px';
+ }}
+document.addEventListener('click',e=>{if(!e.target.closest('.gPickWrap')&&!e.target.closest('.gPickPanel'))gClosePicks()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')gClosePicks()});
+let gPickW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==gPickW){gPickW=innerWidth;gClosePicks()}});
 function gPickBtn(id,label,n){let b=$('#'+id);b.textContent=n?`${label}（${n}）▾`:`${label} ▾`;b.classList.toggle('on',n>0)}
 function gStatusChange(el){el.checked?gStatusSel.add(el.value):gStatusSel.delete(el.value);gPickBtn('gStatusBtn',gStatusSel.size?'狀態':'全部狀態',gStatusSel.size);gRender()}
 function gYearChange(el){el.checked?gYearSel.add(+el.value):gYearSel.delete(+el.value);gPickBtn('gYearBtn','發行年份',gYearSel.size);gRender()}
