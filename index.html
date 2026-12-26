@@ -385,7 +385,7 @@ function openM(i){const g=G[i];const pct=g.achievementsTotal?Math.round(g.achiev
 function closeM(){$('#gModal').classList.remove('open');document.documentElement.classList.remove('locked');document.body.classList.remove('locked')}
 addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 /* ===== 最近遊玩（現有資料推） ===== */
-const EXACT_LAST={3218230:'2026-12-10',2868840:'2026-12-07'};
+const EXACT_LAST={};G.forEach(g=>{if(g.lastPlayed)EXACT_LAST[g.coverId]=g.lastPlayed});
 const replayTopYear={};R.forEach(r=>(r.top||[]).forEach(t=>{let g=byName(t[0]);if(g&&(!replayTopYear[g.coverId]||r.year>replayTopYear[g.coverId].year))replayTopYear[g.coverId]={year:r.year,hours:t[1]}}));
 function effLastYear(g){let y=g.lastYear||0;if(EXACT_LAST[g.coverId])y=Math.max(y,+EXACT_LAST[g.coverId].slice(0,4));if(replayTopYear[g.coverId])y=Math.max(y,replayTopYear[g.coverId].year);return y||null}
 function recentCard(g,extra){
