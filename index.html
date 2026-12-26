@@ -46,11 +46,11 @@ body.light .metaPill{color:#5a4f38}
 .hover{position:absolute;inset:auto 0 0 0;background:rgba(0,0,0,.85);color:#fff;padding:12px;opacity:0;transition:.2s;font-size:13px;border-radius:0 0 12px 12px}
 .poster:hover .hover{opacity:1}
 #grid.list{grid-template-columns:1fr}#grid.list .card{display:flex;gap:16px}#grid.list .poster{width:110px;flex:none}
-dialog{border:none;border-radius:18px;background:#10131b;color:#f5efe0;max-width:1240px;width:97vw;max-height:96vh;overflow:auto;padding:0}
+dialog{--dh:min(94vh,840px);border:none;border-radius:18px;background:#10131b;color:#f5efe0;width:min(97vw,calc(var(--dh)*1.5467));height:var(--dh);max-height:96vh;overflow:hidden;padding:0}
 dialog::backdrop{background:rgba(0,0,0,.78)}
-.detail{display:grid;grid-template-columns:420px 1fr;gap:0;min-height:0}
-.detail>img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:center;background:#0d1017;display:block;align-self:start;position:sticky;top:0}
-.detailRight{padding:22px 26px 26px;min-width:0}
+.detail{display:grid;grid-template-columns:min(calc(var(--dh)*.6667),38vw) minmax(0,1fr);gap:0;height:100%}
+.detail>img{width:100%;height:100%;object-fit:cover;object-position:center;background:#0d1017;display:block}
+.detailRight{padding:22px 26px 26px;min-width:0;overflow-y:auto}
 .stage{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
 .stage iframe{width:100%;height:100%;border:0;display:block}
 .stage>img{width:100%;height:100%;object-fit:cover;display:block}
@@ -86,8 +86,8 @@ h2.sec{font-family:"Noto Serif TC",serif}
  #grid{grid-template-columns:repeat(3,1fr);gap:16px 8px}.card h3{font-size:13px}.metaPill{font-size:11px;padding:3px 8px}
  .badge{font-size:11px;padding:1px 6px}.badge.imdb{font-size:10px}
  #tagSel{min-width:200px}.flabel{min-width:60px;font-size:14px}
- dialog{width:100vw;max-width:none;max-height:92vh;border-radius:20px 20px 0 0;margin:auto auto 0}
- .detail{display:flex;flex-direction:column;min-height:0}
+ dialog{width:100vw;max-width:none;height:auto;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;margin:auto auto 0}
+ .detail{display:flex;flex-direction:column;height:auto;min-height:0}
  .detail>img{width:auto;max-width:100%;height:auto;max-height:52vh;margin:0 auto;position:static}
  .detailRight{display:contents}
  .detailRight>*{margin-left:16px;margin-right:16px}
