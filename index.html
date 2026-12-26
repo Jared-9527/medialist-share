@@ -38,11 +38,11 @@ select{background:var(--chip);color:var(--text);border:none;border-radius:999px;
 .poster{position:relative;border-radius:12px;overflow:hidden}
 .card img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;border-radius:12px}
 .badge{position:absolute;top:8px;z-index:5;pointer-events:none;background:rgba(10,10,10,.72);color:#fff;border-radius:7px;padding:2px 8px;font-size:13px;font-weight:900;backdrop-filter:blur(4px)}
-.badge.rate{left:8px;color:var(--gold2)}
+.badge.rate{left:8px}.b-sss{background:#e8b84b;color:#1a1405}.b-ss{background:#c0c8d8;color:#141a26}.b-s{background:#e08a4c;color:#241203}.b-a{background:rgba(0,0,0,.65);color:#fff}.b-other{background:rgba(0,0,0,.55);color:rgba(255,255,255,.88)}
 .badge.imdb{right:8px;color:var(--gold2);font-size:12px}
 .card h3{margin:10px 2px 7px;font-size:16px;line-height:1.35}
 .metaPill{display:inline-block;background:var(--chip);color:#cfc9ba;border-radius:999px;padding:4px 11px;font-size:12.5px;margin:0 4px 4px 0}
-.cardReview{margin:8px 2px 0;font-size:13.5px;line-height:1.55;color:var(--muted);text-align:left}
+.cardReview{margin:.4rem 2px 0;font-size:14px;line-height:1.6;color:var(--muted);text-align:left;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 body.light .metaPill{color:#5a4f38}
 .hover{position:absolute;inset:auto 0 0 0;background:rgba(0,0,0,.85);color:#fff;padding:12px;opacity:0;transition:.2s;font-size:13px;border-radius:0 0 12px 12px}
 .poster:hover .hover{opacity:1}
@@ -85,7 +85,7 @@ h2.sec{font-family:"Noto Serif TC",serif}
  nav{order:3;width:100%;justify-content:space-between}nav button{padding:7px 12px;font-size:14px}
  .search{flex:1}.widthCtl{display:none}main{padding:10px 10px 40px}
  #grid{grid-template-columns:repeat(3,1fr);gap:16px 8px}.card h3{font-size:13px}.metaPill{font-size:11px;padding:3px 8px}
- .badge{font-size:11px;padding:1px 6px}.badge.imdb{font-size:10px}.cardReview{font-size:11.5px;margin-top:6px}
+ .badge{font-size:11px;padding:1px 6px}.badge.imdb{font-size:10px}.cardReview{font-size:13px}
  #tagSel{min-width:200px}.flabel{min-width:60px;font-size:14px}
  dialog{width:100vw;max-width:none;height:auto;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;margin:auto auto 0}
  .detail{display:flex;flex-direction:column;height:auto;min-height:0}
@@ -180,7 +180,7 @@ function removeTag(){tagFilter='';$('#tagSel').value='';render()}
 function clearFilters(){Object.values(filters).forEach(s=>s.clear());tagFilter='';$('#tagSel').value='';$('#year').value='';$('#platform').value='';$('#q').value='';syncChips();render()}
 function card(t){let date=t.finishDate||'不可考';
  return `<article class="card" onclick="openDetail(${t.id})"><div class="poster"><img loading="lazy" src="${t.coverThumb}" alt="${esc(t.title)}">
- ${t.rating?`<span class="badge rate">${esc(t.rating)}</span>`:''}<span class="badge imdb">IMDb ${t.imdbRating??'—'}</span>
+ ${t.rating?`<span class="badge rate ${t.rating==='SSS'?'b-sss':t.rating==='SS'?'b-ss':t.rating==='S'?'b-s':t.rating.startsWith('A')?'b-a':'b-other'}">${esc(t.rating)}</span>`:''}<span class="badge imdb">IMDb ${t.imdbRating??'—'}</span>
  <div class="hover">${esc(t.category)}・${esc(t.status)}<br>${esc(t.platforms.join('、'))}<br>${esc(t.review)}<br>看完 ${esc(t.finishDate||'不可考')}</div></div>
  <h3>${esc(t.title)}${t.season&&t.season!=='-'?` <small style="color:var(--muted)">S${esc(t.season)}</small>`:''}</h3>
  <span class="metaPill">${esc(t.category)}・${esc(date)}</span>${t.review?`<p class="cardReview">「${esc(t.review)}」</p>`:''}</article>`}
