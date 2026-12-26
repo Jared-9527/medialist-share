@@ -201,6 +201,15 @@ html.locked,body.locked{overflow:hidden;overscroll-behavior:none}
  .gBox .info{overflow:visible;padding:20px}.gClose{width:44px;height:44px}
 }
 .bigTabs button.on,.subTabs button.on{color:#000!important;-webkit-text-fill-color:#000!important;text-align:center!important;forced-color-adjust:none}
+
+/* 大標籤位置一致：影視/遊戲同位置同大小，子標籤在搜尋框上方 */
+.brand{min-height:48px;display:flex;flex-direction:column;justify-content:center}
+@media(max-width:1023px){
+ .brand{min-height:44px}
+ .bigTabs{order:3;flex:1 1 100%;width:100%}
+ .subTabs{order:4}
+ .search{order:5;flex-basis:100%}
+}
 </style></head><body><!-- v20261226-gate-fix -->
 <div id="soundGate" style="display:none"><div class="box"><div class="spk">🔊</div><h2>部分內容會有聲音</h2><p>點開封面時，部分電影預告與動畫 OP 會自動播放。開啟聲音，體驗最完整；之後隨時能從右上角的喇叭靜音。</p><button class="gold" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="gate(true)">開啟聲音</button><button class="mute" onclick="gate(false)">靜音瀏覽</button></div></div>
 <header>
@@ -222,7 +231,7 @@ html.locked,body.locked{overflow:hidden;overscroll-behavior:none}
 <section id="tab-sss" hidden></section><section id="tab-stats" hidden></section>
 
 <section id="tab-grecent" hidden>
-<p class="previewNote">最近遊玩每週更新 Steam 資料：確切日期優先，其餘依最後遊玩年份與年度回顧排序。</p>
+<p class="previewNote">最近遊玩依月份與詳細日期分組，每週更新 Steam 資料補日期；月份還沒補到的先放「月份待補」，依最後遊玩年份排序。</p>
 <div id="recentList"></div>
 </section>
 <section id="tab-gwall" hidden>
@@ -390,7 +399,7 @@ const replayTopYear={};R.forEach(r=>(r.top||[]).forEach(t=>{let g=byName(t[0]);i
 function effLastYear(g){let y=g.lastYear||0;if(EXACT_LAST[g.coverId])y=Math.max(y,+EXACT_LAST[g.coverId].slice(0,4));if(replayTopYear[g.coverId])y=Math.max(y,replayTopYear[g.coverId].year);return y||null}
 function recentCard(g,extra){
  const exact=EXACT_LAST[g.coverId];
- const when=exact?`最後遊玩 ${exact.replaceAll('-','/')}`:(effLastYear(g)?`最後遊玩年份 ${effLastYear(g)}`:'最後遊玩年份未明');
+ const when=exact?`最後遊玩 ${exact.replaceAll('-','/')}`:(effLastYear(g)?`最後遊玩 ${effLastYear(g)} 年（月份待補）`:'最後遊玩日期待補');
  const ach=g.achievementsTotal?`🏆 ${g.achievementsUnlocked}/${g.achievementsTotal}（${Math.round(g.achievementsUnlocked/g.achievementsTotal*100)}%）<span class="ach" style="display:block;width:min(260px,60vw)"><i style="display:block;height:100%;width:${Math.round(g.achievementsUnlocked/g.achievementsTotal*100)}%;background:var(--gold)"></i></span>`:'';
  return `<button class="recentCard" ${extra?'':`onclick="openM(${G.indexOf(g)})"`}>
  <img class="bgimg" src="${gCover(g)}" alt=""><img loading="lazy" src="${gCover(g)}" alt="">
@@ -398,21 +407,26 @@ function recentCard(g,extra){
  <span class="gMeta">PC</span> <span class="hrs">${fmtH(g)}</span> ${ach?`<span style="color:var(--muted)">${ach}</span>`:''}</span></button>`;
 }
 (function renderRecent(){
- let groups={};
- gPlayed.forEach(g=>{let y=effLastYear(g)||'未明';(groups[y]=groups[y]||[]).push(g)});
- // 回顧前三不在收藏的也放進最近遊玩
+ let months={},pending=[];
+ gPlayed.forEach(g=>{let ex=EXACT_LAST[g.coverId];
+  if(ex){let k=ex.slice(0,7);(months[k]=months[k]||[]).push(g)}else pending.push(g)});
+ // 回顧前三不在收藏的也放進最近遊玩（無詳細日期，先進月份待補）
  Object.entries(EXTRA).forEach(([nm,cid])=>{let r=R.find(r=>(r.top||[]).some(t=>t[0]===nm));if(!r)return;
   let h=r.top.find(t=>t[0]===nm)[1];
-  (groups[r.year]=groups[r.year]||[]).push({coverId:cid,name:nm,nameEn:nm,playtimeMinutes:h*60,firstYear:null,lastYear:r.year,achievementsTotal:null,_extra:true})});
- $('#recentList').innerHTML=Object.keys(groups).sort((a,b)=>a==='未明'?1:b==='未明'?-1:b-a).map(y=>{
-  let list=groups[y].sort((a,b)=>{
-   let ea=EXACT_LAST[a.coverId]||'',eb=EXACT_LAST[b.coverId]||'';
-   if(ea||eb)return eb.localeCompare(ea);
-   let ra=replayTopYear[a.coverId]?.year==y?replayTopYear[a.coverId].hours:0,rb=replayTopYear[b.coverId]?.year==y?replayTopYear[b.coverId].hours:0;
-   return rb-ra||b.playtimeMinutes-a.playtimeMinutes});
-  let hrs=Math.round(list.reduce((s,g)=>s+g.playtimeMinutes,0)/60);
-  return `<div class="recentYear"><span class="y">${y}</span><span>${list.length} 款</span></div>
+  pending.push({coverId:cid,name:nm,nameEn:nm,playtimeMinutes:h*60,firstYear:null,lastYear:r.year,achievementsTotal:null,_extra:true})});
+ let html=Object.keys(months).sort().reverse().map(k=>{
+  let list=months[k].sort((a,b)=>EXACT_LAST[b.coverId].localeCompare(EXACT_LAST[a.coverId]));
+  let[y,m]=k.split('-');
+  return `<div class="recentYear"><span class="y">${y} 年 ${+m} 月</span><span>${list.length} 款</span></div>
   <div class="recentList">${list.map(g=>recentCard(g,g._extra)).join('')}</div>`}).join('');
+ if(pending.length){
+  pending.sort((a,b)=>(effLastYear(b)||0)-(effLastYear(a)||0)
+   ||((replayTopYear[b.coverId]?.hours||0)-(replayTopYear[a.coverId]?.hours||0))
+   ||b.playtimeMinutes-a.playtimeMinutes);
+  html+=`<div class="recentYear"><span class="y">月份待補</span><span>${pending.length} 款・每週更新 Steam 資料補上詳細日期後會移到對應月份</span></div>
+  <div class="recentList">${pending.map(g=>recentCard(g,g._extra)).join('')}</div>`;
+ }
+ $('#recentList').innerHTML=html;
 })();
 gRender();
 /* 初始區：hash 指定，預設影視（聲音提示只在影視區） */
