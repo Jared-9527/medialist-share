@@ -598,6 +598,100 @@ body:not(.gameArea) .b-sss{box-shadow:none}
  body:not(.gameArea) .filmHudCard span{font-size:10px;letter-spacing:.14em}
  body:not(.gameArea) .subTabs button{padding:9px 6px 11px}
 }
+
+/* ===== 詳情頁風格對齊：影視暗黑私人劇院／遊戲冷冽電競檔案卡 ===== */
+/* --- 影視詳情 --- */
+dialog{background:#110f0e;color:#f6f0e6;border:1px solid rgba(255,240,214,.10);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+body.light dialog{background:#f7f1e5;color:#221c12;border-color:rgba(120,95,40,.18)}
+.detail>img{background:#110f0e}
+.detailRight{scrollbar-width:thin;scrollbar-color:rgba(245,176,65,.35) transparent}
+.closeBtn{width:38px;height:38px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:rgba(17,15,14,.55);border:1px solid rgba(255,240,214,.20);color:#f6f0e6;font-size:16px;line-height:1;backdrop-filter:blur(10px);box-shadow:none}
+.closeBtn:hover{border-color:rgba(245,176,65,.6);color:#f5b041}
+@media(min-width:1024px){.closeBtn{display:none}}
+.scoreRow{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap;margin:20px 0 4px;padding:16px 2px;border-top:1px solid rgba(255,240,214,.12);border-bottom:1px solid rgba(255,240,214,.12)}
+body.light .scoreRow{border-color:rgba(120,95,40,.20)}
+.scoreItem small{display:block;color:#a89c8c;font-size:11.5px;letter-spacing:.20em;margin-bottom:7px}
+body.light .scoreItem small{color:#7a6f5c}
+.scoreVal{font-family:"Playfair Display","Noto Serif TC",serif;font-size:38px;font-weight:600;line-height:1;color:#f6f0e6;font-variant-numeric:tabular-nums}
+body.light .scoreVal{color:#221c12}
+.scoreVal.ratingSSS{color:#f5b041;background:linear-gradient(160deg,rgba(48,35,10,.92),rgba(18,14,6,.92));border:1px solid rgba(245,176,65,.75);border-radius:8px;padding:7px 16px 9px;letter-spacing:.10em;font-size:32px}
+.scoreVal.ratingSS{color:#e8c98c}
+.scoreVal.ratingS{color:#d7dce6}
+body.light .scoreVal.ratingSS{color:#9a7414}
+body.light .scoreVal.ratingS{color:#5d687c}
+.scoreVal .star{color:#f5b041;font-size:.62em;vertical-align:.28em;margin-right:5px}
+.imdbVotes{font-family:"Noto Sans TC",sans-serif;font-size:12.5px;color:#a89c8c;letter-spacing:.03em;margin-left:8px}
+.opLine{display:flex;align-items:center;gap:8px;color:#d8cdb6;font-size:15px;margin:10px 0}
+body.light .opLine{color:#5a4f38}
+.opLine svg{flex:none;color:#f5b041}
+.specList{margin-top:18px}
+.specRow{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:11px 2px;border-bottom:1px solid rgba(255,240,214,.09)}
+body.light .specRow{border-bottom-color:rgba(120,95,40,.16)}
+.specRow span{color:#a89c8c;font-size:13.5px;letter-spacing:.10em;flex:none}
+body.light .specRow span{color:#7a6f5c}
+.specRow b{font-weight:500;font-size:15.5px;text-align:right;font-variant-numeric:tabular-nums}
+.detail .tag{background:rgba(245,176,65,.10);border:1px solid rgba(245,176,65,.22);color:#e8cf8f}
+body.light .detail .tag{background:rgba(184,134,11,.10);color:#7a5806}
+body.light .platformLine,body.light .notes{color:#4a3d22}
+body.light .seasonLine{color:#7a6f5c}
+@media(max-width:1023px){
+ dialog{background:#110f0e;border-radius:20px 20px 0 0}
+ body.light dialog{background:#f7f1e5}
+ .detail>img{width:100%;max-width:none;height:min(54dvh,520px);max-height:none;object-fit:cover;object-position:center 20%;margin:0 0 -62px;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 98%);mask-image:linear-gradient(180deg,#000 60%,transparent 98%)}
+ .detail h2{position:relative;z-index:2;margin:0 16px 4px;text-shadow:0 2px 20px rgba(0,0,0,.70)}
+ body.light .detail h2{text-shadow:none}
+ .detail .seasonLine{order:2}.detail .reviewLine{order:3}.detail .scoreRow{order:4}
+ .detail .platformLine{order:5}.detail .opLine{order:6}.detail .tagRow{order:7}
+ .detail .specList{order:8}.detail .actorsLine{order:9}.detail .notes{order:10}.detail .stage{order:11}
+ .detail .scoreRow,.detail .opLine,.detail .specList{margin-left:16px;margin-right:16px}
+ .scoreRow{gap:26px;padding:14px 2px}
+ .scoreVal{font-size:32px}.scoreVal.ratingSSS{font-size:27px;padding:6px 13px 8px}
+ .closeBtn{position:fixed;top:14px;right:14px;z-index:50}
+}
+/* --- 遊戲詳情 --- */
+body.gameArea .gBox{background:#090b10}
+body.light.gameArea .gBox{background:#f4f6fa}
+.gHero{position:relative;overflow:hidden;background:#05070b;min-height:100%}
+.gHeroBg{position:absolute;inset:-28px;width:calc(100% + 56px);height:calc(100% + 56px);object-fit:cover;filter:blur(28px) brightness(.46) saturate(1.15);transform:scale(1.08)}
+.gHero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,11,16,.08),transparent 42%,rgba(9,11,16,.78));pointer-events:none}
+body.light.gameArea .gHero::after{background:linear-gradient(180deg,rgba(244,246,250,.05),transparent 42%,rgba(244,246,250,.72))}
+.gHeroCover{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;padding:30px 24px;filter:drop-shadow(0 18px 34px rgba(0,0,0,.55))}
+.gClose{border-radius:4px;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);background:rgba(9,11,16,.62);border:1px solid rgba(255,255,255,.20);backdrop-filter:blur(10px);color:#eef2f8}
+.gClose:hover{border-color:rgba(0,229,255,.65);color:#00e5ff}
+body.light.gameArea .gClose{background:rgba(255,255,255,.78);color:#141a26;border-color:rgba(20,30,50,.20)}
+.gBox h3{margin-bottom:2px}
+.gEnSub{color:var(--muted);font-family:Rajdhani,"Noto Sans TC",sans-serif;font-size:15.5px;font-weight:600;letter-spacing:.07em;margin:0 0 12px}
+.gHud{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 4px}
+.gHud.single{grid-template-columns:1fr}
+.gHudCard{position:relative;padding:14px 16px 13px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.10);border-radius:4px;clip-path:polygon(13px 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%,0 13px);overflow:hidden}
+body.light.gameArea .gHudCard{background:linear-gradient(160deg,rgba(255,255,255,.94),rgba(255,255,255,.62));border-color:rgba(20,30,50,.14)}
+.gHudCard::before,.gHudCard::after{content:"";position:absolute;width:13px;height:13px;pointer-events:none}
+.gHudCard::before{top:5px;left:5px;border-top:1px solid rgba(0,229,255,.70);border-left:1px solid rgba(0,229,255,.70)}
+.gHudCard::after{bottom:5px;right:5px;border-bottom:1px solid rgba(245,176,65,.70);border-right:1px solid rgba(245,176,65,.70)}
+.gHudCard small{display:block;font-family:"JetBrains Mono","Noto Sans TC",monospace;font-size:10.5px;letter-spacing:.22em;color:var(--muted);margin-bottom:6px}
+.gHudCard b{font-family:Rajdhani,"Noto Sans TC",sans-serif;font-size:34px;font-weight:700;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--text)}
+.gHudCard.hours b{color:var(--gold);text-shadow:0 0 16px rgba(245,176,65,.28)}
+.gHudCard .sub{font-family:Rajdhani,"Noto Sans TC",sans-serif;font-size:14px;font-weight:600;color:var(--muted);letter-spacing:.05em;margin-left:7px}
+.gHudCard.full{border-color:rgba(245,176,65,.78);box-shadow:0 0 0 1px rgba(245,176,65,.20),0 0 18px rgba(245,176,65,.20)}
+.gHudCard .trophy{color:#f5b041;filter:drop-shadow(0 0 7px rgba(245,176,65,.65));vertical-align:-2px;margin-left:7px}
+.gAchBar{height:3px;background:rgba(255,255,255,.11);border-radius:99px;margin-top:13px}
+body.light.gameArea .gAchBar{background:rgba(20,30,50,.15)}
+.gAchBar i{position:relative;display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#00b8d9,var(--gold));box-shadow:0 0 8px rgba(0,229,255,.38);animation:achIn .85s ease both}
+.gAchBar i::after{content:"";position:absolute;right:-2px;top:50%;width:5px;height:5px;border-radius:50%;background:var(--gold);transform:translateY(-50%);box-shadow:0 0 8px rgba(245,176,65,.85)}
+.gSpec{margin-top:14px}
+.gSpecRow{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:11px 2px;border-bottom:1px solid rgba(255,255,255,.09)}
+body.light.gameArea .gSpecRow{border-bottom-color:rgba(20,30,50,.13)}
+.gSpecRow span{font-family:"JetBrains Mono","Noto Sans TC",monospace;font-size:11px;letter-spacing:.16em;color:var(--muted);flex:none}
+.gSpecRow b{font-family:Rajdhani,"Noto Sans TC",sans-serif;font-size:17px;font-weight:600;letter-spacing:.04em;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:1023px){
+ .gHero{height:min(50dvh,480px);min-height:0}
+ .gHeroCover{padding:20px 18px}
+ .gHud{gap:8px}
+ .gHudCard{padding:12px 13px 11px}
+ .gHudCard b{font-size:26px}
+ .gHudCard small{font-size:9.5px;letter-spacing:.16em}
+ .gClose{width:42px;height:42px}
+}
 </style></head><body><!-- v20261226-gate-fix -->
 <div id="soundGate" style="display:none"><div class="box"><div class="spk"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></div><h2>部分內容會有聲音</h2><p>點開封面時，部分電影預告與動畫 OP 會自動播放。開啟聲音，體驗最完整；之後隨時能從右上角的喇叭靜音。</p><button class="gold" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="gate(true)">開啟聲音</button><button class="mute" onclick="gate(false)">靜音瀏覽</button></div></div>
 <header>
@@ -833,15 +927,22 @@ function gRender(){
   <div class="gAchWrap"><div class="ach"><i style="width:${pct||0}%${pct?"":";opacity:0"}"></i></div><div class="achText">${pct!==null?`成就 ${g.achievementsUnlocked}/${g.achievementsTotal} · <span class="pct">${pct}%</span>`:'成就 —'}</div></div>
   </article>`}).join('')||'<p style="color:var(--muted)">沒有符合的遊戲</p>';
 }
-function openM(i){const g=G[i];const pct=g.achievementsTotal?Math.round(g.achievementsUnlocked/g.achievementsTotal*100)+'%':'—';
- $('#gBox').innerHTML=`<img src="${gCover(g)}"><div class="info"><h3>${esc(g.name)}</h3>
- <span class="gMeta">${g.releaseYear||'年份未知'}</span>${(g.genres||[]).map(x=>`<span class="gMeta">${esc(x)}</span>`).join('')}
- <div class="kv"><div><span>遊玩時數</span><b>${g.playtimeMinutes?fmtH(g):'未開'}</b></div>
- <div><span>成就</span><b>${g.achievementsTotal?g.achievementsUnlocked+'/'+g.achievementsTotal+' · '+pct:'—'}</b></div>
- <div><span>發行日</span><b>${esc(g.releaseDate||'—')}</b></div>
- <div><span>開發商</span><b>${esc((g.developers||[]).join('、')||'—')}</b></div>
- <div><span>遊玩年份</span><b>${g.firstYear?g.firstYear+(g.lastYear&&g.lastYear!==g.firstYear?' – '+g.lastYear:''):'—'}</b></div>
- <div><span>英文名</span><b>${esc(g.nameEn||'—')}</b></div></div></div>`;
+function openM(i){const g=G[i];
+ const pctNum=g.achievementsTotal?Math.round(g.achievementsUnlocked/g.achievementsTotal*100):null;
+ const full=pctNum===100;
+ const dm=String(g.releaseDate||'').match(/(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/);
+ const releaseFmt=dm?`${dm[1]}.${dm[2].padStart(2,'0')}.${dm[3].padStart(2,'0')}`:(g.releaseYear?String(g.releaseYear):'');
+ const playedYears=g.firstYear?g.firstYear+(g.lastYear&&g.lastYear!==g.firstYear?' – '+g.lastYear:''):'';
+ const specs=[['發行日 RELEASE',releaseFmt],['開發商 DEVELOPER',(g.developers||[]).join('、')],['遊玩年份 PLAYED',playedYears],['最後遊玩 LAST PLAYED',g.lastPlayed?g.lastPlayed.replaceAll('-','.'):'']].filter(x=>x[1]);
+ $('#gBox').innerHTML=`<div class="gHero"><img class="gHeroBg" src="${gCover(g)}" alt="" aria-hidden="true"><img class="gHeroCover" src="${gCover(g)}" alt="${esc(g.name)}"></div><div class="info"><h3>${esc(g.name)}</h3>
+ ${g.nameEn&&g.nameEn!==g.name?`<p class="gEnSub">${esc(g.nameEn)}</p>`:''}
+ ${(g.genres||[]).map(x=>`<span class="gMeta">${esc(x)}</span>`).join('')}
+ <div class="gHud${pctNum===null?' single':''}">
+ <div class="gHudCard hours"><small>遊玩時數 HRS PLAYED</small><b>${g.playtimeMinutes?fmtBadge(g):'0h'}</b>${g.playtimeMinutes?'':'<span class="sub">未開</span>'}</div>
+ ${pctNum!==null?`<div class="gHudCard${full?' full':''}"><small>成就 ACHIEVEMENTS</small><b>${g.achievementsUnlocked}/${g.achievementsTotal}</b><span class="sub">${pctNum}%</span>${full?`<span class="trophy" title="全成就">${TROPHY}</span>`:''}<div class="gAchBar"><i style="width:${pctNum}%"></i></div></div>`:''}
+ </div>
+ ${specs.length?`<div class="gSpec">${specs.map(([k,v])=>`<div class="gSpecRow"><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>`:''}
+ </div>`;
  $('#gModal').classList.add('open');document.documentElement.classList.add('locked');document.body.classList.add('locked')}
 function closeM(){$('#gModal').classList.remove('open');document.documentElement.classList.remove('locked');document.body.classList.remove('locked')}
 addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
@@ -900,21 +1001,18 @@ function toggleChorus(){let t=curDetail;if(!t)return;let btn=$('#chorusBtn');
  else{chorusPlaying=true;let f=$('#ytFrame');if(f)f.src=`https://www.youtube-nocookie.com/embed/${t.videoId}?autoplay=1&mute=${sound?0:1}&start=${Math.floor(t.opChorusStart)}&rel=0`;
   if(audioEl)audioEl.play().catch(()=>{});if(btn)btn.textContent='♪ 副歌播放中・點我暫停'}}
 function openDetail(id){let t=T.find(x=>x.id===id);curDetail=t;chorusPlaying=true;
- let season=t.season&&t.season!=='-'?`第 ${esc(t.season)} 季`:'';
- $('#detail').innerHTML=`<button class="closeBtn" onclick="closeDetail()">✕ 關閉</button><div class="detail"><img src="${t.coverLarge}"><div class="detailRight">${stageHTML(t)}
+ let meta=[t.season&&t.season!=='-'?`第 ${t.season} 季`:'',t.category,t.status].filter(Boolean).join(' · ');
+ let score=(t.rating||t.imdbRating!=null)?`<div class="scoreRow">${t.rating?`<div class="scoreItem"><small>個人評分</small><div class="scoreVal rating${esc(t.rating.replace('+','plus'))}">${esc(t.rating)}</div></div>`:''}${t.imdbRating!=null?`<div class="scoreItem"><small>IMDb 分數</small><div class="scoreVal"><span class="star">★</span>${t.imdbRating}${t.imdbVotes?`<span class="imdbVotes">${t.imdbVotes.toLocaleString()} 票</span>`:''}</div></div>`:''}</div>`:'';
+ let specs=[['首播時間',t.premiere],['看完日期',t.finishDate||'不可考'],['單集分鐘',t.episodeMinutes?t.episodeMinutes+' 分':''],['集數',t.episodes]].filter(x=>x[1]&&x[1]!=='-'&&x[1]!=='—');
+ $('#detail').innerHTML=`<button class="closeBtn" type="button" aria-label="關閉" onclick="closeDetail()">✕</button><div class="detail"><img class="detailHero" src="${t.coverLarge}" alt="${esc(t.title)}"><div class="detailRight">${stageHTML(t)}
  <h2>${esc(t.title)}</h2>
- ${season?`<p class="seasonLine">${season}</p>`:''}
+ ${meta?`<p class="seasonLine">${esc(meta)}</p>`:''}
  ${t.review?`<p class="reviewLine">${esc(t.review)}</p>`:''}
- <p class="platformLine">平台：${esc(t.platforms.join('、')||'—')}${t.opSong?`　・　OP ${esc(t.opSong)}`:''}</p>
- <p class="tagRow">${t.tags.map(x=>`<span class="tag">#${esc(x)}</span>`).join('')}</p>
- <div class="infoGrid">
- <div class="infoCard"><small>首播時間</small><b>${esc(t.premiere||'—')}</b></div>
- <div class="infoCard"><small>看完日期</small><b>${esc(t.finishDate||'不可考')}</b></div>
- <div class="infoCard"><small>個人評分</small><b class="rateBox">${esc(t.rating||'未評分')}</b></div>
- <div class="infoCard"><small>IMDb 分數</small><b>${t.imdbRating??'—'}${t.imdbVotes?`（${t.imdbVotes.toLocaleString()} 票）`:''}</b></div>
- <div class="infoCard"><small>單集分鐘</small><b>${t.episodeMinutes} 分</b></div>
- <div class="infoCard"><small>季度</small><b>${esc(t.season&&t.season!=='-'?t.season:'—')}</b></div>
- </div>
+ ${score}
+ ${t.platforms.length?`<p class="platformLine">平台：${esc(t.platforms.join('、'))}</p>`:''}
+ ${t.opSong?`<p class="opLine"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>OP 主題曲 · ${esc(t.opSong)}</span></p>`:''}
+ ${t.tags.length?`<p class="tagRow">${t.tags.map(x=>`<span class="tag">#${esc(x)}</span>`).join('')}</p>`:''}
+ ${specs.length?`<div class="specList">${specs.map(([k,v])=>`<div class="specRow"><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>`:''}
  ${t.actors.length?`<p class="platformLine actorsLine">演員：${esc(t.actors.join('、'))}</p>`:''}
  ${t.notes?`<div class="notes">${esc(t.notes)}</div>`:''}
  </div></div>`;
