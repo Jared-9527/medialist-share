@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
 <title>Jared 影視／遊戲記錄分享</title><meta property="og:title" content="Jared 影視記錄分享"><meta property="og:description" content="140 部影視作品的評分、簡評與回顧"><meta property="og:image" content="covers/large/1.webp">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0d1017;--panel:#171c28;--chip:#1f2637;--chip2:#1f2637;--text:#f2ede4;--muted:#9aa3b5;--gold:#e8b84b;--gold2:#f5c518;--line:#2a3247}
 body.light{--bg:#f4efe4;--panel:#fffaf0;--chip:#ece3d0;--chip2:#ece3d0;--text:#221c12;--muted:#7a6f5c;--gold:#b8860b;--gold2:#b8860b;--line:#ddd0b8}
@@ -530,6 +530,73 @@ body.light .metaPill{color:#7a6f5c}
  .badge{font-size:10.5px;padding:1px 5px}
  .badge.imdb{font-size:9.5px}
  #tagSel{min-width:0;flex:1}
+}
+
+/* ===== 影視區去電競化：暗黑私人電影院（暖炭黑、膠囊、純文字分頁、零發光；遊戲區不動） ===== */
+body:not(.gameArea){--bg:#110f0e;--panel:rgba(255,248,235,.04);--chip:rgba(255,248,235,.055);--chip2:rgba(255,248,235,.055);--text:#f6f0e6;--muted:#a89c8c;--gold:#f5b041;--gold2:#f5b041;--line:rgba(255,240,214,.10);
+ background:radial-gradient(980px 480px at 50% -14%,rgba(245,176,65,.10),transparent 62%),radial-gradient(760px 420px at -10% 28%,rgba(255,205,140,.035),transparent 58%),linear-gradient(180deg,#141110,#110f0e 42%,#0e0c0b);background-attachment:fixed}
+body:not(.gameArea) header{background:rgba(17,15,14,.84);backdrop-filter:blur(16px) saturate(1.1);border-bottom:1px solid rgba(255,240,214,.08)}
+body:not(.gameArea) .brand h1{font-family:"Noto Serif TC",serif;letter-spacing:.06em}
+/* 主切換：影視區圓潤膠囊滑塊、零發光 */
+body:not(.gameArea) .bigTabs{background:rgba(255,248,235,.05);border:1px solid rgba(255,240,214,.10);border-radius:999px;padding:4px;gap:2px;backdrop-filter:blur(12px);box-shadow:none;clip-path:none}
+body.light:not(.gameArea) .bigTabs{background:rgba(120,95,40,.07);border-color:rgba(120,95,40,.16)}
+body:not(.gameArea) .bigTabs button{border-radius:999px;color:#a89c8c;letter-spacing:.08em;box-shadow:none;text-shadow:none;clip-path:none;transition:color .18s,background .18s}
+body:not(.gameArea) .bigTabs button:hover{color:#f6f0e6;background:rgba(245,176,65,.07);box-shadow:none}
+body:not(.gameArea) .bigTabs button.on{background:#f5b041;color:#1c1408!important;-webkit-text-fill-color:#1c1408!important;box-shadow:none;text-shadow:none}
+body.light:not(.gameArea) .bigTabs button.on{background:#b8860b;color:#fffaf0!important;-webkit-text-fill-color:#fffaf0!important}
+/* 次分頁：Apple TV+ 純文字＋極細不發光短線 */
+body:not(.gameArea) .subTabs{background:transparent;border:none;border-radius:0;padding:2px 4px 0;gap:6px;backdrop-filter:none;box-shadow:none;clip-path:none}
+body.light:not(.gameArea) .subTabs{background:transparent;border:none}
+body:not(.gameArea) .subTabs button{position:relative;border-radius:0;color:#9c9080;letter-spacing:.10em;padding:10px 12px 12px;box-shadow:none;text-shadow:none;clip-path:none;transition:color .18s}
+body:not(.gameArea) .subTabs button:hover{color:#e8ddcb;background:transparent;box-shadow:none}
+body:not(.gameArea) .subTabs button.on{background:transparent;color:#fffaf0!important;-webkit-text-fill-color:#fffaf0!important;box-shadow:none;text-shadow:none}
+body:not(.gameArea) .subTabs button.on::after{content:"";position:absolute;left:50%;bottom:4px;width:30px;height:2px;transform:translateX(-50%);background:#f5b041;border-radius:2px;box-shadow:none}
+body.light:not(.gameArea) .subTabs button{color:#8a7c66}
+body.light:not(.gameArea) .subTabs button:hover{color:#4a3d22}
+body.light:not(.gameArea) .subTabs button.on{color:#221c12!important;-webkit-text-fill-color:#221c12!important}
+body.light:not(.gameArea) .subTabs button.on::after{background:#b8860b}
+/* 頂部數據：無框、細垂直分隔、襯線數字 */
+body:not(.gameArea) #filmHud{gap:0;margin:10px 0 16px;padding:6px 0 2px}
+body:not(.gameArea) .filmHudCard{background:none;border:none;border-radius:0;clip-path:none;box-shadow:none;backdrop-filter:none;padding:8px 18px 6px;text-align:center;overflow:visible}
+body:not(.gameArea) .filmHudCard::before,body:not(.gameArea) .filmHudCard::after{content:none}
+body:not(.gameArea) .filmHudCard+.filmHudCard{border-left:1px solid rgba(255,240,214,.14)}
+body.light:not(.gameArea) .filmHudCard+.filmHudCard{border-left-color:rgba(120,95,40,.22)}
+body:not(.gameArea) .filmHudCard b{font-family:"Playfair Display","Noto Serif TC",serif;font-size:44px;font-weight:600;letter-spacing:.01em;color:#f6f0e6;text-shadow:none}
+body:not(.gameArea) .filmHudCard:nth-child(3) b{color:#f5b041;text-shadow:none}
+body:not(.gameArea) .filmHudCard span{font-family:"Noto Sans TC",sans-serif;font-size:11.5px;letter-spacing:.22em;color:#a89c8c;margin-top:6px}
+body.light:not(.gameArea) .filmHudCard b{color:#221c12}
+body.light:not(.gameArea) .filmHudCard:nth-child(3) b{color:#b8860b}
+body.light:not(.gameArea) .filmHudCard span{color:#7a6f5c}
+/* 篩選：全圓角膠囊、暖金實心、零發光 */
+body:not(.gameArea) #filterBar{border-radius:999px;background:rgba(255,248,235,.035);border:1px solid rgba(255,240,214,.09);box-shadow:none}
+body:not(.gameArea) #filters{border-radius:20px;background:rgba(24,20,17,.72);border:1px solid rgba(255,240,214,.09);box-shadow:none}
+body:not(.gameArea) #collapseBtn,body:not(.gameArea) .pillBtn{border-radius:999px;background:rgba(255,248,235,.06);border:1px solid rgba(255,240,214,.11);box-shadow:none}
+body:not(.gameArea) .chip{border-radius:999px;background:rgba(255,248,235,.055);border:1px solid rgba(255,240,214,.10);box-shadow:none;transition:color .15s,background .15s,border-color .15s}
+body:not(.gameArea) .chip:hover{border-color:rgba(245,176,65,.45);color:#f6f0e6;box-shadow:none}
+body:not(.gameArea) .chip.on{background:#f5b041;color:#1c1408!important;-webkit-text-fill-color:#1c1408!important;border-color:#f5b041;box-shadow:none;font-weight:700}
+body.light:not(.gameArea) .chip{background:#ece3d0;border-color:rgba(120,95,40,.18)}
+body.light:not(.gameArea) .chip.on{background:#b8860b;color:#fffaf0!important;-webkit-text-fill-color:#fffaf0!important;border-color:#b8860b;box-shadow:none}
+body:not(.gameArea) #filters select,body:not(.gameArea) .search input{border-radius:999px;background:rgba(255,248,235,.045);border:1px solid rgba(255,240,214,.12);box-shadow:none}
+body:not(.gameArea) .search input:focus,body:not(.gameArea) #filters select:focus{border-color:rgba(245,176,65,.55);box-shadow:none;outline:none}
+body.light:not(.gameArea) #filters select,body.light:not(.gameArea) .search input{background:rgba(255,255,255,.82);border-color:rgba(120,95,40,.22)}
+/* 圖示鈕：圓潤、喇叭調亮與太陽同明度 */
+body:not(.gameArea) .headBtns #soundBtn,body:not(.gameArea) .headBtns #themeBtn{border-radius:50%;background:rgba(255,248,235,.055);border:1px solid rgba(255,240,214,.14);color:#f3ead9;box-shadow:none}
+body:not(.gameArea) .headBtns #soundBtn svg{stroke:#f3ead9}
+body:not(.gameArea) #soundBtn.muted{color:#c9bda6}
+body:not(.gameArea) #soundBtn.muted svg{stroke:#c9bda6}
+body:not(.gameArea) .iconBtn:hover{border-color:rgba(245,176,65,.5);color:#f5b041;box-shadow:none}
+body.light:not(.gameArea) .headBtns #soundBtn,body.light:not(.gameArea) .headBtns #themeBtn{background:rgba(255,255,255,.78);border-color:rgba(120,95,40,.25);color:#4a3d22}
+body.light:not(.gameArea) .headBtns #soundBtn svg{stroke:#4a3d22}
+/* 卡片 hover 去霓虹（SSS 金框保留、無外發光） */
+body:not(.gameArea) .card:hover .poster{border-color:rgba(245,176,65,.42);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+body:not(.gameArea) .card.sssCard .poster{box-shadow:0 0 0 1px rgba(245,176,65,.28),0 10px 26px rgba(0,0,0,.42)}
+body:not(.gameArea) .b-sss{box-shadow:none}
+@media(max-width:1023px){
+ body:not(.gameArea) #filmHud{gap:0;margin:6px 0 12px}
+ body:not(.gameArea) .filmHudCard{padding:6px 8px 4px}
+ body:not(.gameArea) .filmHudCard b{font-size:31px}
+ body:not(.gameArea) .filmHudCard span{font-size:10px;letter-spacing:.14em}
+ body:not(.gameArea) .subTabs button{padding:9px 6px 11px}
 }
 </style></head><body><!-- v20261226-gate-fix -->
 <div id="soundGate" style="display:none"><div class="box"><div class="spk"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></div><h2>部分內容會有聲音</h2><p>點開封面時，部分電影預告與動畫 OP 會自動播放。開啟聲音，體驗最完整；之後隨時能從右上角的喇叭靜音。</p><button class="gold" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="gate(true)">開啟聲音</button><button class="mute" onclick="gate(false)">靜音瀏覽</button></div></div>
