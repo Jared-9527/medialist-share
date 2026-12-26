@@ -209,7 +209,7 @@ function card(t){let date=t.finishDate||'不可考';
  <h3>${esc(t.title)}${t.season&&t.season!=='-'?` <small style="color:var(--muted)">S${esc(t.season)}</small>`:''}</h3>
  <span class="metaPill">${esc(t.category)}・${esc(date)}</span>${t.review?`<p class="cardReview">「${esc(t.review)}」</p>`:''}</article>`}
 function toggleView(){let l=$('#grid').classList.toggle('list');$('#viewBtn').textContent=l?'格狀':'清單'}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');['wall','review','sss','stats'].forEach(x=>$('#tab-'+x).hidden=x!==b.dataset.tab);paintGold()});
+document.querySelectorAll('nav button[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');['wall','review','sss','stats'].forEach(x=>$('#tab-'+x).hidden=x!==b.dataset.tab);paintGold()});
 let audioEl=null;
 let curDetail=null,chorusPlaying=true;
 function stageHTML(t){let start=t.opChorusStart!=null?t.opChorusStart:0;
