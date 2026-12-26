@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
 <title>Jared 影視／遊戲記錄分享</title><meta property="og:title" content="Jared 影視記錄分享"><meta property="og:description" content="140 部影視作品的評分、簡評與回顧"><meta property="og:image" content="covers/large/1.webp">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0d1017;--panel:#171c28;--chip:#1f2637;--chip2:#1f2637;--text:#f2ede4;--muted:#9aa3b5;--gold:#e8b84b;--gold2:#f5c518;--line:#2a3247}
 body.light{--bg:#f4efe4;--panel:#fffaf0;--chip:#ece3d0;--chip2:#ece3d0;--text:#221c12;--muted:#7a6f5c;--gold:#b8860b;--gold2:#b8860b;--line:#ddd0b8}
@@ -304,11 +304,131 @@ body.light .gPickClose{background:rgba(255,250,240,.8)}
  #gYearGrid .gTagPill{padding:5px 7px}
  .gPickItem input,.gPickPanel .andRow input{width:22px;height:22px}
 }
+
+/* ===== 遊戲區高質感電競風 v2：碳黑／香檳金／電光青，精準幾何＋微發光（只在遊戲區生效） ===== */
+.bigTabs button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.bigTabs svg{flex:none}
+body.gameArea{--bg:#090b10;--panel:rgba(16,20,30,.72);--chip:rgba(255,255,255,.055);--chip2:rgba(255,255,255,.055);--text:#eef2f8;--muted:#8b96a9;--gold:#f5b041;--gold2:#f5b041;--line:rgba(255,255,255,.08);--cyan:#00e5ff;
+ background:
+ radial-gradient(900px 420px at 88% -8%,rgba(0,229,255,.055),transparent 60%),
+ radial-gradient(760px 420px at -8% 18%,rgba(245,176,65,.045),transparent 55%),
+ repeating-linear-gradient(0deg,rgba(160,190,230,.028) 0 1px,transparent 1px 44px),
+ repeating-linear-gradient(90deg,rgba(160,190,230,.028) 0 1px,transparent 1px 44px),
+ linear-gradient(180deg,#090b10,#0a0d13 45%,#080a0f);background-attachment:fixed}
+body.light.gameArea{--bg:#eef0f4;--panel:rgba(255,255,255,.78);--chip:rgba(20,30,50,.06);--chip2:rgba(20,30,50,.06);--text:#141a26;--muted:#5d687c;--gold:#b97d10;--gold2:#b97d10;--line:rgba(20,30,50,.14);--cyan:#0088a8;
+ background:radial-gradient(900px 420px at 88% -8%,rgba(0,160,200,.10),transparent 60%),repeating-linear-gradient(0deg,rgba(70,90,130,.045) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(70,90,130,.045) 0 1px,transparent 1px 44px),linear-gradient(180deg,#f2f4f8,#e9edf3);background-attachment:fixed}
+body.gameArea header{background:rgba(9,11,16,.78);backdrop-filter:blur(16px) saturate(1.25);border-bottom:1px solid rgba(255,255,255,.08)}
+body.light.gameArea header{background:rgba(242,244,248,.82);border-bottom-color:rgba(20,30,50,.12)}
+body.gameArea .brand h1,body.gameArea h2.sec,body.gameArea .gHero h2,body.gameArea .gReplay .y,body.gameArea .recentYear .y,body.gameArea .gBox h3{font-family:"Noto Sans TC",sans-serif;font-weight:900;letter-spacing:.04em}
+body.gameArea .brand h1{letter-spacing:.08em}
+body.gameArea .brand p{display:none}
+body.gameArea #subtitle{font-family:Rajdhani,"Noto Sans TC",sans-serif}
+body.gameArea .bigTabs,body.gameArea .subTabs{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:3px;gap:3px;backdrop-filter:blur(12px);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+body.light.gameArea .bigTabs,body.light.gameArea .subTabs{background:rgba(20,30,50,.05);border-color:rgba(20,30,50,.14)}
+body.gameArea .bigTabs button,body.gameArea .subTabs button{position:relative;border-radius:2px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);color:var(--muted);letter-spacing:.06em;transition:color .15s,background .15s,box-shadow .15s}
+body.gameArea .bigTabs button:hover,body.gameArea .subTabs button:hover{color:var(--text);background:rgba(0,229,255,.06);box-shadow:inset 0 0 0 1px rgba(0,229,255,.28)}
+body.gameArea .bigTabs button.on,body.gameArea .subTabs button.on{background:linear-gradient(180deg,rgba(245,176,65,.16),rgba(245,176,65,.05) 65%,rgba(245,176,65,.12));color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:inset 0 -2px 0 var(--gold),inset 0 0 0 1px rgba(245,176,65,.32),0 0 16px rgba(245,176,65,.14);text-shadow:0 0 12px rgba(245,176,65,.35)}
+body.light.gameArea .bigTabs button.on,body.light.gameArea .subTabs button.on{color:#141a26!important;-webkit-text-fill-color:#141a26!important;text-shadow:none}
+body.gameArea #themeBtn{position:fixed;top:14px;right:16px;bottom:auto;z-index:40;width:38px;height:38px;padding:0;border-radius:4px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);background:rgba(16,20,30,.78);border:1px solid rgba(255,255,255,.14);color:#eef2f8;font-size:0;backdrop-filter:blur(12px)}
+body.gameArea #themeBtn::before{content:"☀";font-size:17px;line-height:1}
+body.light.gameArea #themeBtn{background:rgba(255,255,255,.85);color:#141a26;border-color:rgba(20,30,50,.18)}
+body.light.gameArea #themeBtn::before{content:"☾"}
+body.gameArea #themeBtn:hover{border-color:rgba(0,229,255,.55);box-shadow:0 0 14px rgba(0,229,255,.22)}
+/* 玩家生涯戰績 HUD */
+#gameHud{display:none}
+body.gameArea #gameHud{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:4px 0 18px}
+.hudCard{position:relative;padding:16px 20px 13px;background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.08);border-radius:4px;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);backdrop-filter:blur(12px);overflow:hidden}
+.hudCard::before,.hudCard::after{content:"";position:absolute;width:14px;height:14px;pointer-events:none}
+.hudCard::before{top:6px;left:6px;border-top:1px solid rgba(0,229,255,.65);border-left:1px solid rgba(0,229,255,.65)}
+.hudCard::after{bottom:6px;right:6px;border-bottom:1px solid rgba(245,176,65,.65);border-right:1px solid rgba(245,176,65,.65)}
+body.light .hudCard{background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.55));border-color:rgba(20,30,50,.14)}
+.hudCard b{display:block;font-family:Rajdhani,"Noto Sans TC",sans-serif;font-size:42px;font-weight:700;line-height:1;letter-spacing:.02em;color:var(--text);font-variant-numeric:tabular-nums}
+.hudCard:nth-child(2) b{color:var(--gold);text-shadow:0 0 18px rgba(245,176,65,.28)}
+.hudCard span{display:block;margin-top:5px;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.28em;color:var(--muted)}
+body.gameArea h2.sec{border-left:3px solid var(--gold);padding-left:12px;text-shadow:none}
+body.gameArea .secSub{font-family:Rajdhani,"Noto Sans TC",sans-serif;letter-spacing:.05em}
+/* 篩選列與面板：毛玻璃＋銳利描邊 */
+body.gameArea .gBar{background:rgba(10,13,20,.78);backdrop-filter:blur(16px) saturate(1.2);border-block:1px solid rgba(255,255,255,.08);box-shadow:0 14px 34px rgba(0,0,0,.38)}
+body.light.gameArea .gBar{background:rgba(242,244,248,.86)}
+body.gameArea .gBar #gq{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.12);color:var(--text)}
+body.light.gameArea .gBar #gq{background:rgba(255,255,255,.8);border-color:rgba(20,30,50,.16)}
+body.gameArea .gBar #gq:focus{border-color:rgba(0,229,255,.75);box-shadow:0 0 0 1px rgba(0,229,255,.45),0 0 18px rgba(0,229,255,.22)}
+body.gameArea .gPickBtn{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(10px)}
+body.light.gameArea .gPickBtn{background:rgba(255,255,255,.82)}
+body.gameArea .gPickBtn:hover{border-color:rgba(0,229,255,.6);box-shadow:0 0 14px rgba(0,229,255,.18)}
+body.gameArea .gPickBtn.on{border-color:rgba(245,176,65,.75);color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold),0 0 14px rgba(245,176,65,.16)}
+.gPickPanel{background:rgba(10,13,20,.94);backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(255,255,255,.11)}
+body.light .gPickPanel{background:rgba(250,251,253,.97)}
+/* 海報牆卡片：底部對齊、微標籤、細進度條 */
+.gGrid{align-items:stretch}
+.gCard{position:relative;display:flex;flex-direction:column;height:100%;padding:8px 8px 10px;background:linear-gradient(165deg,rgba(255,255,255,.04),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.08);border-radius:4px;transition:transform .16s,border-color .16s,box-shadow .16s}
+body.light .gCard{background:linear-gradient(165deg,rgba(255,255,255,.92),rgba(255,255,255,.6));border-color:rgba(20,30,50,.12)}
+.gCard:hover{transform:translateY(-3px);border-color:rgba(0,229,255,.5);box-shadow:0 14px 30px rgba(0,0,0,.42),0 0 16px rgba(0,229,255,.14)}
+.gCard.full{border-color:rgba(245,176,65,.72);box-shadow:0 0 0 1px rgba(245,176,65,.22),0 10px 26px rgba(0,0,0,.4),0 0 18px rgba(245,176,65,.20)}
+.gCard.full:hover{border-color:rgba(245,176,65,.95);box-shadow:0 14px 30px rgba(0,0,0,.42),0 0 24px rgba(245,176,65,.30)}
+.gPoster{overflow:hidden;border-radius:3px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);filter:none}
+.gCard:hover .gPoster{filter:none}
+.gCard .gPoster img{transition:transform .28s ease,filter .28s ease}
+.gCard:hover .gPoster img{transform:scale(1.04)}
+.gBadge{left:7px;top:7px;padding:2px 7px;background:rgba(8,10,15,.62);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);color:#f5c86e;font-family:Rajdhani,"Noto Sans TC",sans-serif;font-size:13px;font-weight:700;letter-spacing:.06em;border-radius:3px;clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
+.gBadge.full{background:rgba(8,10,15,.62);color:#f5c86e}
+.gTrophy{position:absolute;right:7px;top:7px;z-index:3;width:27px;height:27px;display:flex;align-items:center;justify-content:center;background:rgba(8,10,15,.62);backdrop-filter:blur(8px);border:1px solid rgba(245,176,65,.65);border-radius:3px;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);color:#f5b041;filter:drop-shadow(0 0 7px rgba(245,176,65,.65))}
+.gCard h3{margin:10px 2px 4px;font-size:15.5px;line-height:1.3;height:1.3em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gMetaLine{margin:0 2px;color:var(--muted);font-family:Rajdhani,"Noto Sans TC",sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;line-height:1.35;height:1.35em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gAchWrap{margin-top:auto;padding-top:10px}
+.ach{height:3px;background:rgba(255,255,255,.10);border-radius:99px;margin:0 2px;overflow:visible}
+body.light .ach{background:rgba(20,30,50,.14)}
+.ach i{position:relative;height:100%;border-radius:99px;background:linear-gradient(90deg,#00b8d9,var(--gold));box-shadow:0 0 7px rgba(0,229,255,.35);animation:achIn .85s ease both}
+.ach i::after{content:"";position:absolute;right:-2px;top:50%;width:5px;height:5px;border-radius:50%;background:var(--gold);transform:translateY(-50%);box-shadow:0 0 8px rgba(245,176,65,.8)}
+@keyframes achIn{from{width:0}}
+.achText{margin:6px 2px 0;font-family:Rajdhani,"Noto Sans TC",sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.05em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.achText .pct{color:var(--gold)}
+/* 最近遊玩／年度回顧／詳情：同一套材質與數字字體 */
+body.gameArea .recentCard{background:linear-gradient(120deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.09);border-left:3px solid rgba(245,176,65,.75);backdrop-filter:blur(12px)}
+body.light.gameArea .recentCard{background:linear-gradient(120deg,rgba(255,255,255,.94),rgba(255,255,255,.68))}
+body.gameArea .recentCard:hover{border-color:rgba(0,229,255,.5);box-shadow:0 12px 28px rgba(0,0,0,.36),0 0 16px rgba(0,229,255,.14)}
+body.gameArea .recentYear{border-bottom:1px solid rgba(255,255,255,.10)}
+body.gameArea .recentYear .y{font-size:32px;text-shadow:none}
+body.gameArea .recentYear span,body.gameArea .recentCard .when{font-family:Rajdhani,"Noto Sans TC",sans-serif;letter-spacing:.04em}
+body.gameArea .recentCard .hrs{font-family:Rajdhani,"Noto Sans TC",sans-serif;font-size:17px;letter-spacing:.04em}
+body.gameArea .gMeta{border-radius:3px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);font-family:Rajdhani,"Noto Sans TC",sans-serif;font-weight:600}
+body.light.gameArea .gMeta{background:rgba(20,30,50,.06);border-color:rgba(20,30,50,.10)}
+body.gameArea .gHero{border:1px solid rgba(255,255,255,.10);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+body.gameArea .gHero h2{letter-spacing:.06em}
+body.gameArea .gStat{position:relative;background:rgba(9,11,16,.66);border:1px solid rgba(255,255,255,.11);backdrop-filter:blur(12px)}
+body.gameArea .gStat b{font-family:Rajdhani,"Noto Sans TC",sans-serif;font-size:31px;color:var(--gold);text-shadow:0 0 14px rgba(245,176,65,.25)}
+body.gameArea .gStat span{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.18em}
+body.gameArea .gReplay{background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(12px)}
+body.light.gameArea .gReplay{background:linear-gradient(160deg,rgba(255,255,255,.94),rgba(255,255,255,.68))}
+body.gameArea .gReplay .y{color:var(--gold);text-shadow:none;font-family:Rajdhani,"Noto Sans TC",sans-serif;letter-spacing:.03em}
+body.gameArea .gReplay .nums b,body.gameArea .podium .h{font-family:Rajdhani,"Noto Sans TC",sans-serif}
+body.gameArea .rank{background:var(--gold);color:#14100a}
+body.gameArea .gBox{background:rgba(11,14,21,.96);border:1px solid rgba(255,255,255,.11);backdrop-filter:blur(18px);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 22px rgba(0,229,255,.10)}
+body.light.gameArea .gBox{background:rgba(250,251,253,.98)}
+body.gameArea .kv div{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:4px}
+body.light.gameArea .kv div{background:rgba(20,30,50,.05);border-color:rgba(20,30,50,.10)}
+body.gameArea .kv b{font-family:Rajdhani,"Noto Sans TC",sans-serif;letter-spacing:.03em}
+body.gameArea .kv span{font-family:"JetBrains Mono","Noto Sans TC",monospace;font-size:11px;letter-spacing:.14em}
+@media(max-width:1023px){
+ body.gameArea #themeBtn{top:10px;right:12px}
+ body.gameArea #gameHud{gap:8px;margin-bottom:14px}
+ .hudCard{padding:12px 12px 10px}
+ .hudCard b{font-size:27px}
+ .hudCard span{font-size:8.5px;letter-spacing:.18em}
+ .gGrid{grid-template-columns:repeat(3,1fr);gap:10px 8px}
+ .gCard{padding:5px 5px 8px}
+ .gCard h3{font-size:13px;margin-top:8px}
+ .gMetaLine{font-size:11px}
+ .achText{font-size:11px}
+ .gBadge{font-size:11.5px;padding:1px 6px;left:5px;top:5px}
+ .gTrophy{width:23px;height:23px;right:5px;top:5px}
+ body.gameArea .recentYear .y{font-size:26px}
+}
 </style></head><body><!-- v20261226-gate-fix -->
 <div id="soundGate" style="display:none"><div class="box"><div class="spk">🔊</div><h2>部分內容會有聲音</h2><p>點開封面時，部分電影預告與動畫 OP 會自動播放。開啟聲音，體驗最完整；之後隨時能從右上角的喇叭靜音。</p><button class="gold" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="gate(true)">開啟聲音</button><button class="mute" onclick="gate(false)">靜音瀏覽</button></div></div>
 <header>
 <div class="brand"><h1>Jared 影視記錄分享</h1><p id="subtitle">已看完 113 部・觀看中 5 部・SSS 神作 14 部</p></div>
-<nav class="bigTabs" aria-label="大分類"><button data-area="film" class="on">🎬 影視</button><button data-area="game">🎮 遊戲</button></nav>
+<nav class="bigTabs" aria-label="大分類"><button data-area="film" class="on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>影視</button><button data-area="game"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.8A3 3 0 0 1 2 14v-1a4 4 0 0 1 4-4Z"/><path d="M7 12v3M5.5 13.5h3"/><circle cx="16" cy="12.5" r=".6" fill="currentColor"/><circle cx="18.5" cy="14.5" r=".6" fill="currentColor"/></svg>遊戲</button></nav>
 <div class="search"><input id="q" placeholder="搜尋作品、標籤、演員、簡評…"></div>
 <button id="soundBtn" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="toggleSound()" title="聲音開關">🔊</button>
 <nav class="subTabs" id="subTabs" aria-label="子分類"><button data-sub="wall" class="on">海報牆</button><button data-sub="sss">SSS 殿堂</button><button data-sub="stats">統計</button></nav>
@@ -324,6 +444,11 @@ body.light .gPickClose{background:rgba(255,250,240,.8)}
 <div id="grid"></div></section>
 <section id="tab-sss" hidden></section><section id="tab-stats" hidden></section>
 
+<section id="gameHud" aria-label="玩家生涯戰績">
+<div class="hudCard"><b id="hudGames">—</b><span>GAMES</span></div>
+<div class="hudCard"><b id="hudHours">—</b><span>HRS PLAYED</span></div>
+<div class="hudCard"><b id="hudPlayed">—</b><span>PLAYED</span></div>
+</section>
 <section id="tab-grecent" hidden>
 <p class="previewNote">最近遊玩依月份與詳細日期分組，每週更新 Steam 資料補日期；月份還沒補到的先放「月份待補」，依最後遊玩年份排序。</p>
 <div id="recentList"></div>
@@ -357,7 +482,7 @@ body.light .gPickClose{background:rgba(255,250,240,.8)}
 <section class="gReplays" id="replays"></section>
 </section>
 </main>
-<button id="themeBtn" onclick="toggleTheme()">☀ 淺色</button>
+<button id="themeBtn" onclick="toggleTheme()" title="深淺色切換" aria-label="深淺色切換">☀ 淺色</button>
 <dialog id="dlg"><div id="detail"></div></dialog>
 <div class="gModal" id="gModal" onclick="if(event.target===this)closeM()"><div class="gBoxWrap"><button class="gClose" type="button" aria-label="關閉" onclick="closeM()">✕</button><div class="gBox" id="gBox"></div></div></div>
 <div id="gPickBackdrop" hidden onclick="gClosePicks()"></div>
@@ -398,8 +523,9 @@ function init(){
  ['q','year','platform','sort'].forEach(id=>$('#'+id).oninput=render);
  render();sss();stats();paintGold();
 }
-function paintGold(){document.querySelectorAll('.bigTabs button.on,.subTabs button.on,.chip.on,#viewResults,.gold,#soundBtn').forEach(e=>{e.style.setProperty('color','#000','important');e.style.setProperty('-webkit-text-fill-color','#000','important');e.style.setProperty('text-align','center','important')});
-document.querySelectorAll('.bigTabs button:not(.on),.subTabs button:not(.on),.chip:not(.on)').forEach(e=>{e.style.removeProperty('color');e.style.removeProperty('-webkit-text-fill-color')})}
+function paintGold(){let tabSel=area==='game'?'':'.bigTabs button.on,.subTabs button.on,';
+document.querySelectorAll(tabSel+'.chip.on,#viewResults,.gold,#soundBtn').forEach(e=>{e.style.setProperty('color','#000','important');e.style.setProperty('-webkit-text-fill-color','#000','important');e.style.setProperty('text-align','center','important')});
+document.querySelectorAll('.bigTabs button,.subTabs button,.chip:not(.on)').forEach(e=>{if(area==='game'||!e.classList.contains('on')){e.style.removeProperty('color');e.style.removeProperty('-webkit-text-fill-color')}})}
 function syncChips(){document.querySelectorAll('.chip[data-k]').forEach(b=>b.classList.toggle('on',filters[b.dataset.k].has(b.dataset.v)));
  document.querySelectorAll('.chip[data-all]').forEach(b=>b.classList.toggle('on',filters[b.dataset.all].size===0));paintGold()}
 const rank={SSS:7,SS:6,S:5,'A+':4,A:3,B:2,'C':1,'':0};
@@ -450,13 +576,17 @@ const G=GDATA.games,R=GDATA.replays||[];
 const gCover=g=>BASE+'games-covers/'+g.coverId+'.jpg';
 const gHrs=g=>g.playtimeMinutes/60;
 const fmtH=g=>gHrs(g)>=100?Math.round(gHrs(g)).toLocaleString()+' 小時':gHrs(g)>=1?gHrs(g).toFixed(1)+' 小時':g.playtimeMinutes+' 分鐘';
+const fmtBadge=g=>gHrs(g)>=100?Math.round(gHrs(g)).toLocaleString()+'h':gHrs(g)>=1?(Math.round(gHrs(g)*10)/10)+'h':g.playtimeMinutes+'m';
+const GMETA_LABEL={'大型多人連線':'MMO','獨立製作':'獨立'};
+const TROPHY='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg>';
 const byName=n=>G.find(g=>g.name===n||g.nameEn===n);
 const gTotalH=Math.round(G.reduce((s,g)=>s+g.playtimeMinutes,0)/60);
 const gPlayed=G.filter(g=>g.playtimeMinutes>0),gFull=G.filter(g=>g.achievementsTotal&&g.achievementsUnlocked===g.achievementsTotal);
 gameSubtitle=`${G.length} 款遊戲・${gTotalH.toLocaleString()} 小時・已玩 ${gPlayed.length} 款`;
+$('#hudGames').textContent=G.length;$('#hudHours').textContent=gTotalH.toLocaleString();$('#hudPlayed').textContent=gPlayed.length;
 const top5=[...G].sort((a,b)=>b.playtimeMinutes-a.playtimeMinutes).slice(0,5);
 $('#heroBg').innerHTML=top5.map(g=>`<img src="${gCover(g)}" alt="">`).join('');
-$('#gStats').innerHTML=[[G.length,'款遊戲'],[gTotalH.toLocaleString(),'總時數'],[gPlayed.length,'已玩'],[G.length-gPlayed.length,'未開'],[G.reduce((s,g)=>s+(g.achievementsUnlocked||0),0).toLocaleString(),'解鎖成就'],[gFull.length,'全成就']].map(x=>`<div class="gStat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+$('#gStats').innerHTML=[[G.length,'GAMES'],[gTotalH.toLocaleString(),'HRS PLAYED'],[gPlayed.length,'PLAYED'],[G.length-gPlayed.length,'UNPLAYED'],[G.reduce((s,g)=>s+(g.achievementsUnlocked||0),0).toLocaleString(),'ACHIEVEMENTS'],[gFull.length,'PLATINUM']].map(x=>`<div class="gStat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
 const EXTRA={'MIMESIS':2827200,'Soulmask':2646460,'Realm of the Mad God Exalt':200210};
 $('#replays').innerHTML=[...R].sort((a,b)=>b.year-a.year).map(r=>{
  const tops=(r.top||[]).map((t,i)=>{const nm=t[0],g=byName(nm),h=t[1];
@@ -527,10 +657,11 @@ function gRender(){
  list.sort((a,b)=>s==='hours'?b.playtimeMinutes-a.playtimeMinutes:s==='new'?(b.releaseYear||0)-(a.releaseYear||0):s==='old'?(a.releaseYear||9999)-(b.releaseYear||9999):s==='ach'?((b.achievementsUnlocked||0)/(b.achievementsTotal||1))-((a.achievementsUnlocked||0)/(a.achievementsTotal||1)):a.name.localeCompare(b.name,'zh-Hant'));
  $('#gCount').textContent=list.length+' 款';
  $('#gGrid').innerHTML=list.map(g=>{const pct=g.achievementsTotal?Math.round(g.achievementsUnlocked/g.achievementsTotal*100):null;
-  return `<article class="gCard ${g.playtimeMinutes?'':'unplayed'}" onclick="openM(${G.indexOf(g)})">
-  <div class="gPoster"><img loading="lazy" src="${gCover(g)}"><span class="gBadge ${pct===100?'full':''}">${g.playtimeMinutes?fmtH(g):'未開'}${pct===100?' · 全成就':''}</span></div>
-  <h3>${esc(g.name)}</h3><span class="gMeta">${g.releaseYear||'年份未知'}</span>${(g.genres||[]).slice(0,2).map(x=>`<span class="gMeta">${esc(x)}</span>`).join('')}
-  ${pct!==null?`<div class="ach"><i style="width:${pct}%"></i></div><div class="achText">成就 ${g.achievementsUnlocked}/${g.achievementsTotal} · ${pct}%</div>`:''}
+  const meta=[g.releaseYear||'年份未知',...(g.genres||[]).slice(0,2).map(x=>GMETA_LABEL[x]||x)].join(' · ');
+  return `<article class="gCard ${g.playtimeMinutes?'':'unplayed'} ${pct===100?'full':''}" onclick="openM(${G.indexOf(g)})">
+  <div class="gPoster"><img loading="lazy" src="${gCover(g)}" alt="${esc(g.name)}"><span class="gBadge ${pct===100?'full':''}">${g.playtimeMinutes?fmtBadge(g):'未開'}</span>${pct===100?`<span class="gTrophy" title="全成就">${TROPHY}</span>`:''}</div>
+  <h3 title="${esc(g.name)}">${esc(g.name)}</h3><div class="gMetaLine" title="${esc(meta)}">${esc(meta)}</div>
+  <div class="gAchWrap"><div class="ach"><i style="width:${pct||0}%${pct?"":";opacity:0"}"></i></div><div class="achText">${pct!==null?`成就 ${g.achievementsUnlocked}/${g.achievementsTotal} · <span class="pct">${pct}%</span>`:'成就 —'}</div></div>
   </article>`}).join('')||'<p style="color:var(--muted)">沒有符合的遊戲</p>';
 }
 function openM(i){const g=G[i];const pct=g.achievementsTotal?Math.round(g.achievementsUnlocked/g.achievementsTotal*100)+'%':'—';
@@ -552,7 +683,7 @@ function effLastYear(g){let y=g.lastYear||0;if(EXACT_LAST[g.coverId])y=Math.max(
 function recentCard(g,extra){
  const exact=EXACT_LAST[g.coverId];
  const when=exact?`最後遊玩 ${exact.replaceAll('-','/')}`:(effLastYear(g)?`最後遊玩 ${effLastYear(g)} 年（月份待補）`:'最後遊玩日期待補');
- const ach=g.achievementsTotal?`🏆 ${g.achievementsUnlocked}/${g.achievementsTotal}（${Math.round(g.achievementsUnlocked/g.achievementsTotal*100)}%）<span class="ach" style="display:block;width:min(260px,60vw)"><i style="display:block;height:100%;width:${Math.round(g.achievementsUnlocked/g.achievementsTotal*100)}%;background:var(--gold)"></i></span>`:'';
+ const ach=g.achievementsTotal?`🏆 ${g.achievementsUnlocked}/${g.achievementsTotal}（${Math.round(g.achievementsUnlocked/g.achievementsTotal*100)}%）<span class="ach" style="display:block;width:min(260px,60vw);margin:8px 0 0"><i style="display:block;height:100%;width:${Math.round(g.achievementsUnlocked/g.achievementsTotal*100)}%"></i></span>`:'';
  return `<button class="recentCard" ${extra?'':`onclick="openM(${G.indexOf(g)})"`}>
  <img class="bgimg" loading="lazy" decoding="async" src="${gCover(g)}" alt=""><img loading="lazy" src="${gCover(g)}" alt="">
  <span class="rc"><h3>${esc(g.name)}</h3><p class="when">${when}${g.firstYear?`（第一次 ${g.firstYear}）`:''}</p>
