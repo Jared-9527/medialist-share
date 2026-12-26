@@ -819,7 +819,7 @@ function toggleView(){let l=$('#grid').classList.toggle('list');$('#viewBtn').te
 /* ===== 大標籤：影視 / 遊戲 ===== */
 const SUBS={film:[['wall','海報牆'],['sss','SSS 殿堂'],['stats','統計']],game:[['grecent','最近遊玩'],['gwall','海報牆'],['gannual','年度回顧']]};
 function showArea(a,s){
- area=a;if(s)sub[a]=s;
+ let prevArea=area;area=a;if(s)sub[a]=s;
  document.querySelectorAll('.bigTabs button').forEach(b=>b.classList.toggle('on',b.dataset.area===a));
  $('#subTabs').innerHTML=SUBS[a].map(([k,l])=>`<button data-sub="${k}" class="${sub[a]===k?'on':''}">${l}</button>`).join('');
  document.querySelectorAll('#subTabs button').forEach(b=>b.onclick=()=>showArea(a,b.dataset.sub));
@@ -831,6 +831,7 @@ function showArea(a,s){
  if(filmArea&&!(function(){try{return sessionStorage.gateDone}catch(e){return 1}})())$('#soundGate').style.display='flex';
  if(!filmArea)$('#soundGate').style.display='none';
  try{history.replaceState(null,'','#'+a+'/'+sub[a])}catch(e){}
+ if(!filmArea&&prevArea!=='game')animateGameHud();
  paintGold();window.scrollTo({top:0});
 }
 document.querySelectorAll('.bigTabs button').forEach(b=>b.onclick=()=>showArea(b.dataset.area));
@@ -847,6 +848,27 @@ const gTotalH=Math.round(G.reduce((s,g)=>s+g.playtimeMinutes,0)/60);
 const gPlayed=G.filter(g=>g.playtimeMinutes>0),gFull=G.filter(g=>g.achievementsTotal&&g.achievementsUnlocked===g.achievementsTotal);
 gameSubtitle=`${G.length} 款遊戲・${gTotalH.toLocaleString()} 小時・已玩 ${gPlayed.length} 款`;
 $('#hudGames').textContent=G.length;$('#hudHours').textContent=gTotalH.toLocaleString();$('#hudPlayed').textContent=gPlayed.length;
+/* 遊戲 HUD 數字跳動：進遊戲區從 0 快速增加、接近目標變慢（easeOutQuart） */
+let hudRaf=0;
+function animateGameHud(){
+ const items=[['hudGames',G.length],['hudHours',gTotalH],['hudPlayed',gPlayed.length]];
+ cancelAnimationFrame(hudRaf);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){items.forEach(([id,v])=>$('#'+id).textContent=v.toLocaleString());return}
+ const dur=1500,t0=performance.now();
+ items.forEach(([id])=>$('#'+id).textContent='0');
+ function frame(now){
+  let done=true;
+  items.forEach(([id,target],i)=>{
+   let p=Math.min(1,Math.max(0,(now-t0-i*90)/dur));
+   if(p<1)done=false;
+   let e=1-Math.pow(1-p,4);
+   $('#'+id).textContent=Math.round(target*e).toLocaleString();
+  });
+  if(!done)hudRaf=requestAnimationFrame(frame);
+  else items.forEach(([id,v])=>$('#'+id).textContent=v.toLocaleString());
+ }
+ hudRaf=requestAnimationFrame(frame);
+}
 const top5=[...G].sort((a,b)=>b.playtimeMinutes-a.playtimeMinutes).slice(0,5);
 $('#heroBg').innerHTML=top5.map(g=>`<img src="${gCover(g)}" alt="">`).join('');
 $('#gStats').innerHTML=[[G.length,'GAMES'],[gTotalH.toLocaleString(),'HRS PLAYED'],[gPlayed.length,'PLAYED'],[G.length-gPlayed.length,'UNPLAYED'],[G.reduce((s,g)=>s+(g.achievementsUnlocked||0),0).toLocaleString(),'ACHIEVEMENTS'],[gFull.length,'PLATINUM']].map(x=>`<div class="gStat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
