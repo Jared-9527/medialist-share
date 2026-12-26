@@ -444,22 +444,110 @@ html,body{overflow-x:clip;max-width:100%}
  .gBadge{font-size:10.5px;padding:1px 5px;left:4px;top:4px}
  .gTrophy{width:21px;height:21px;right:4px;top:4px}
 }
+
+/* ===== 影視區暗黑私人劇院：與遊戲區骨架統一、氣質微調（6–8px 圓角、暖銀白／微琥珀） ===== */
+body:not(.gameArea){--bg:#090b10;--panel:rgba(255,255,255,.04);--chip:rgba(255,255,255,.055);--chip2:rgba(255,255,255,.055);--text:#f4efe6;--muted:#a49a8a;--gold:#f5b041;--gold2:#f5b041;--line:rgba(255,255,255,.09);
+ background:radial-gradient(900px 460px at 50% -12%,rgba(245,176,65,.07),transparent 60%),radial-gradient(760px 420px at -8% 30%,rgba(255,214,150,.035),transparent 55%),repeating-linear-gradient(0deg,rgba(255,230,190,.018) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(255,230,190,.018) 0 1px,transparent 1px 44px),linear-gradient(180deg,#090b10,#0b0d12 45%,#08090e);background-attachment:fixed}
+body.light:not(.gameArea){--bg:#f4efe4;--panel:rgba(255,250,240,.8);--chip:#ece3d0;--chip2:#ece3d0;--text:#221c12;--muted:#7a6f5c;--gold:#b8860b;--gold2:#b8860b;--line:#ddd0b8;background:linear-gradient(180deg,#f6f0e2,#f4efe4)}
+body:not(.gameArea) header{background:rgba(9,11,16,.78);backdrop-filter:blur(16px) saturate(1.2);border-bottom:1px solid rgba(255,255,255,.08)}
+body.light:not(.gameArea) header{background:rgba(246,240,226,.85);border-bottom-color:rgba(120,95,40,.18)}
+.brand p{display:none}
+.headBtns{display:flex;gap:8px;flex:none;align-items:center}
+.headBtns #soundBtn,.headBtns #themeBtn{position:static;width:38px;height:38px;padding:0;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.13);color:#e9e2d2;font-size:16px}
+body.light .headBtns #soundBtn,body.light .headBtns #themeBtn{background:rgba(255,255,255,.75);border-color:rgba(120,95,40,.25);color:#4a3d22}
+body.gameArea .headBtns #soundBtn,body.gameArea .headBtns #themeBtn{border-radius:4px}
+.iconBtn{width:38px;height:38px;padding:0;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.13);color:#e9e2d2;backdrop-filter:blur(12px);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;font-family:inherit;transition:border-color .15s,box-shadow .15s,color .15s}
+body.light .iconBtn{background:rgba(255,255,255,.75);border-color:rgba(120,95,40,.25);color:#4a3d22}
+.iconBtn:hover{border-color:rgba(245,176,65,.6);box-shadow:0 0 14px rgba(245,176,65,.18);color:var(--gold)}
+#soundBtn.muted{color:var(--muted)}
+body.gameArea .iconBtn{border-radius:4px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+body.gameArea #themeBtn{position:static;width:38px;height:38px;font-size:16px}
+body.gameArea #themeBtn::before{content:none}
+body:not(.gameArea) .bigTabs,body:not(.gameArea) .subTabs{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:3px;gap:3px;backdrop-filter:blur(12px)}
+body.light:not(.gameArea) .bigTabs,body.light:not(.gameArea) .subTabs{background:rgba(120,95,40,.06);border-color:rgba(120,95,40,.16)}
+body:not(.gameArea) .bigTabs button,body:not(.gameArea) .subTabs button{border-radius:6px;color:var(--muted);letter-spacing:.04em;transition:color .15s,background .15s,box-shadow .15s}
+body:not(.gameArea) .bigTabs button:hover,body:not(.gameArea) .subTabs button:hover{color:var(--text);background:rgba(245,176,65,.06)}
+body:not(.gameArea) .bigTabs button.on,body:not(.gameArea) .subTabs button.on{background:linear-gradient(180deg,rgba(245,176,65,.15),rgba(245,176,65,.05) 65%,rgba(245,176,65,.11));color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:inset 0 -2px 0 var(--gold),inset 0 0 0 1px rgba(245,176,65,.3),0 0 16px rgba(245,176,65,.12)}
+body.light:not(.gameArea) .bigTabs button.on,body.light:not(.gameArea) .subTabs button.on{color:#221c12!important;-webkit-text-fill-color:#221c12!important}
+body:not(.gameArea) .search input{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.12);border-radius:8px;color:var(--text);backdrop-filter:blur(10px)}
+body.light:not(.gameArea) .search input{background:rgba(255,255,255,.8);border-color:rgba(120,95,40,.22)}
+body:not(.gameArea) .search input:focus{border-color:rgba(245,176,65,.65);box-shadow:0 0 0 1px rgba(245,176,65,.35),0 0 16px rgba(245,176,65,.15)}
+/* 影視 HUD：與遊戲 HUD 等高寬 */
+#filmHud{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:4px 0 18px}
+body.gameArea #filmHud{display:none}
+.filmHudCard{border-radius:8px;clip-path:none}
+.filmHudCard::before{border-color:rgba(245,176,65,.55)}
+.filmHudCard:nth-child(3) b{color:var(--gold);text-shadow:0 0 18px rgba(245,176,65,.28)}
+.filmHudCard:nth-child(2) b{color:var(--text);text-shadow:none}
+/* 篩選瘦身 */
+body:not(.gameArea) #filterBar{border-radius:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(12px)}
+body.light:not(.gameArea) #filterBar{background:rgba(255,250,240,.8);border-color:rgba(120,95,40,.18)}
+#collapseBtn,.pillBtn{border-radius:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+body.light #collapseBtn,body.light .pillBtn{background:#ece3d0;border-color:rgba(120,95,40,.2)}
+body:not(.gameArea) #filters{border-radius:8px;background:rgba(13,15,21,.72);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(16px) saturate(1.15)}
+body.light:not(.gameArea) #filters{background:rgba(255,250,240,.85)}
+.chip{border-radius:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);transition:border-color .15s,color .15s,box-shadow .15s}
+body.light .chip{background:#ece3d0;border-color:rgba(120,95,40,.18)}
+.chip:hover{border-color:rgba(245,176,65,.5)}
+.chip.on{background:linear-gradient(180deg,rgba(245,176,65,.18),rgba(245,176,65,.07));color:#f7cf8a!important;-webkit-text-fill-color:#f7cf8a!important;border-color:rgba(245,176,65,.65);box-shadow:inset 0 -2px 0 var(--gold);font-weight:700}
+body.light .chip.on{color:#7a5806!important;-webkit-text-fill-color:#7a5806!important}
+.statusRow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.statusRow::-webkit-scrollbar{display:none}
+.statusRow .chip,.statusRow .flabel{flex:none}
+.selectRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.selectRow select{width:100%;min-width:0}
+#filters select{border-radius:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.11);color:var(--text);padding:9px 12px}
+body.light #filters select{background:#fffaf0;border-color:rgba(120,95,40,.22)}
+#resultCount{font-size:13px;letter-spacing:.04em;margin:12px 2px 10px}
+/* 海報牆卡片 */
+#grid{min-width:0}
+.card{min-width:0;transition:transform .16s}
+.card:hover{transform:translateY(-3px)}
+.poster{border-radius:8px;border:1px solid rgba(255,255,255,.08);transition:border-color .16s,box-shadow .16s}
+.card:hover .poster{border-color:rgba(245,176,65,.45);box-shadow:0 14px 30px rgba(0,0,0,.45),0 0 16px rgba(245,176,65,.12)}
+.card img{border-radius:8px;transition:transform .28s ease}
+.card:hover img{transform:scale(1.03)}
+.card.sssCard .poster{border-color:rgba(245,176,65,.75);box-shadow:0 0 0 1px rgba(245,176,65,.25),0 10px 26px rgba(0,0,0,.42),0 0 20px rgba(245,176,65,.22)}
+.card.ssCard .poster{border-color:rgba(232,201,140,.45);box-shadow:0 0 12px rgba(232,201,140,.10)}
+.badge{top:6px;padding:1px 7px;border-radius:6px;background:rgba(8,10,15,.55);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);font-size:12px}
+.badge.rate{left:6px}.badge.imdb{right:6px;color:#f5c86e;font-size:11px}
+.b-sss{background:linear-gradient(160deg,rgba(30,22,6,.88),rgba(12,10,5,.82));color:#f5b041;border-color:rgba(245,176,65,.8);box-shadow:0 0 10px rgba(245,176,65,.4)}
+.b-ss{background:rgba(8,10,15,.55);color:#e8c98c;border-color:rgba(232,201,140,.55)}
+.b-s{background:rgba(8,10,15,.55);color:#d7dce6}
+.b-a,.b-other{background:rgba(8,10,15,.5);color:rgba(255,255,255,.9)}
+.card h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:2.7em;margin:9px 2px 4px}
+.metaPill{display:block;background:none;border:none;padding:0;margin:0 2px;color:var(--muted);font-size:12.5px;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.light .metaPill{color:#7a6f5c}
+.cardReview{border-left:2px solid rgba(245,176,65,.55);padding-left:8px;margin:.45rem 2px 0;-webkit-line-clamp:3}
+@media(max-width:1023px){
+ .brand{flex:1;min-width:0}
+ .headBtns{order:2}
+ #filmHud{gap:8px;margin-bottom:14px}
+ #grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px}
+ .card h3{font-size:13px;height:2.7em}
+ .metaPill{font-size:11px}
+ .cardReview{font-size:12.5px;line-height:1.55}
+ .badge{font-size:10.5px;padding:1px 5px}
+ .badge.imdb{font-size:9.5px}
+ #tagSel{min-width:0;flex:1}
+}
 </style></head><body><!-- v20261226-gate-fix -->
-<div id="soundGate" style="display:none"><div class="box"><div class="spk">🔊</div><h2>部分內容會有聲音</h2><p>點開封面時，部分電影預告與動畫 OP 會自動播放。開啟聲音，體驗最完整；之後隨時能從右上角的喇叭靜音。</p><button class="gold" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="gate(true)">開啟聲音</button><button class="mute" onclick="gate(false)">靜音瀏覽</button></div></div>
+<div id="soundGate" style="display:none"><div class="box"><div class="spk"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></div><h2>部分內容會有聲音</h2><p>點開封面時，部分電影預告與動畫 OP 會自動播放。開啟聲音，體驗最完整；之後隨時能從右上角的喇叭靜音。</p><button class="gold" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="gate(true)">開啟聲音</button><button class="mute" onclick="gate(false)">靜音瀏覽</button></div></div>
 <header>
 <div class="brand"><h1>Jared 影視記錄分享</h1><p id="subtitle">已看完 113 部・觀看中 5 部・SSS 神作 14 部</p></div>
 <nav class="bigTabs" aria-label="大分類"><button data-area="film" class="on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>影視</button><button data-area="game"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.8A3 3 0 0 1 2 14v-1a4 4 0 0 1 4-4Z"/><path d="M7 12v3M5.5 13.5h3"/><circle cx="16" cy="12.5" r=".6" fill="currentColor"/><circle cx="18.5" cy="14.5" r=".6" fill="currentColor"/></svg>遊戲</button></nav>
 <div class="search"><input id="q" placeholder="搜尋作品、標籤、演員、簡評…"></div>
-<button id="soundBtn" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="toggleSound()" title="聲音開關">🔊</button>
+<div class="headBtns"><button id="soundBtn" class="iconBtn" onclick="toggleSound()" title="聲音開關" aria-label="聲音開關"></button><button id="themeBtn" class="iconBtn" onclick="toggleTheme()" title="深淺色切換" aria-label="深淺色切換">☀</button></div>
 <nav class="subTabs" id="subTabs" aria-label="子分類"><button data-sub="wall" class="on">海報牆</button><button data-sub="sss">SSS 殿堂</button><button data-sub="stats">統計</button></nav>
 </header>
 <main>
+<section id="filmHud" aria-label="影視數據"><div class="hudCard filmHudCard"><b id="hudDone">—</b><span>WATCHED 已看完</span></div><div class="hudCard filmHudCard"><b id="hudWatching">—</b><span>WATCHING 觀看中</span></div><div class="hudCard filmHudCard"><b id="hudSss">—</b><span>SSS 神作</span></div></section>
 <section id="tab-wall">
 <div id="filterBar"><button id="collapseBtn" onclick="toggleFilters()">⇄ 篩選 <span id="collapseLabel">收合 ∧</span></button><span id="totalLabel">全部 140 部</span>
 <div class="widthCtl"><span>卡片寬度</span><input type="range" min="160" max="340" value="190" oninput="setCW(this.value)"><span id="cwVal">190px</span><button class="pillBtn" onclick="toggleView()" id="viewBtn">清單</button></div></div>
 <div id="filters"><div id="filterRows"></div>
 <div class="frow" id="activeChips"></div>
-<button id="viewResults" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center!important;display:block;width:100%" onclick="toggleFilters(true)">看結果（140 部）</button></div>
+</div>
 <div id="resultCount"></div>
 <div id="grid"></div></section>
 <section id="tab-sss" hidden></section><section id="tab-stats" hidden></section>
@@ -502,7 +590,6 @@ html,body{overflow-x:clip;max-width:100%}
 <section class="gReplays" id="replays"></section>
 </section>
 </main>
-<button id="themeBtn" onclick="toggleTheme()" title="深淺色切換" aria-label="深淺色切換">☀ 淺色</button>
 <dialog id="dlg"><div id="detail"></div></dialog>
 <div class="gModal" id="gModal" onclick="if(event.target===this)closeM()"><div class="gBoxWrap"><button class="gClose" type="button" aria-label="關閉" onclick="closeM()">✕</button><div class="gBox" id="gBox"></div></div></div>
 <div id="gPickBackdrop" hidden onclick="gClosePicks()"></div>
@@ -513,27 +600,25 @@ let T=[],sound=(function(){try{return localStorage.sound!=='0'}catch(e){return t
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function gate(v){sound=v;localStorage.sound=v?'1':'0';sessionStorage.gateDone=1;$('#soundGate').style.display='none';updSound()}
 function toggleSound(){sound=!sound;localStorage.sound=sound?'1':'0';updSound()}
-function updSound(){$('#soundBtn').textContent=sound?'🔊':'🔇'}
+function updSound(){$('#soundBtn').innerHTML=sound?'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>':'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 6 6M22 9l-6 6"/></svg>';$('#soundBtn').classList.toggle('muted',!sound)}
 updSound();
-function toggleTheme(){let l=document.body.classList.toggle('light');$('#themeBtn').textContent=l?'☾ 深色':'☀ 淺色'}
+function toggleTheme(){let l=document.body.classList.toggle('light');$('#themeBtn').textContent=l?'☾':'☀'}
 function setCW(v){document.documentElement.style.setProperty('--cw',v+'px');$('#cwVal').textContent=v+'px'}
 function toggleFilters(collapse){let f=$('#filters'),hide=collapse===true?true:f.style.display!=='none';f.style.display=hide?'none':'';$('#collapseLabel').textContent=hide?'展開 ∨':'收合 ∧'}
 const BASE='';fetch('data.json').then(r=>r.json()).then(d=>{T=d;init()});
 function counts(key){let m={};T.forEach(t=>{(Array.isArray(t[key])?t[key]:[t[key]]).forEach(v=>{if(v)m[v]=(m[v]||0)+1})});return m}
 function init(){
  let done=T.filter(t=>t.status==='已看完').length,watching=T.filter(t=>t.status==='觀看中').length,sssN=T.filter(t=>t.rating==='SSS').length;
- filmSubtitle=`已看完 ${done} 部・觀看中 ${watching} 部・SSS 神作 ${sssN} 部`;if(area==='film')$('#subtitle').textContent=filmSubtitle;
+ filmSubtitle=`已看完 ${done} 部・觀看中 ${watching} 部・SSS 神作 ${sssN} 部`;if(area==='film')$('#subtitle').textContent=filmSubtitle;$('#hudDone').textContent=done;$('#hudWatching').textContent=watching;$('#hudSss').textContent=sssN;
  $('#totalLabel').textContent=`全部 ${T.length} 部`;
  let html='';
  [['rating','個人評分','全部評分',['SSS','SS','S','A+','A','B','C']],['category','類別','全部類別'],['status','狀態','全部狀態']].forEach(([k,label,allLabel,order])=>{
   let c=counts(k),keys=order?order.filter(x=>c[x]):Object.keys(c).sort((a,b)=>c[b]-c[a]);
-  html+=`<div class="frow"><span class="flabel">${label}</span><button class="chip on" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" data-all="${k}">${allLabel}</button>`+keys.map(v=>`<button class="chip" data-k="${k}" data-v="${esc(v)}">${esc(v)}</button>`).join('')+'</div>';
+  html+=`<div class="frow${k==='status'?' statusRow':''}"><span class="flabel">${label}</span><button class="chip on" data-all="${k}">${allLabel}</button>`+keys.map(v=>`<button class="chip" data-k="${k}" data-v="${esc(v)}">${esc(v)}</button>`).join('')+'</div>';
   if(k==='category'){let tc=counts('tags');
    html+=`<div class="frow"><span class="flabel">標籤</span><select id="tagSel"><option value="">全部標籤</option>`+Object.keys(tc).sort((a,b)=>tc[b]-tc[a]).map(v=>`<option value="${esc(v)}">${esc(v)} ${tc[v]}</option>`).join('')+'</select></div>'}
  });
- html+=`<div class="frow"><span class="flabel"></span><span style="color:var(--muted)">首播年份</span><select id="year"><option value="">全部年份</option></select>
- <span style="color:var(--muted)">平台</span><select id="platform"><option value="">全部平台</option></select>
- <span style="color:var(--muted)">排序</span><select id="sort"><option value="finish">看完日期新到舊</option><option value="rating">評分高到低</option><option value="imdb">IMDb 高到低</option><option value="premiere">首播新到舊</option></select></div>`;
+ html+=`<div class="frow selectRow"><select id="year" aria-label="首播年份"><option value="">年份</option></select><select id="platform" aria-label="平台"><option value="">平台</option></select><select id="sort" aria-label="排序"><option value="finish">排序・看完新到舊</option><option value="rating">評分高到低</option><option value="imdb">IMDb 高到低</option><option value="premiere">首播新到舊</option></select></div>`;
  $('#filterRows').innerHTML=html;
  document.querySelectorAll('.chip[data-k]').forEach(b=>b.onclick=()=>{let s=filters[b.dataset.k];s.has(b.dataset.v)?s.delete(b.dataset.v):s.add(b.dataset.v);syncChips();render()});
  document.querySelectorAll('.chip[data-all]').forEach(b=>b.onclick=()=>{filters[b.dataset.all].clear();syncChips();render()});
@@ -543,9 +628,7 @@ function init(){
  ['q','year','platform','sort'].forEach(id=>$('#'+id).oninput=render);
  render();sss();stats();paintGold();
 }
-function paintGold(){let tabSel=area==='game'?'':'.bigTabs button.on,.subTabs button.on,';
-document.querySelectorAll(tabSel+'.chip.on,#viewResults,.gold,#soundBtn').forEach(e=>{e.style.setProperty('color','#000','important');e.style.setProperty('-webkit-text-fill-color','#000','important');e.style.setProperty('text-align','center','important')});
-document.querySelectorAll('.bigTabs button,.subTabs button,.chip:not(.on)').forEach(e=>{if(area==='game'||!e.classList.contains('on')){e.style.removeProperty('color');e.style.removeProperty('-webkit-text-fill-color')}})}
+function paintGold(){document.querySelectorAll('.gold').forEach(e=>{e.style.setProperty('color','#000','important');e.style.setProperty('-webkit-text-fill-color','#000','important');e.style.setProperty('text-align','center','important')})}
 function syncChips(){document.querySelectorAll('.chip[data-k]').forEach(b=>b.classList.toggle('on',filters[b.dataset.k].has(b.dataset.v)));
  document.querySelectorAll('.chip[data-all]').forEach(b=>b.classList.toggle('on',filters[b.dataset.all].size===0));paintGold()}
 const rank={SSS:7,SS:6,S:5,'A+':4,A:3,B:2,'C':1,'':0};
@@ -554,19 +637,18 @@ function filtered(){let q=$('#q').value.toLowerCase();
  return T.filter(t=>(!filters.rating.size||filters.rating.has(t.rating))&&(!filters.category.size||filters.category.has(t.category))&&(!filters.status.size||filters.status.has(t.status))&&(!tagFilter||t.tags.includes(tagFilter))&&(!$('#year').value||(t.premiere||'').startsWith($('#year').value))&&(!$('#platform').value||t.platforms.includes($('#platform').value))&&(!q||JSON.stringify(t).toLowerCase().includes(q)))}
 function render(){let list=filtered(),s=$('#sort').value;
  list.sort((a,b)=>(s==='rating'?rank[b.rating]-rank[a.rating]:s==='imdb'?(b.imdbRating||0)-(a.imdbRating||0):s==='premiere'?dateKey(b.premiere)-dateKey(a.premiere):dateKey(b.finishDate)-dateKey(a.finishDate))||dateKey(b.finishDate)-dateKey(a.finishDate));
- $('#resultCount').textContent=list.length===T.length?'':`找到 ${list.length} 部（全部共 ${T.length} 部）`;
- $('#viewResults').textContent=`看結果（${list.length} 部）`;
- let act=[];Object.entries(filters).forEach(([k,set])=>set.forEach(v=>act.push(`<button class="chip on" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="removeFilter('${k}','${esc(v)}')">${esc(v)} ✕</button>`)));
- if(tagFilter)act.push(`<button class="chip on" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="removeTag()">${esc(tagFilter)} ✕</button>`);
- if($('#year').value)act.push(`<button class="chip on" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="$('#year').value='';render()">${esc($('#year').value)} ✕</button>`);
- if($('#platform').value)act.push(`<button class="chip on" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="$('#platform').value='';render()">${esc($('#platform').value)} ✕</button>`);
+ $('#resultCount').textContent=list.length===T.length?`共 ${T.length} 部`:`共 ${list.length} 部（全部 ${T.length} 部）`;
+ let act=[];Object.entries(filters).forEach(([k,set])=>set.forEach(v=>act.push(`<button class="chip on" onclick="removeFilter('${k}','${esc(v)}')">${esc(v)} ✕</button>`)));
+ if(tagFilter)act.push(`<button class="chip on" onclick="removeTag()">${esc(tagFilter)} ✕</button>`);
+ if($('#year').value)act.push(`<button class="chip on" onclick="$('#year').value='';render()">${esc($('#year').value)} ✕</button>`);
+ if($('#platform').value)act.push(`<button class="chip on" onclick="$('#platform').value='';render()">${esc($('#platform').value)} ✕</button>`);
  $('#activeChips').innerHTML=act.join('')+(act.length?'<button class="chip" onclick="clearFilters()">清除全部篩選</button>':'');
  $('#grid').innerHTML=list.map(card).join('')||'<p>沒有符合的作品</p>';paintGold()}
 function removeFilter(k,v){filters[k].delete(v);syncChips();render()}
 function removeTag(){tagFilter='';$('#tagSel').value='';render()}
 function clearFilters(){Object.values(filters).forEach(s=>s.clear());tagFilter='';$('#tagSel').value='';$('#year').value='';$('#platform').value='';$('#q').value='';syncChips();render()}
 function card(t){let date=t.finishDate||'不可考';
- return `<article class="card" onclick="openDetail(${t.id})"><div class="poster"><img loading="lazy" src="${t.coverThumb}" alt="${esc(t.title)}">
+ return `<article class="card${t.rating==='SSS'?' sssCard':t.rating==='SS'?' ssCard':''}" onclick="openDetail(${t.id})"><div class="poster"><img loading="lazy" src="${t.coverThumb}" alt="${esc(t.title)}">
  ${t.rating?`<span class="badge rate ${t.rating==='SSS'?'b-sss':t.rating==='SS'?'b-ss':t.rating==='S'?'b-s':t.rating.startsWith('A')?'b-a':'b-other'}">${esc(t.rating)}</span>`:''}<span class="badge imdb">IMDb ${t.imdbRating??'—'}</span>
  <div class="hover">${esc(t.category)}・${esc(t.status)}<br>${esc(t.platforms.join('、'))}<br>${esc(t.review)}<br>看完 ${esc(t.finishDate||'不可考')}</div></div>
  <h3>${esc(t.title)}${t.season&&t.season!=='-'?` <small style="color:var(--muted)">S${esc(t.season)}</small>`:''}</h3>
@@ -583,7 +665,7 @@ function showArea(a,s){
  ['wall','sss','stats','grecent','gwall','gannual'].forEach(x=>{let el=$('#tab-'+x);if(el)el.hidden=x!==sub[a]});
  let filmArea=a==='film';document.body.classList.toggle('gameArea',!filmArea);
  document.querySelector('.search').style.display=filmArea?'':'none';
- $('#soundBtn').style.display=filmArea?'':'none';
+ $('#soundBtn').style.visibility=filmArea?'':'hidden';
  $('#subtitle').textContent=filmArea?filmSubtitle:gameSubtitle;
  if(filmArea&&!(function(){try{return sessionStorage.gateDone}catch(e){return 1}})())$('#soundGate').style.display='flex';
  if(!filmArea)$('#soundGate').style.display='none';
