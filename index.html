@@ -278,9 +278,9 @@ function init(){
  filmSubtitle=`已看完 ${done} 部・觀看中 ${watching} 部・SSS 神作 ${sssN} 部`;if(area==='film')$('#subtitle').textContent=filmSubtitle;
  $('#totalLabel').textContent=`全部 ${T.length} 部`;
  let html='';
- [['rating','個人評分','全部評分',['SSS','SS','S','A+','A','B','C-','']],['category','類別','全部類別'],['status','狀態','全部狀態']].forEach(([k,label,allLabel,order])=>{
-  let c=counts(k),keys=order?order.filter(x=>x===''||c[x]):Object.keys(c).sort((a,b)=>c[b]-c[a]);
-  html+=`<div class="frow"><span class="flabel">${label}</span><button class="chip on" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" data-all="${k}">${allLabel}</button>`+keys.map(v=>`<button class="chip" data-k="${k}" data-v="${esc(v)}">${esc(v||'未評分')}</button>`).join('')+'</div>';
+ [['rating','個人評分','全部評分',['SSS','SS','S','A+','A','B','C-']],['category','類別','全部類別'],['status','狀態','全部狀態']].forEach(([k,label,allLabel,order])=>{
+  let c=counts(k),keys=order?order.filter(x=>c[x]):Object.keys(c).sort((a,b)=>c[b]-c[a]);
+  html+=`<div class="frow"><span class="flabel">${label}</span><button class="chip on" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" data-all="${k}">${allLabel}</button>`+keys.map(v=>`<button class="chip" data-k="${k}" data-v="${esc(v)}">${esc(v)}</button>`).join('')+'</div>';
   if(k==='category'){let tc=counts('tags');
    html+=`<div class="frow"><span class="flabel">標籤</span><select id="tagSel"><option value="">全部標籤</option>`+Object.keys(tc).sort((a,b)=>tc[b]-tc[a]).map(v=>`<option value="${esc(v)}">${esc(v)} ${tc[v]}</option>`).join('')+'</select></div>'}
  });
@@ -308,7 +308,7 @@ function render(){let list=filtered(),s=$('#sort').value;
  list.sort((a,b)=>(s==='rating'?rank[b.rating]-rank[a.rating]:s==='imdb'?(b.imdbRating||0)-(a.imdbRating||0):s==='premiere'?dateKey(b.premiere)-dateKey(a.premiere):dateKey(b.finishDate)-dateKey(a.finishDate))||dateKey(b.finishDate)-dateKey(a.finishDate));
  $('#resultCount').textContent=list.length===T.length?'':`找到 ${list.length} 部（全部共 ${T.length} 部）`;
  $('#viewResults').textContent=`看結果（${list.length} 部）`;
- let act=[];Object.entries(filters).forEach(([k,set])=>set.forEach(v=>act.push(`<button class="chip on" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="removeFilter('${k}','${esc(v)}')">${esc(v||'未評分')} ✕</button>`)));
+ let act=[];Object.entries(filters).forEach(([k,set])=>set.forEach(v=>act.push(`<button class="chip on" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="removeFilter('${k}','${esc(v)}')">${esc(v)} ✕</button>`)));
  if(tagFilter)act.push(`<button class="chip on" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="removeTag()">${esc(tagFilter)} ✕</button>`);
  if($('#year').value)act.push(`<button class="chip on" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="$('#year').value='';render()">${esc($('#year').value)} ✕</button>`);
  if($('#platform').value)act.push(`<button class="chip on" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="$('#platform').value='';render()">${esc($('#platform').value)} ✕</button>`);
