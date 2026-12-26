@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
-<title>Jared 影視記錄分享</title><meta property="og:title" content="Jared 影視記錄分享"><meta property="og:description" content="140 部影視作品的評分、簡評與回顧"><meta property="og:image" content="covers/large/1.webp">
+<title>Jared 影視／遊戲記錄分享</title><meta property="og:title" content="Jared 影視記錄分享"><meta property="og:description" content="140 部影視作品的評分、簡評與回顧"><meta property="og:image" content="covers/large/1.webp">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0d1017;--panel:#171c28;--chip:#1f2637;--chip2:#1f2637;--text:#f2ede4;--muted:#9aa3b5;--gold:#e8b84b;--gold2:#f5c518;--line:#2a3247}
@@ -125,13 +125,90 @@ h2.sec{font-family:"Noto Serif TC",serif}
 nav button.on,.chip.on,#viewResults,.gold,#soundBtn{color:#000!important;font-weight:700!important;-webkit-text-fill-color:#000!important;text-align:center!important;forced-color-adjust:none}
 #viewResults{display:block;text-align:center!important}
 @media(min-width:1024px){.closeBtn{display:none}}
+
+/* ===== 大標籤預覽 ===== */
+header{flex-wrap:wrap}
+.bigTabs{display:flex;background:var(--panel);border-radius:999px;padding:4px;gap:2px}
+.bigTabs button{background:transparent;color:var(--muted);border:none;border-radius:999px;padding:9px 26px;cursor:pointer;font-size:16px;font-weight:700;white-space:nowrap;font-family:inherit}
+.bigTabs button.on{background:var(--gold);color:#000!important;font-weight:700}
+.subTabs{order:5;flex-basis:100%;display:flex;background:var(--panel);border-radius:999px;padding:4px;gap:2px}
+.subTabs button{flex:1;background:transparent;color:var(--muted);border:none;border-radius:999px;padding:8px 12px;cursor:pointer;font-size:15px;font-weight:700;white-space:nowrap;font-family:inherit}
+.subTabs button.on{background:var(--gold);color:#000!important;font-weight:700}
+.previewNote{color:var(--muted);font-size:13px;margin:10px 2px 0}
+body.light .gStat,body.light .gReplay,body.light .recentCard,body.light .gBox{background:#fffaf0}
+.gHero{position:relative;margin:8px 0 18px;border-radius:20px;overflow:hidden;border:1px solid var(--line);min-height:300px;display:flex;align-items:flex-end}
+.gHero .bg{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr)}
+.gHero .bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
+.gHero .veil{position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,rgba(13,16,23,.96))}
+.gHero .in{position:relative;padding:28px;width:100%;color:#f2ede4}
+.gHero h2{font-family:"Noto Serif TC",serif;font-size:42px;margin:0 0 6px}
+.gHero p{color:#d8d2c4;margin:0 0 18px}
+.gStats{display:flex;gap:12px;flex-wrap:wrap}
+.gStat{background:rgba(23,28,40,.88);border:1px solid var(--line);border-radius:14px;padding:12px 18px;min-width:125px}
+.gStat b{font-size:27px;color:var(--gold);display:block;line-height:1.1}.gStat span{color:var(--muted);font-size:13px}
+.secSub{color:var(--muted);margin:0 0 16px}
+.gReplays{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.gReplay{background:linear-gradient(160deg,var(--chip),var(--panel));border:1px solid var(--line);border-radius:18px;padding:20px}
+.gReplay .y{font-family:"Noto Serif TC",serif;font-size:38px;font-weight:900;color:var(--gold);line-height:1}
+.gReplay .nums{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0;color:var(--muted);font-size:14px}
+.gReplay .nums b{color:var(--text);font-size:18px}
+.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.podium figure{margin:0;cursor:pointer}.podium img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;display:block;background:var(--chip)}
+.podium figcaption{font-size:13px;margin-top:6px;line-height:1.35}.podium .h{color:var(--gold);font-weight:900}
+.rank{display:inline-block;background:var(--gold);color:#000;font-weight:900;border-radius:6px;padding:0 7px;margin-right:5px}
+.gBar{position:sticky;top:118px;z-index:8;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);display:flex;gap:10px;flex-wrap:wrap;margin:18px -14px;padding:14px;border-block:1px solid var(--line);align-items:center}
+.gBar select,.gBar input{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:15px;font-family:inherit}
+.gChip{padding:9px 16px;border-radius:999px;background:var(--panel);border:1px solid var(--line);cursor:pointer;font-weight:700;color:var(--text);font-family:inherit}
+.gChip.on{background:var(--gold);color:#000!important;border-color:var(--gold)}
+.gGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
+.gCard{cursor:pointer}.gPoster{position:relative}.gCard img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px;display:block;background:var(--panel)}
+.gCard.unplayed img{filter:grayscale(.7) brightness(.65)}
+.gBadge{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.78);color:var(--gold2);font-weight:900;border-radius:8px;padding:3px 9px;font-size:13px;z-index:2}
+.gBadge.full{background:var(--gold);color:#000}
+.gCard h3{margin:10px 0 6px;font-size:16px;line-height:1.35}
+.gMeta{display:inline-block;background:var(--chip);color:var(--muted);border-radius:999px;padding:3px 10px;font-size:13px;margin:0 5px 5px 0}
+.ach{height:6px;background:var(--chip);border-radius:99px;margin-top:9px;overflow:hidden}.ach i{display:block;height:100%;background:var(--gold)}
+.achText{color:var(--muted);font-size:13px;margin-top:5px}
+.recentYear{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:30px 0 4px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.recentYear .y{font-family:"Noto Serif TC",serif;font-size:40px;font-weight:900}
+.recentYear span{color:var(--muted)}
+.recentList{display:grid;grid-template-columns:repeat(auto-fill,minmax(430px,1fr));gap:14px;margin-top:14px}
+.recentCard{position:relative;display:flex;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;overflow:hidden;text-align:left;color:inherit;font-family:inherit;width:100%}
+.recentCard .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.16;filter:blur(2px)}
+.recentCard>img{position:relative;width:92px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;flex:none}
+.recentCard .rc{position:relative;min-width:0}
+.recentCard h3{margin:0 0 6px;font-size:20px;line-height:1.3}
+.recentCard .when{color:var(--muted);font-size:14px;margin:0 0 8px}
+.recentCard .hrs{color:var(--gold);font-weight:900}
+html.locked,body.locked{overflow:hidden;overscroll-behavior:none}
+.gModal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:40;padding:18px;overscroll-behavior:contain}
+.gModal.open{display:flex}.gBoxWrap{position:relative;max-width:860px;width:100%}
+.gBox{background:var(--panel);border:1px solid var(--line);border-radius:20px;width:100%;display:grid;grid-template-columns:300px 1fr;overflow:hidden;max-height:92dvh;overscroll-behavior:contain}
+.gClose{position:absolute;top:10px;right:10px;z-index:5;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(13,16,23,.82);color:#f5efe0;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.gBox>img{width:100%;height:100%;object-fit:cover}.gBox .info{padding:26px;overflow:auto}
+.gBox h3{font-family:"Noto Serif TC",serif;font-size:30px;margin:0 0 12px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.kv div{background:var(--chip);border-radius:12px;padding:12px}.kv span{color:var(--muted);font-size:13px;display:block}.kv b{font-size:18px}
+@media(max-width:1023px){
+ .bigTabs{order:3;flex:1}.bigTabs button{flex:1;padding:8px 10px;font-size:15px}
+ .search{order:4;flex-basis:100%}.subTabs{order:5}
+ .gGrid{grid-template-columns:repeat(3,1fr);gap:12px}.gCard h3{font-size:14px}
+ .gHero h2{font-size:31px}.gHero .in{padding:20px 16px}.gStat{min-width:calc(50% - 6px);flex:1}
+ .gReplays{grid-template-columns:1fr}.recentList{grid-template-columns:1fr}
+ .recentCard>img{width:76px}.recentCard h3{font-size:17px}.recentYear .y{font-size:32px}
+ .gBar{top:150px;margin-inline:-10px}
+ .gModal{padding:12px}.gBox{grid-template-columns:1fr;overflow-y:auto;max-height:94dvh}
+ .gBox>img{width:auto;max-width:100%;height:min(50dvh,480px);aspect-ratio:2/3;object-fit:cover;justify-self:center}
+ .gBox .info{overflow:visible;padding:20px}.gClose{width:44px;height:44px}
+}
+.bigTabs button.on,.subTabs button.on{color:#000!important;-webkit-text-fill-color:#000!important;text-align:center!important;forced-color-adjust:none}
 </style></head><body><!-- v20261226-gate-fix -->
-<div id="soundGate"><div class="box"><div class="spk">🔊</div><h2>部分內容會有聲音</h2><p>點開封面時，部分電影預告與動畫 OP 會自動播放。開啟聲音，體驗最完整；之後隨時能從右上角的喇叭靜音。</p><button class="gold" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="gate(true)">開啟聲音</button><button class="mute" onclick="gate(false)">靜音瀏覽</button></div></div>
+<div id="soundGate" style="display:none"><div class="box"><div class="spk">🔊</div><h2>部分內容會有聲音</h2><p>點開封面時，部分電影預告與動畫 OP 會自動播放。開啟聲音，體驗最完整；之後隨時能從右上角的喇叭靜音。</p><button class="gold" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="gate(true)">開啟聲音</button><button class="mute" onclick="gate(false)">靜音瀏覽</button></div></div>
 <header>
 <div class="brand"><h1>Jared 影視記錄分享</h1><p id="subtitle">已看完 113 部・觀看中 5 部・SSS 神作 14 部</p></div>
-<nav><button data-tab="wall" class="on" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center">海報牆</button><button data-tab="review">回顧</button><button data-tab="sss">SSS 殿堂</button><button data-tab="stats">統計</button><button onclick="location.href='games.html'">遊戲</button></nav>
+<nav class="bigTabs" aria-label="大分類"><button data-area="film" class="on">🎬 影視</button><button data-area="game">🎮 遊戲</button></nav>
 <div class="search"><input id="q" placeholder="搜尋作品、標籤、演員、簡評…"></div>
 <button id="soundBtn" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="toggleSound()" title="聲音開關">🔊</button>
+<nav class="subTabs" id="subTabs" aria-label="子分類"><button data-sub="wall" class="on">海報牆</button><button data-sub="sss">SSS 殿堂</button><button data-sub="stats">統計</button></nav>
 </header>
 <main>
 <section id="tab-wall">
@@ -142,12 +219,41 @@ nav button.on,.chip.on,#viewResults,.gold,#soundBtn{color:#000!important;font-we
 <button id="viewResults" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center!important;display:block;width:100%" onclick="toggleFilters(true)">看結果（140 部）</button></div>
 <div id="resultCount"></div>
 <div id="grid"></div></section>
-<section id="tab-review" hidden></section><section id="tab-sss" hidden></section><section id="tab-stats" hidden></section>
+<section id="tab-sss" hidden></section><section id="tab-stats" hidden></section>
+
+<section id="tab-grecent" hidden>
+<p class="previewNote">最近遊玩每週更新 Steam 資料：確切日期優先，其餘依最後遊玩年份與年度回顧排序。</p>
+<div id="recentList"></div>
+</section>
+<section id="tab-gwall" hidden>
+<h2 class="sec">遊戲收藏</h2><p class="secSub" id="gCount"></p>
+<div class="gBar">
+<input id="gq" placeholder="搜尋遊戲…" oninput="gRender()">
+<button class="gChip on" data-f="all" onclick="gSetF(this)">全部</button>
+<button class="gChip" data-f="played" onclick="gSetF(this)">已玩</button>
+<button class="gChip" data-f="unplayed" onclick="gSetF(this)">未開</button>
+<button class="gChip" data-f="full" onclick="gSetF(this)">全成就</button>
+<select id="gyear" onchange="gRender()"><option value="">發行年份</option></select>
+<select id="ggenre" onchange="gRender()"><option value="">類型</option></select>
+<select id="gsort" onchange="gRender()"><option value="hours">時數多→少</option><option value="new">發行新→舊</option><option value="old">發行舊→新</option><option value="ach">成就完成度</option><option value="name">名稱</option></select>
+</div>
+<section class="gGrid" id="gGrid"></section>
+</section>
+<section id="tab-gannual" hidden>
+<section class="gHero"><div class="bg" id="heroBg"></div><div class="veil"></div><div class="in">
+<h2>我的遊戲庫</h2><p>不評分，只看年份與時數——玩過的都在這裡。</p>
+<div class="gStats" id="gStats"></div></div></section>
+<h2 class="sec">Steam 年度回顧</h2><p class="secSub">2022–2026 每年玩了什麼，前三名點封面看詳情</p>
+<section class="gReplays" id="replays"></section>
+</section>
 </main>
 <button id="themeBtn" onclick="toggleTheme()">☀ 淺色</button>
 <dialog id="dlg"><div id="detail"></div></dialog>
+<div class="gModal" id="gModal" onclick="if(event.target===this)closeM()"><div class="gBoxWrap"><button class="gClose" type="button" aria-label="關閉" onclick="closeM()">✕</button><div class="gBox" id="gBox"></div></div></div>
+<script src="games-data.js"></script>
 <script>
-let T=[],sound=localStorage.sound!=='0',filters={rating:new Set(),category:new Set(),status:new Set()},tagFilter='';
+let filmSubtitle='已看完 113 部・觀看中 5 部・SSS 神作 14 部',gameSubtitle='',area='film',sub={film:'wall',game:'grecent'};
+let T=[],sound=(function(){try{return localStorage.sound!=='0'}catch(e){return true}})(),filters={rating:new Set(),category:new Set(),status:new Set()},tagFilter='';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function gate(v){sound=v;localStorage.sound=v?'1':'0';sessionStorage.gateDone=1;$('#soundGate').style.display='none';updSound()}
 function toggleSound(){sound=!sound;localStorage.sound=sound?'1':'0';updSound()}
@@ -156,11 +262,11 @@ updSound();
 function toggleTheme(){let l=document.body.classList.toggle('light');$('#themeBtn').textContent=l?'☾ 深色':'☀ 淺色'}
 function setCW(v){document.documentElement.style.setProperty('--cw',v+'px');$('#cwVal').textContent=v+'px'}
 function toggleFilters(collapse){let f=$('#filters'),hide=collapse===true?true:f.style.display!=='none';f.style.display=hide?'none':'';$('#collapseLabel').textContent=hide?'展開 ∨':'收合 ∧'}
-fetch('data.json').then(r=>r.json()).then(d=>{T=d;init()});
+const BASE='';fetch('data.json').then(r=>r.json()).then(d=>{T=d;init()});
 function counts(key){let m={};T.forEach(t=>{(Array.isArray(t[key])?t[key]:[t[key]]).forEach(v=>{if(v)m[v]=(m[v]||0)+1})});return m}
 function init(){
  let done=T.filter(t=>t.status==='已看完').length,watching=T.filter(t=>t.status==='觀看中').length,sssN=T.filter(t=>t.rating==='SSS').length;
- $('#subtitle').textContent=`已看完 ${done} 部・觀看中 ${watching} 部・SSS 神作 ${sssN} 部`;
+ filmSubtitle=`已看完 ${done} 部・觀看中 ${watching} 部・SSS 神作 ${sssN} 部`;if(area==='film')$('#subtitle').textContent=filmSubtitle;
  $('#totalLabel').textContent=`全部 ${T.length} 部`;
  let html='';
  [['rating','個人評分','全部評分',['SSS','SS','S','A+','A','B','C-','']],['category','類別','全部類別'],['status','狀態','全部狀態']].forEach(([k,label,allLabel,order])=>{
@@ -179,10 +285,10 @@ function init(){
  Object.keys(counts('platforms')).sort().forEach(p=>$('#platform').innerHTML+=`<option>${esc(p)}</option>`);
  $('#tagSel').onchange=e=>{tagFilter=e.target.value;render()};
  ['q','year','platform','sort'].forEach(id=>$('#'+id).oninput=render);
- render();review();sss();stats();paintGold();
+ render();sss();stats();paintGold();
 }
-function paintGold(){document.querySelectorAll('nav button.on,.chip.on,#viewResults,.gold,#soundBtn').forEach(e=>{e.style.setProperty('color','#000','important');e.style.setProperty('-webkit-text-fill-color','#000','important');e.style.setProperty('text-align','center','important')});
-document.querySelectorAll('nav button:not(.on),.chip:not(.on)').forEach(e=>{e.style.removeProperty('color');e.style.removeProperty('-webkit-text-fill-color')})}
+function paintGold(){document.querySelectorAll('.bigTabs button.on,.subTabs button.on,.chip.on,#viewResults,.gold,#soundBtn').forEach(e=>{e.style.setProperty('color','#000','important');e.style.setProperty('-webkit-text-fill-color','#000','important');e.style.setProperty('text-align','center','important')});
+document.querySelectorAll('.bigTabs button:not(.on),.subTabs button:not(.on),.chip:not(.on)').forEach(e=>{e.style.removeProperty('color');e.style.removeProperty('-webkit-text-fill-color')})}
 function syncChips(){document.querySelectorAll('.chip[data-k]').forEach(b=>b.classList.toggle('on',filters[b.dataset.k].has(b.dataset.v)));
  document.querySelectorAll('.chip[data-all]').forEach(b=>b.classList.toggle('on',filters[b.dataset.all].size===0));paintGold()}
 const rank={SSS:7,SS:6,S:5,'A+':4,A:3,B:2,'C-':1,'':0};
@@ -209,7 +315,110 @@ function card(t){let date=t.finishDate||'不可考';
  <h3>${esc(t.title)}${t.season&&t.season!=='-'?` <small style="color:var(--muted)">S${esc(t.season)}</small>`:''}</h3>
  <span class="metaPill">${esc(t.category)}・${esc(date)}</span>${t.review?`<p class="cardReview">「${esc(t.review)}」</p>`:''}</article>`}
 function toggleView(){let l=$('#grid').classList.toggle('list');$('#viewBtn').textContent=l?'格狀':'清單'}
-document.querySelectorAll('nav button[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');['wall','review','sss','stats'].forEach(x=>$('#tab-'+x).hidden=x!==b.dataset.tab);paintGold()});
+
+/* ===== 大標籤：影視 / 遊戲 ===== */
+const SUBS={film:[['wall','海報牆'],['sss','SSS 殿堂'],['stats','統計']],game:[['grecent','最近遊玩'],['gwall','海報牆'],['gannual','年度回顧']]};
+function showArea(a,s){
+ area=a;if(s)sub[a]=s;
+ document.querySelectorAll('.bigTabs button').forEach(b=>b.classList.toggle('on',b.dataset.area===a));
+ $('#subTabs').innerHTML=SUBS[a].map(([k,l])=>`<button data-sub="${k}" class="${sub[a]===k?'on':''}">${l}</button>`).join('');
+ document.querySelectorAll('#subTabs button').forEach(b=>b.onclick=()=>showArea(a,b.dataset.sub));
+ ['wall','sss','stats','grecent','gwall','gannual'].forEach(x=>{let el=$('#tab-'+x);if(el)el.hidden=x!==sub[a]});
+ let filmArea=a==='film';
+ document.querySelector('.search').style.display=filmArea?'':'none';
+ $('#soundBtn').style.display=filmArea?'':'none';
+ $('#subtitle').textContent=filmArea?filmSubtitle:gameSubtitle;
+ if(filmArea&&!(function(){try{return sessionStorage.gateDone}catch(e){return 1}})())$('#soundGate').style.display='flex';
+ if(!filmArea)$('#soundGate').style.display='none';
+ try{history.replaceState(null,'','#'+a+'/'+sub[a])}catch(e){}
+ paintGold();window.scrollTo({top:0});
+}
+document.querySelectorAll('.bigTabs button').forEach(b=>b.onclick=()=>showArea(b.dataset.area));
+/* ===== 遊戲資料 ===== */
+const G=GDATA.games,R=GDATA.replays||[];
+const gCover=g=>BASE+'games-covers/'+g.coverId+'.jpg';
+const gHrs=g=>g.playtimeMinutes/60;
+const fmtH=g=>gHrs(g)>=100?Math.round(gHrs(g)).toLocaleString()+' 小時':gHrs(g)>=1?gHrs(g).toFixed(1)+' 小時':g.playtimeMinutes+' 分鐘';
+const byName=n=>G.find(g=>g.name===n||g.nameEn===n);
+const gTotalH=Math.round(G.reduce((s,g)=>s+g.playtimeMinutes,0)/60);
+const gPlayed=G.filter(g=>g.playtimeMinutes>0),gFull=G.filter(g=>g.achievementsTotal&&g.achievementsUnlocked===g.achievementsTotal);
+gameSubtitle=`${G.length} 款遊戲・${gTotalH.toLocaleString()} 小時・已玩 ${gPlayed.length} 款`;
+const top5=[...G].sort((a,b)=>b.playtimeMinutes-a.playtimeMinutes).slice(0,5);
+$('#heroBg').innerHTML=top5.map(g=>`<img src="${gCover(g)}" alt="">`).join('');
+$('#gStats').innerHTML=[[G.length,'款遊戲'],[gTotalH.toLocaleString(),'總時數'],[gPlayed.length,'已玩'],[G.length-gPlayed.length,'未開'],[G.reduce((s,g)=>s+(g.achievementsUnlocked||0),0).toLocaleString(),'解鎖成就'],[gFull.length,'全成就']].map(x=>`<div class="gStat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+const EXTRA={'MIMESIS':2827200,'Soulmask':2646460,'Realm of the Mad God Exalt':200210};
+$('#replays').innerHTML=[...R].sort((a,b)=>b.year-a.year).map(r=>{
+ const tops=(r.top||[]).map((t,i)=>{const nm=t[0],g=byName(nm),h=t[1];
+  const src=g?gCover(g):(EXTRA[nm]?BASE+'games-covers/'+EXTRA[nm]+'.jpg':'');
+  return `<figure ${g?`onclick="openM(${G.indexOf(g)})"`:''}><img src="${src}"><figcaption><span class="rank">${i+1}</span>${esc(nm)}<br><span class="h">${h} 小時</span></figcaption></figure>`}).join('');
+ return `<article class="gReplay"><div class="y">${r.year}</div>
+ <div class="nums"><span><b>${r.played}</b> 玩過</span><span><b>${r.fresh}</b> 新玩</span><span><b>${r.demos}</b> 試玩版</span><span><b>${r.achievements}</b> 成就</span></div>
+ <div class="podium">${tops}</div></article>`}).join('');
+[...new Set(G.map(g=>g.releaseYear).filter(Boolean))].sort((a,b)=>b-a).forEach(y=>$('#gyear').innerHTML+=`<option>${y}</option>`);
+[...new Set(G.flatMap(g=>g.genres||[]))].sort().forEach(y=>$('#ggenre').innerHTML+=`<option>${esc(y)}</option>`);
+let gF='all';function gSetF(el){gF=el.dataset.f;document.querySelectorAll('.gChip').forEach(c=>c.classList.toggle('on',c===el));gRender()}
+function gRender(){
+ let q=$('#gq').value.toLowerCase(),yv=$('#gyear').value,gv=$('#ggenre').value;
+ let list=G.filter(g=>(!q||(g.name+g.nameEn).toLowerCase().includes(q))
+  &&(gF==='all'||(gF==='played'&&g.playtimeMinutes>0)||(gF==='unplayed'&&!g.playtimeMinutes)||(gF==='full'&&gFull.includes(g)))
+  &&(!yv||g.releaseYear==yv)&&(!gv||(g.genres||[]).includes(gv)));
+ const s=$('#gsort').value;
+ list.sort((a,b)=>s==='hours'?b.playtimeMinutes-a.playtimeMinutes:s==='new'?(b.releaseYear||0)-(a.releaseYear||0):s==='old'?(a.releaseYear||9999)-(b.releaseYear||9999):s==='ach'?((b.achievementsUnlocked||0)/(b.achievementsTotal||1))-((a.achievementsUnlocked||0)/(a.achievementsTotal||1)):a.name.localeCompare(b.name,'zh-Hant'));
+ $('#gCount').textContent=list.length+' 款';
+ $('#gGrid').innerHTML=list.map(g=>{const pct=g.achievementsTotal?Math.round(g.achievementsUnlocked/g.achievementsTotal*100):null;
+  return `<article class="gCard ${g.playtimeMinutes?'':'unplayed'}" onclick="openM(${G.indexOf(g)})">
+  <div class="gPoster"><img loading="lazy" src="${gCover(g)}"><span class="gBadge ${pct===100?'full':''}">${g.playtimeMinutes?fmtH(g):'未開'}${pct===100?' · 全成就':''}</span></div>
+  <h3>${esc(g.name)}</h3><span class="gMeta">${g.releaseYear||'年份未知'}</span>${(g.genres||[]).slice(0,2).map(x=>`<span class="gMeta">${esc(x)}</span>`).join('')}
+  ${pct!==null?`<div class="ach"><i style="width:${pct}%"></i></div><div class="achText">成就 ${g.achievementsUnlocked}/${g.achievementsTotal} · ${pct}%</div>`:''}
+  </article>`}).join('')||'<p style="color:var(--muted)">沒有符合的遊戲</p>';
+}
+function openM(i){const g=G[i];const pct=g.achievementsTotal?Math.round(g.achievementsUnlocked/g.achievementsTotal*100)+'%':'—';
+ $('#gBox').innerHTML=`<img src="${gCover(g)}"><div class="info"><h3>${esc(g.name)}</h3>
+ <span class="gMeta">${g.releaseYear||'年份未知'}</span>${(g.genres||[]).map(x=>`<span class="gMeta">${esc(x)}</span>`).join('')}
+ <div class="kv"><div><span>遊玩時數</span><b>${g.playtimeMinutes?fmtH(g):'未開'}</b></div>
+ <div><span>成就</span><b>${g.achievementsTotal?g.achievementsUnlocked+'/'+g.achievementsTotal+' · '+pct:'—'}</b></div>
+ <div><span>發行日</span><b>${esc(g.releaseDate||'—')}</b></div>
+ <div><span>開發商</span><b>${esc((g.developers||[]).join('、')||'—')}</b></div>
+ <div><span>遊玩年份</span><b>${g.firstYear?g.firstYear+(g.lastYear&&g.lastYear!==g.firstYear?' – '+g.lastYear:''):'—'}</b></div>
+ <div><span>英文名</span><b>${esc(g.nameEn||'—')}</b></div></div></div>`;
+ $('#gModal').classList.add('open');document.documentElement.classList.add('locked');document.body.classList.add('locked')}
+function closeM(){$('#gModal').classList.remove('open');document.documentElement.classList.remove('locked');document.body.classList.remove('locked')}
+addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+/* ===== 最近遊玩（現有資料推） ===== */
+const EXACT_LAST={3218230:'2026-12-10',2868840:'2026-12-07'};
+const replayTopYear={};R.forEach(r=>(r.top||[]).forEach(t=>{let g=byName(t[0]);if(g&&(!replayTopYear[g.coverId]||r.year>replayTopYear[g.coverId].year))replayTopYear[g.coverId]={year:r.year,hours:t[1]}}));
+function effLastYear(g){let y=g.lastYear||0;if(EXACT_LAST[g.coverId])y=Math.max(y,+EXACT_LAST[g.coverId].slice(0,4));if(replayTopYear[g.coverId])y=Math.max(y,replayTopYear[g.coverId].year);return y||null}
+function recentCard(g,extra){
+ const exact=EXACT_LAST[g.coverId];
+ const when=exact?`最後遊玩 ${exact.replaceAll('-','/')}`:(effLastYear(g)?`最後遊玩年份 ${effLastYear(g)}`:'最後遊玩年份未明');
+ const ach=g.achievementsTotal?`🏆 ${g.achievementsUnlocked}/${g.achievementsTotal}（${Math.round(g.achievementsUnlocked/g.achievementsTotal*100)}%）<span class="ach" style="display:block;width:min(260px,60vw)"><i style="display:block;height:100%;width:${Math.round(g.achievementsUnlocked/g.achievementsTotal*100)}%;background:var(--gold)"></i></span>`:'';
+ return `<button class="recentCard" ${extra?'':`onclick="openM(${G.indexOf(g)})"`}>
+ <img class="bgimg" src="${gCover(g)}" alt=""><img loading="lazy" src="${gCover(g)}" alt="">
+ <span class="rc"><h3>${esc(g.name)}</h3><p class="when">${when}${g.firstYear?`（第一次 ${g.firstYear}）`:''}</p>
+ <span class="gMeta">PC</span> <span class="hrs">${fmtH(g)}</span> ${ach?`<span style="color:var(--muted)">${ach}</span>`:''}</span></button>`;
+}
+(function renderRecent(){
+ let groups={};
+ gPlayed.forEach(g=>{let y=effLastYear(g)||'未明';(groups[y]=groups[y]||[]).push(g)});
+ // 回顧前三不在收藏的也放進最近遊玩
+ Object.entries(EXTRA).forEach(([nm,cid])=>{let r=R.find(r=>(r.top||[]).some(t=>t[0]===nm));if(!r)return;
+  let h=r.top.find(t=>t[0]===nm)[1];
+  (groups[r.year]=groups[r.year]||[]).push({coverId:cid,name:nm,nameEn:nm,playtimeMinutes:h*60,firstYear:null,lastYear:r.year,achievementsTotal:null,_extra:true})});
+ $('#recentList').innerHTML=Object.keys(groups).sort((a,b)=>a==='未明'?1:b==='未明'?-1:b-a).map(y=>{
+  let list=groups[y].sort((a,b)=>{
+   let ea=EXACT_LAST[a.coverId]||'',eb=EXACT_LAST[b.coverId]||'';
+   if(ea||eb)return eb.localeCompare(ea);
+   let ra=replayTopYear[a.coverId]?.year==y?replayTopYear[a.coverId].hours:0,rb=replayTopYear[b.coverId]?.year==y?replayTopYear[b.coverId].hours:0;
+   return rb-ra||b.playtimeMinutes-a.playtimeMinutes});
+  let hrs=Math.round(list.reduce((s,g)=>s+g.playtimeMinutes,0)/60);
+  return `<div class="recentYear"><span class="y">${y}</span><span>${list.length} 款</span></div>
+  <div class="recentList">${list.map(g=>recentCard(g,g._extra)).join('')}</div>`}).join('');
+})();
+gRender();
+/* 初始區：hash 指定，預設影視（聲音提示只在影視區） */
+(function(){let m=location.hash.match(/^#(film|game)\/(\w+)$/);
+ if(m&&SUBS[m[1]].some(x=>x[0]===m[2]))showArea(m[1],m[2]);else showArea('film','wall')})();
+
 let audioEl=null;
 let curDetail=null,chorusPlaying=true;
 function stageHTML(t){let start=t.opChorusStart!=null?t.opChorusStart:0;
@@ -251,10 +460,6 @@ function closeDetail(){if(audioEl){audioEl.pause();audioEl=null}$('#detail').inn
 $('#dlg').addEventListener('close',()=>{if(audioEl)audioEl.pause()});
 $('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))closeDetail()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#dlg').open)closeDetail()});
-function review(){let mins=0,skipped=0;T.forEach(t=>{let e=parseFloat(t.episodes);if(t.category==='電影'||t.category==='動畫電影')mins+=t.episodeMinutes;else if(e>0)mins+=e*t.episodeMinutes;else skipped++});
- let groups={};T.forEach(t=>{let d=dateKey(t.finishDate),k=d?Math.floor(d/10000)+'/'+String(Math.floor(d/100)%100).padStart(2,'0'):'不可考';(groups[k]=groups[k]||[]).push(t)});
- $('#tab-review').innerHTML=`<h2 class="sec">回顧</h2><p>共 ${T.length} 部・總觀看時數估算約 ${Math.round(mins/60)} 小時（${skipped} 部因集數空白／未開始未計入）</p>`+
- Object.keys(groups).sort((a,b)=>a==='不可考'?1:b==='不可考'?-1:b.localeCompare(a)).map(k=>`<h3>${k}（${groups[k].length} 部）</h3><div class="sss">${groups[k].sort((a,b)=>dateKey(b.finishDate)-dateKey(a.finishDate)).map(card).join('')}</div>`).join('')}
 function sss(){$('#tab-sss').innerHTML='<h2 class="sec">SSS 殿堂</h2><div class="sss">'+T.filter(t=>t.rating==='SSS').map(card).join('')+'</div><h2 class="sec">SS</h2><div class="sss">'+T.filter(t=>t.rating==='SS').map(card).join('')+'</div>'}
 function stats(){
  const cnt=f=>{let m={};T.forEach(t=>f(t).forEach(k=>{if(k)m[k]=(m[k]||0)+1}));return Object.entries(m).sort((a,b)=>b[1]-a[1])};
