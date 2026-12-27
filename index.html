@@ -692,6 +692,14 @@ body.light.gameArea .gSpecRow{border-bottom-color:rgba(20,30,50,.13)}
  .gHudCard small{font-size:9.5px;letter-spacing:.16em}
  .gClose{width:42px;height:42px}
 }
+/* 年度回顧只留未開／成就／全成就三格（與頂部 HUD 不重複），一列排齊 */
+#tab-gannual .gStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#tab-gannual .gStat{min-width:0}
+@media(max-width:1023px){
+ #tab-gannual .gStats{gap:8px}
+ #tab-gannual .gStat{padding:12px 10px}
+ body.gameArea #tab-gannual .gStat span{font-size:8px;letter-spacing:.08em;white-space:nowrap}
+}
 </style></head><body><!-- v20261226-gate-fix -->
 <div id="soundGate" style="display:none"><div class="box"><div class="spk"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></div><h2>部分內容會有聲音</h2><p>點開封面時，部分電影預告與動畫 OP 會自動播放。開啟聲音，體驗最完整；之後隨時能從右上角的喇叭靜音。</p><button class="gold" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="gate(true)">開啟聲音</button><button class="mute" onclick="gate(false)">靜音瀏覽</button></div></div>
 <header>
@@ -871,8 +879,8 @@ function animateGameHud(){
 }
 const top5=[...G].sort((a,b)=>b.playtimeMinutes-a.playtimeMinutes).slice(0,5);
 $('#heroBg').innerHTML=top5.map(g=>`<img src="${gCover(g)}" alt="">`).join('');
-const gStatVals=[G.length,gTotalH,gPlayed.length,G.length-gPlayed.length,G.reduce((s,g)=>s+(g.achievementsUnlocked||0),0),gFull.length];
-$('#gStats').innerHTML=gStatVals.map((v,i)=>`<div class="gStat"><b data-v="${v}">${v.toLocaleString()}</b><span>${['GAMES','HRS PLAYED','PLAYED','UNPLAYED','ACHIEVEMENTS','PLATINUM'][i]}</span></div>`).join('');
+const gStatVals=[G.length-gPlayed.length,G.reduce((s,g)=>s+(g.achievementsUnlocked||0),0),gFull.length];
+$('#gStats').innerHTML=gStatVals.map((v,i)=>`<div class="gStat"><b data-v="${v}">${v.toLocaleString()}</b><span>${['UNPLAYED','ACHIEVEMENTS','PLATINUM'][i]}</span></div>`).join('');
 const EXTRA={'MIMESIS':2827200,'Soulmask':2646460,'Realm of the Mad God Exalt':200210};
 $('#replays').innerHTML=[...R].sort((a,b)=>b.year-a.year).map(r=>{
  const tops=(r.top||[]).map((t,i)=>{const nm=t[0],g=byName(nm),h=t[1];
