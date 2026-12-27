@@ -700,6 +700,30 @@ body.light.gameArea .gSpecRow{border-bottom-color:rgba(20,30,50,.13)}
  #tab-gannual .gStat{padding:12px 10px}
  body.gameArea #tab-gannual .gStat span{font-size:8px;letter-spacing:.08em;white-space:nowrap}
 }
+
+/* PC 影視詳情彈窗修正：右欄獨立捲動＋左海報 2:3 不裁切（模糊底）＋關閉鈕固定右上；手機不動 */
+@media(min-width:1024px){
+ dialog{height:min(85vh,760px);max-height:85vh;width:min(96vw,1180px);overflow:hidden}
+ #detail{position:relative;height:100%}
+ .detail{display:flex;flex-direction:row;height:100%;overflow:hidden}
+ .detailHeroWrap{position:relative;height:100%;aspect-ratio:2/3;max-width:45%;flex-shrink:0;overflow:hidden;background:#110f0e}
+ .detailHeroWrap::before{content:"";position:absolute;inset:-28px;background-image:var(--hero);background-size:cover;background-position:center;filter:blur(28px) brightness(.46) saturate(1.15);transform:scale(1.08)}
+ .detailHeroWrap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,15,14,.06),transparent 45%,rgba(17,15,14,.55));pointer-events:none}
+ body.light .detailHeroWrap{background:#e9dfca}
+ body.light .detailHeroWrap::after{background:linear-gradient(180deg,rgba(247,241,229,.05),transparent 45%,rgba(247,241,229,.45))}
+ .detailHero{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 18px 34px rgba(0,0,0,.45))}
+ .detailRight{flex:1;min-height:0;min-width:0;overflow-y:auto;display:flex;flex-direction:column;padding:22px 26px 28px;scrollbar-width:thin;scrollbar-color:rgba(245,176,65,.35) transparent}
+ .detailRight>*{flex-shrink:0}
+ .detailRight::-webkit-scrollbar{width:8px}
+ .detailRight::-webkit-scrollbar-thumb{background:rgba(245,176,65,.30);border-radius:99px}
+ .detailRight::-webkit-scrollbar-track{background:transparent}
+ .stage{flex-shrink:0;width:100%;aspect-ratio:16/9}
+ .closeBtn{display:flex;position:absolute;top:14px;right:14px;z-index:20}
+}
+@media(max-width:1023px){
+ .detailHeroWrap{display:contents}
+ .detailHero{width:100%;max-width:none;height:min(54dvh,520px);max-height:none;object-fit:cover;object-position:center 20%;margin:0 0 -62px;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 98%);mask-image:linear-gradient(180deg,#000 60%,transparent 98%)}
+}
 </style></head><body><!-- v20261226-gate-fix -->
 <div id="soundGate" style="display:none"><div class="box"><div class="spk"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></div><h2>部分內容會有聲音</h2><p>點開封面時，部分電影預告與動畫 OP 會自動播放。開啟聲音，體驗最完整；之後隨時能從右上角的喇叭靜音。</p><button class="gold" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="gate(true)">開啟聲音</button><button class="mute" onclick="gate(false)">靜音瀏覽</button></div></div>
 <header>
@@ -1035,7 +1059,7 @@ function openDetail(id){let t=T.find(x=>x.id===id);curDetail=t;chorusPlaying=tru
  let meta=[t.season&&t.season!=='-'?`第 ${t.season} 季`:'',t.category,t.status].filter(Boolean).join(' · ');
  let score=(t.rating||t.imdbRating!=null)?`<div class="scoreRow">${t.rating?`<div class="scoreItem"><small>個人評分</small><div class="scoreVal rating${esc(t.rating.replace('+','plus'))}">${esc(t.rating)}</div></div>`:''}${t.imdbRating!=null?`<div class="scoreItem"><small>IMDb 分數</small><div class="scoreVal"><span class="star">★</span>${t.imdbRating}${t.imdbVotes?`<span class="imdbVotes">${t.imdbVotes.toLocaleString()} 票</span>`:''}</div></div>`:''}</div>`:'';
  let specs=[['首播時間',t.premiere],['看完日期',t.finishDate||'不可考'],['單集分鐘',t.episodeMinutes?t.episodeMinutes+' 分':''],['集數',t.episodes]].filter(x=>x[1]&&x[1]!=='-'&&x[1]!=='—');
- $('#detail').innerHTML=`<button class="closeBtn" type="button" aria-label="關閉" onclick="closeDetail()">✕</button><div class="detail"><img class="detailHero" src="${t.coverLarge}" alt="${esc(t.title)}"><div class="detailRight">${stageHTML(t)}
+ $('#detail').innerHTML=`<button class="closeBtn" type="button" aria-label="關閉" onclick="closeDetail()">✕</button><div class="detail"><div class="detailHeroWrap" style="--hero:url('${t.coverLarge}')"><img class="detailHero" src="${t.coverLarge}" alt="${esc(t.title)}"></div><div class="detailRight">${stageHTML(t)}
  <h2>${esc(t.title)}</h2>
  ${meta?`<p class="seasonLine">${esc(meta)}</p>`:''}
  ${t.review?`<p class="reviewLine">${esc(t.review)}</p>`:''}
