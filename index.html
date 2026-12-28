@@ -938,15 +938,15 @@ const FILM_SEL={tag:{title:'選擇標籤',all:'全部標籤',get:()=>tagFilter,s
  year:{title:'選擇年份',all:'全部年份',get:()=>yearFilter,set:v=>yearFilter=v,btn:()=>$('#yearSelBtn'),disp:v=>v||'年份'},
  platform:{title:'選擇平台',all:'全部平台',get:()=>platformFilter,set:v=>platformFilter=v,btn:()=>$('#platformSelBtn'),disp:v=>v||'平台'},
  sort:{title:'選擇排序',all:null,get:()=>sortMode,set:v=>sortMode=v,btn:()=>$('#sortSelBtn'),disp:v=>(FILM_OPTS.sort.find(o=>o.v===v)||{}).label||'排序'}};
-let fSelOpenKey=null;
+let fSelOpenKey=null,fSelOpenAt=0,fSelW=innerWidth;
 function syncFilmSels(){Object.values(FILM_SEL).forEach(c=>{let b=c.btn();if(!b)return;let v=c.get();b.querySelector('.fSelVal').textContent=c.disp(v);b.classList.toggle('hasVal',!!v&&v!=='finish')})}
 function closeFilmSel(){let bd=$('#fSelBackdrop'),pn=$('#fSelPanel');if(bd)bd.remove();if(pn)pn.remove();document.querySelectorAll('.fSelBtn[aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));document.body.style.overflow='';fSelOpenKey=null}
 function pickFilmSel(key,v){FILM_SEL[key].set(v);closeFilmSel();syncFilmSels();render()}
 function openFilmSel(key,btn){
  if(fSelOpenKey===key){closeFilmSel();return}
- closeFilmSel();fSelOpenKey=key;btn.setAttribute('aria-expanded','true');
+ closeFilmSel();fSelOpenKey=key;fSelOpenAt=Date.now();btn.setAttribute('aria-expanded','true');
  let c=FILM_SEL[key],cur=c.get(),mobile=innerWidth<=767;
- let bd=document.createElement('div');bd.id='fSelBackdrop';bd.onclick=closeFilmSel;
+ let bd=document.createElement('div');bd.id='fSelBackdrop';bd.onclick=()=>{if(Date.now()-fSelOpenAt>350)closeFilmSel()};
  if(!mobile){bd.style.background='transparent';bd.style.backdropFilter='none';bd.style.webkitBackdropFilter='none'}
  document.body.appendChild(bd);
  let pn=document.createElement('div');pn.id='fSelPanel';pn.setAttribute('role','listbox');pn.setAttribute('aria-label',c.title);
@@ -962,10 +962,12 @@ function openFilmSel(key,btn){
   pn.style.left=Math.max(12,Math.min(r.left,innerWidth-w-12))+'px';
   let top=r.bottom+8;pn.style.top=top+'px';
   let h=pn.offsetHeight;if(top+h>innerHeight-12)pn.style.top=Math.max(12,r.top-h-8)+'px';}
- let on=pn.querySelector('.on');if(on&&key!=='tag')on.scrollIntoView({block:'nearest'});
+ let on=pn.querySelector('.on'),bodyEl=pn.querySelector('.fSelBody');
+ if(on&&key!=='tag'&&bodyEl)bodyEl.scrollTop=Math.max(0,on.getBoundingClientRect().top-bodyEl.getBoundingClientRect().top+bodyEl.scrollTop-8);
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fSelOpenKey)closeFilmSel()});
-addEventListener('resize',()=>{if(fSelOpenKey)closeFilmSel()});
+/* 手機網址列伸縮只改高度、會觸發 resize；只在寬度真的變（旋轉/視窗縮放）才關，否則點開就被關掉只閃一下 */
+addEventListener('resize',()=>{if(innerWidth!==fSelW){fSelW=innerWidth;if(fSelOpenKey)closeFilmSel()}});
 function paintGold(){document.querySelectorAll('.gold').forEach(e=>{e.style.setProperty('color','#000','important');e.style.setProperty('-webkit-text-fill-color','#000','important');e.style.setProperty('text-align','center','important')})}
 function syncChips(){document.querySelectorAll('.chip[data-k]').forEach(b=>b.classList.toggle('on',filters[b.dataset.k].has(b.dataset.v)));
  document.querySelectorAll('.chip[data-all]').forEach(b=>b.classList.toggle('on',filters[b.dataset.all].size===0));paintGold()}
