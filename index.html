@@ -724,6 +724,63 @@ body.light.gameArea .gSpecRow{border-bottom-color:rgba(20,30,50,.13)}
  .detailHeroWrap{display:contents}
  .detailHero{width:100%;max-width:none;height:min(54dvh,520px);max-height:none;object-fit:cover;object-position:center 20%;margin:0 0 -62px;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 98%);mask-image:linear-gradient(180deg,#000 60%,transparent 98%)}
 }
+
+/* ===== 遊戲區電競遙測條：最近遊玩／海報牆共用（海報牆即時連動篩選），年度回顧隱藏 ===== */
+#gameHud{display:none}
+body.gameArea #gameHud{position:relative;display:flex;align-items:center;justify-content:center;gap:0;margin:4px 0 18px;min-height:48px;padding:7px 20px;background:rgba(9,11,16,.66);border:1px solid rgba(255,255,255,.10);border-radius:4px;backdrop-filter:blur(12px);box-shadow:0 12px 32px rgba(0,0,0,.32)}
+body.light.gameArea #gameHud{background:rgba(255,255,255,.72);border-color:rgba(20,30,50,.14);box-shadow:0 12px 32px rgba(20,30,50,.10)}
+body.gameArea #gameHud.teleHidden{display:none}
+#gameHud::before,#gameHud::after{content:"";position:absolute;width:14px;height:14px;pointer-events:none;z-index:2}
+#gameHud::before{top:5px;left:5px;border-top:1px solid rgba(0,229,255,.65);border-left:1px solid rgba(0,229,255,.65)}
+#gameHud::after{bottom:5px;right:5px;border-bottom:1px solid rgba(245,176,65,.65);border-right:1px solid rgba(245,176,65,.65)}
+#gameHud.filtering{border-color:rgba(0,229,255,.55);box-shadow:0 0 0 1px rgba(0,229,255,.18),0 0 22px rgba(0,229,255,.16),0 12px 32px rgba(0,0,0,.32)}
+#gameHud.filtering::before{border-color:#00e5ff;filter:drop-shadow(0 0 6px rgba(0,229,255,.8))}
+.teleStatus{display:none}
+.teleNums{display:flex;align-items:baseline;gap:18px}
+.teleItem{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.teleItem b{font-family:Rajdhani,"Noto Sans TC",sans-serif;font-size:28px;font-weight:700;line-height:1;letter-spacing:.02em;color:var(--text);font-variant-numeric:tabular-nums}
+.teleItem.hours b{color:var(--gold);text-shadow:0 0 16px rgba(245,176,65,.28)}
+.teleItem span{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.24em;color:var(--muted)}
+.teleItem .hrsShort{display:none}
+.teleSep{font-family:"JetBrains Mono",monospace;font-style:normal;font-size:13px;color:var(--muted);opacity:.55}
+.teleDot{color:#00e5ff;font-size:13px;font-weight:700;letter-spacing:.08em;white-space:nowrap;text-shadow:0 0 10px rgba(0,229,255,.45)}
+#teleReset{background:transparent;border:1px solid rgba(0,229,255,.45);border-radius:3px;color:#9beaff;padding:5px 12px;font-family:inherit;font-size:13px;font-weight:600;letter-spacing:.06em;cursor:pointer;white-space:nowrap;transition:border-color .15s,box-shadow .15s,color .15s}
+body.light #teleReset{color:#00758f}
+#teleReset:hover{border-color:#00e5ff;box-shadow:0 0 14px rgba(0,229,255,.22)}
+#teleReset .resetShort{display:none}
+@media(min-width:768px){
+ #gameHud.filtering{justify-content:space-between}
+ #gameHud.filtering .teleStatus{display:contents}
+ .teleDot{order:-1}
+ .teleNums{order:0}
+ #teleReset{order:1}
+}
+@media(max-width:767px){
+ body.gameArea #gameHud{flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:0;padding:0;margin-bottom:14px}
+ .teleNums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;width:100%}
+ .teleItem{flex-direction:column;align-items:center;gap:5px;padding:12px 6px 10px;min-width:0}
+ .teleItem+.teleSep+.teleItem{border-left:1px solid rgba(255,255,255,.10)}
+ body.light .teleItem+.teleSep+.teleItem{border-left-color:rgba(20,30,50,.12)}
+ .teleItem b{font-size:27px}
+ .teleItem span{font-size:8.5px;letter-spacing:.18em}
+ .teleItem .hrsFull{display:none}
+ .teleItem .hrsShort{display:inline}
+ .teleSep{display:none}
+ #gameHud.filtering .teleStatus{display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 14px;border-bottom:1px solid rgba(0,229,255,.28)}
+ #teleReset{padding:3px 10px;font-size:12.5px}
+ #teleReset .resetFull{display:none}
+ #teleReset .resetShort{display:inline}
+}
+/* 年度回顧補回完整 6 格生涯數據；卡片層級拉到漸層遮罩上方，三排明度一致 */
+#tab-gannual .gHero .bg{z-index:0}
+#tab-gannual .gHero .veil{z-index:1}
+#tab-gannual .gHero .in{position:relative;z-index:2}
+#tab-gannual .gStats{position:relative;z-index:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#tab-gannual .gStat{min-width:0;background:rgba(9,11,16,.74)}
+@media(max-width:767px){
+ #tab-gannual .gStats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #tab-gannual .gStat{padding:12px 12px}
+}
 </style></head><body><!-- v20261226-gate-fix -->
 <div id="soundGate" style="display:none"><div class="box"><div class="spk"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></div><h2>部分內容會有聲音</h2><p>點開封面時，部分電影預告與動畫 OP 會自動播放。開啟聲音，體驗最完整；之後隨時能從右上角的喇叭靜音。</p><button class="gold" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="gate(true)">開啟聲音</button><button class="mute" onclick="gate(false)">靜音瀏覽</button></div></div>
 <header>
@@ -746,16 +803,18 @@ body.light.gameArea .gSpecRow{border-bottom-color:rgba(20,30,50,.13)}
 <section id="tab-sss" hidden></section><section id="tab-stats" hidden></section>
 
 <section id="gameHud" aria-label="玩家生涯戰績">
-<div class="hudCard"><b id="hudGames">—</b><span>GAMES</span></div>
-<div class="hudCard"><b id="hudHours">—</b><span>HRS PLAYED</span></div>
-<div class="hudCard"><b id="hudPlayed">—</b><span>PLAYED</span></div>
+<div class="teleStatus"><span class="teleDot">● 篩選結果</span><button id="teleReset" type="button" onclick="gResetFilters()"><span class="resetFull">重置篩選</span><span class="resetShort">重置</span></button></div>
+<div class="teleNums">
+<div class="teleItem"><b id="hudGames">—</b><span>GAMES</span></div><i class="teleSep">//</i>
+<div class="teleItem hours"><b id="hudHours">—</b><span class="hrsFull">HRS PLAYED</span><span class="hrsShort">HRS</span></div><i class="teleSep">//</i>
+<div class="teleItem"><b id="hudPlayed">—</b><span>PLAYED</span></div>
+</div>
 </section>
 <section id="tab-grecent" hidden>
 <p class="previewNote">最近遊玩依月份與詳細日期分組，每週更新 Steam 資料補日期；月份還沒補到的先放「月份待補」，依最後遊玩年份排序。</p>
 <div id="recentList"></div>
 </section>
 <section id="tab-gwall" hidden>
-<h2 class="sec">遊戲收藏</h2><p class="secSub" id="gCount"></p>
 <div class="gBar">
 <input id="gq" placeholder="搜尋遊戲…" oninput="gRender()">
 <div class="gPickWrap"><button class="gPickBtn" id="gStatusBtn" type="button" onclick="gTogglePick(event,'gStatusPanel')">全部狀態 ▾</button>
@@ -880,10 +939,20 @@ const gPlayed=G.filter(g=>g.playtimeMinutes>0),gFull=G.filter(g=>g.achievementsT
 gameSubtitle=`${G.length} 款遊戲・${gTotalH.toLocaleString()} 小時・已玩 ${gPlayed.length} 款`;
 $('#hudGames').textContent=G.length;$('#hudHours').textContent=gTotalH.toLocaleString();$('#hudPlayed').textContent=gPlayed.length;
 /* 遊戲 HUD 數字跳動：每次切換（大標籤／子分頁）都從 0 快速增加、接近目標變慢（easeOutQuart） */
-let hudRaf=0;
+let hudRaf=0,gWallStats=null;
+function telemetryVals(){return (sub.game==='gwall'&&gWallStats)?[gWallStats.count,gWallStats.hours,gWallStats.played]:[G.length,gTotalH,gPlayed.length]}
+function syncTelemetry(){let bar=$('#gameHud');if(!bar)return;
+ bar.classList.toggle('teleHidden',sub.game==='gannual');
+ bar.classList.toggle('filtering',sub.game==='gwall'&&!!(gWallStats&&gWallStats.filtering))}
+function updateTelemetry(){cancelAnimationFrame(hudRaf);syncTelemetry();
+ let v=telemetryVals();$('#hudGames').textContent=v[0].toLocaleString();$('#hudHours').textContent=v[1].toLocaleString();$('#hudPlayed').textContent=v[2].toLocaleString()}
+function gResetFilters(){$('#gq').value='';$('#gGenreAnd').checked=false;
+ gClearPick('status');gClearPick('year');gClearPick('genre')}
 function animateGameHud(){
- const items=[['hudGames',G.length],['hudHours',gTotalH],['hudPlayed',gPlayed.length]].map(([id,v])=>[$('#'+id),v])
-  .concat([...document.querySelectorAll('#gStats b')].map(el=>[el,+el.dataset.v]));
+ syncTelemetry();
+ const items=(sub.game==='gannual'
+  ?[...document.querySelectorAll('#gStats b')].map(el=>[el,+el.dataset.v])
+  :[['hudGames',telemetryVals()[0]],['hudHours',telemetryVals()[1]],['hudPlayed',telemetryVals()[2]]].map(([id,v])=>[$('#'+id),v]));
  cancelAnimationFrame(hudRaf);
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){items.forEach(([el,v])=>el.textContent=v.toLocaleString());return}
  const dur=1500,t0=performance.now();
@@ -903,8 +972,8 @@ function animateGameHud(){
 }
 const top5=[...G].sort((a,b)=>b.playtimeMinutes-a.playtimeMinutes).slice(0,5);
 $('#heroBg').innerHTML=top5.map(g=>`<img src="${gCover(g)}" alt="">`).join('');
-const gStatVals=[G.length-gPlayed.length,G.reduce((s,g)=>s+(g.achievementsUnlocked||0),0),gFull.length];
-$('#gStats').innerHTML=gStatVals.map((v,i)=>`<div class="gStat"><b data-v="${v}">${v.toLocaleString()}</b><span>${['UNPLAYED','ACHIEVEMENTS','PLATINUM'][i]}</span></div>`).join('');
+const gStatVals=[G.length,gTotalH,gPlayed.length,G.length-gPlayed.length,G.reduce((s,g)=>s+(g.achievementsUnlocked||0),0),gFull.length];
+$('#gStats').innerHTML=gStatVals.map((v,i)=>`<div class="gStat"><b data-v="${v}">${v.toLocaleString()}</b><span>${['GAMES','HRS PLAYED','PLAYED','UNPLAYED','ACHIEVEMENTS','PLATINUM'][i]}</span></div>`).join('');
 const EXTRA={'MIMESIS':2827200,'Soulmask':2646460,'Realm of the Mad God Exalt':200210};
 $('#replays').innerHTML=[...R].sort((a,b)=>b.year-a.year).map(r=>{
  const tops=(r.top||[]).map((t,i)=>{const nm=t[0],g=byName(nm),h=t[1];
@@ -973,7 +1042,8 @@ function gRender(){
   &&(!gYearSel.size||gYearSel.has(g.releaseYear))&&(!gGenreSel.size||($('#gGenreAnd').checked?[...gGenreSel].every(x=>(g.genres||[]).includes(x)):[...gGenreSel].some(x=>(g.genres||[]).includes(x)))));
  const s=gSort;
  list.sort((a,b)=>s==='hours'?b.playtimeMinutes-a.playtimeMinutes:s==='new'?(b.releaseYear||0)-(a.releaseYear||0):s==='old'?(a.releaseYear||9999)-(b.releaseYear||9999):s==='ach'?((b.achievementsUnlocked||0)/(b.achievementsTotal||1))-((a.achievementsUnlocked||0)/(a.achievementsTotal||1)):a.name.localeCompare(b.name,'zh-Hant'));
- $('#gCount').textContent=list.length+' 款';
+ gWallStats={count:list.length,hours:Math.round(list.reduce((s,g)=>s+g.playtimeMinutes,0)/60),played:list.filter(g=>g.playtimeMinutes>0).length,filtering:!!(q||gStatusSel.size||gYearSel.size||gGenreSel.size)};
+ if(area==='game'&&sub.game==='gwall')updateTelemetry();
  $('#gGrid').innerHTML=list.map(g=>{const pct=g.achievementsTotal?Math.round(g.achievementsUnlocked/g.achievementsTotal*100):null;
   const meta=[g.releaseYear||'年份未知',...(g.genres||[]).slice(0,2).map(x=>GMETA_LABEL[x]||x)].join(' · ');
   return `<article class="gCard ${g.playtimeMinutes?'':'unplayed'} ${pct===100?'full':''}" onclick="openM(${G.indexOf(g)})">
