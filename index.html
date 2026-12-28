@@ -599,6 +599,57 @@ body:not(.gameArea) .b-sss{box-shadow:none}
  body:not(.gameArea) .subTabs button{padding:9px 6px 11px}
 }
 
+
+/* ===== 影視自訂選單（取代原生 select；私人劇院暖炭黑＋香檳金） ===== */
+.fSelBtn{appearance:none;font-family:inherit;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding:8px 14px;border-radius:999px;background:rgba(255,248,235,.045);border:1px solid rgba(255,240,214,.12);color:#f6f0e6;text-align:left;transition:border-color .15s,background .15s}
+.fSelBtn:hover,.fSelBtn[aria-expanded="true"]{border-color:rgba(212,175,55,.55)}
+.fSelBtn .fSelVal{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fSelBtn .fSelChev{flex:none;color:#c9a94e;font-size:11px;transition:transform .18s}
+.fSelBtn[aria-expanded="true"] .fSelChev{transform:rotate(180deg)}
+.fSelBtn.hasVal{border-color:rgba(212,175,55,.55);color:#f3d98b}
+#tagSelBtn{min-width:330px;flex:1}
+.selectRow .fSelBtn{width:100%;min-width:0}
+body.light:not(.gameArea) .fSelBtn{background:rgba(255,255,255,.82);border-color:rgba(120,95,40,.22);color:#221c12}
+body.light:not(.gameArea) .fSelBtn.hasVal{color:#7a5806;border-color:rgba(184,134,11,.55)}
+#fSelBackdrop{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.65);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#fSelPanel{position:fixed;z-index:81;background:#181513;border:1px solid rgba(212,175,55,.22);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.62);color:#e6e1da;display:flex;flex-direction:column;overflow:hidden;animation:fSelIn .16s ease both}
+@keyframes fSelIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.fSelHead{display:none}
+.fSelBody{overflow-y:auto;overscroll-behavior:contain;padding:8px;scrollbar-width:thin;scrollbar-color:rgba(212,175,55,.35) transparent}
+.fSelBody::-webkit-scrollbar{width:6px}.fSelBody::-webkit-scrollbar-thumb{background:rgba(212,175,55,.30);border-radius:99px}
+.fSelOpt{appearance:none;width:100%;font-family:inherit;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 12px;background:none;border:1px solid transparent;border-bottom:1px solid rgba(255,240,214,.06);border-radius:10px;color:#e6e1da;text-align:left}
+.fSelOpt:last-child{border-bottom-color:transparent}
+.fSelOpt:hover{background:rgba(255,248,235,.045)}
+.fSelOpt .cnt{font-size:12.5px;color:#8c8275;font-variant-numeric:tabular-nums;flex:none}
+.fSelOpt .chk{color:#d4af37;font-size:14px;flex:none;width:16px;text-align:center}
+.fSelOpt.on{background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.45);color:#f3d98b}
+.fSelOpt.on .cnt{color:#b8a67e}
+.fSelTags{display:flex;flex-wrap:wrap;gap:8px;padding:6px}
+.fTagOpt{appearance:none;font-family:inherit;font-size:14px;cursor:pointer;display:inline-flex;align-items:baseline;gap:6px;padding:7px 13px;border-radius:999px;background:rgba(245,176,65,.08);border:1px solid rgba(245,176,65,.20);color:#e8cf8f;transition:border-color .15s,background .15s,color .15s}
+.fTagOpt:hover{border-color:rgba(212,175,55,.55)}
+.fTagOpt .cnt{font-size:11.5px;color:#8c8275;font-variant-numeric:tabular-nums}
+.fTagOpt.on{background:rgba(212,175,55,.16);border-color:#d4af37;color:#f7e3a1;box-shadow:inset 0 0 0 1px rgba(212,175,55,.35)}
+.fTagOpt.on .cnt{color:#cbb27a}
+body.light #fSelPanel{background:#fffaf0;border-color:rgba(184,134,11,.35);color:#221c12}
+body.light .fSelOpt{color:#33291a;border-bottom-color:rgba(120,95,40,.10)}
+body.light .fSelOpt:hover{background:rgba(184,134,11,.07)}
+body.light .fSelOpt.on{background:rgba(184,134,11,.13);border-color:rgba(184,134,11,.55);color:#7a5806}
+body.light .fTagOpt{background:rgba(184,134,11,.08);border-color:rgba(184,134,11,.28);color:#7a5806}
+body.light .fTagOpt.on{background:rgba(184,134,11,.16);border-color:#b8860b;color:#5f4504}
+@media(min-width:768px){.fSelBody{max-height:360px}}
+@media(max-width:767px){
+ #tagSelBtn{min-width:0}
+ #fSelPanel{left:0!important;right:0;bottom:0;top:auto!important;width:100%!important;max-height:70vh;border-radius:18px 18px 0 0;border-bottom:none;animation:fSheetIn .22s ease both}
+ @keyframes fSheetIn{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+ .fSelHead{display:flex;align-items:center;justify-content:space-between;position:relative;padding:20px 18px 12px;border-bottom:1px solid rgba(255,240,214,.08)}
+ .fSelHead::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:40px;height:4px;border-radius:99px;background:rgba(230,225,218,.28)}
+ .fSelHead b{font-size:16px;font-weight:600;letter-spacing:.06em;color:#f6f0e6}
+ .fSelX{appearance:none;background:none;border:none;color:#cbbfa8;font-size:17px;cursor:pointer;padding:4px 6px;line-height:1}
+ body.light .fSelHead{border-bottom-color:rgba(120,95,40,.14)}body.light .fSelHead b{color:#221c12}body.light .fSelHead::before{background:rgba(60,45,20,.25)}
+ .fSelBody{padding:10px 12px calc(14px + env(safe-area-inset-bottom))}
+ .fSelOpt{padding:13px 12px;font-size:15.5px}
+}
+
 /* ===== 詳情頁風格對齊：影視暗黑私人劇院／遊戲冷冽電競檔案卡 ===== */
 /* --- 影視詳情 --- */
 dialog{background:#110f0e;color:#f6f0e6;border:1px solid rgba(255,240,214,.10);box-shadow:0 30px 80px rgba(0,0,0,.6)}
@@ -847,7 +898,7 @@ body.light #teleReset{color:#00758f}
 <script src="games-data.js"></script>
 <script>
 let filmSubtitle='已看完 113 部・觀看中 5 部・SSS 神作 14 部',gameSubtitle='',area='film',sub={film:'wall',game:'grecent'};
-let T=[],sound=(function(){try{return localStorage.sound!=='0'}catch(e){return true}})(),filters={rating:new Set(),category:new Set(),status:new Set()},tagFilter='';
+let T=[],sound=(function(){try{return localStorage.sound!=='0'}catch(e){return true}})(),filters={rating:new Set(),category:new Set(),status:new Set()},tagFilter='',yearFilter='',platformFilter='',sortMode='finish';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function gate(v){sound=v;localStorage.sound=v?'1':'0';sessionStorage.gateDone=1;$('#soundGate').style.display='none';updSound()}
 function toggleSound(){sound=!sound;localStorage.sound=sound?'1':'0';updSound()}
@@ -867,37 +918,73 @@ function init(){
   let c=counts(k),keys=order?order.filter(x=>c[x]):Object.keys(c).sort((a,b)=>c[b]-c[a]);
   html+=`<div class="frow${k==='status'?' statusRow':''}"><span class="flabel">${label}</span><button class="chip on" data-all="${k}">${allLabel}</button>`+keys.map(v=>`<button class="chip" data-k="${k}" data-v="${esc(v)}">${esc(v)}</button>`).join('')+'</div>';
   if(k==='category'){let tc=counts('tags');
-   html+=`<div class="frow"><span class="flabel">標籤</span><select id="tagSel"><option value="">全部標籤</option>`+Object.keys(tc).sort((a,b)=>tc[b]-tc[a]).map(v=>`<option value="${esc(v)}">${esc(v)} ${tc[v]}</option>`).join('')+'</select></div>'}
+   FILM_OPTS.tag=Object.keys(tc).sort((a,b)=>tc[b]-tc[a]).map(v=>({v,label:'#'+v,cnt:tc[v]}));
+   html+=`<div class="frow"><span class="flabel">標籤</span><button type="button" class="fSelBtn" id="tagSelBtn" aria-haspopup="listbox" aria-expanded="false" onclick="openFilmSel('tag',this)"><span class="fSelVal">全部標籤</span><span class="fSelChev">▾</span></button></div>`}
  });
- html+=`<div class="frow selectRow"><select id="year" aria-label="首播年份"><option value="">年份</option></select><select id="platform" aria-label="平台"><option value="">平台</option></select><select id="sort" aria-label="排序"><option value="finish">排序・看完新到舊</option><option value="rating">評分高到低</option><option value="imdb">IMDb 高到低</option><option value="premiere">首播新到舊</option></select></div>`;
+ html+='<div class="frow selectRow">'+[['year','年份'],['platform','平台'],['sort','排序・看完新到舊']].map(([k,l])=>`<button type="button" class="fSelBtn" id="${k}SelBtn" aria-label="${l}" aria-haspopup="listbox" aria-expanded="false" onclick="openFilmSel('${k}',this)"><span class="fSelVal">${l}</span><span class="fSelChev">▾</span></button>`).join('')+'</div>';
  $('#filterRows').innerHTML=html;
  document.querySelectorAll('.chip[data-k]').forEach(b=>b.onclick=()=>{let s=filters[b.dataset.k];s.has(b.dataset.v)?s.delete(b.dataset.v):s.add(b.dataset.v);syncChips();render()});
  document.querySelectorAll('.chip[data-all]').forEach(b=>b.onclick=()=>{filters[b.dataset.all].clear();syncChips();render()});
- [...new Set(T.map(t=>(t.premiere||'').slice(0,4)).filter(Boolean))].sort().reverse().forEach(y=>$('#year').innerHTML+=`<option>${y}</option>`);
- Object.keys(counts('platforms')).sort().forEach(p=>$('#platform').innerHTML+=`<option>${esc(p)}</option>`);
- $('#tagSel').onchange=e=>{tagFilter=e.target.value;render()};
- ['q','year','platform','sort'].forEach(id=>$('#'+id).oninput=render);
+ let yc={};T.forEach(t=>{let y=(t.premiere||'').slice(0,4);if(y)yc[y]=(yc[y]||0)+1});
+ FILM_OPTS.year=Object.keys(yc).sort().reverse().map(y=>({v:y,label:y,cnt:yc[y]}));
+ let pc=counts('platforms');FILM_OPTS.platform=Object.keys(pc).sort().map(p=>({v:p,label:p,cnt:pc[p]}));
+ $('#q').oninput=render;syncFilmSels();
  render();sss();stats();paintGold();
 }
+
+/* ===== 影視自訂選單元件（標籤膠囊／年份／平台／排序） ===== */
+const FILM_OPTS={tag:[],year:[],platform:[],sort:[{v:'finish',label:'排序・看完新到舊'},{v:'rating',label:'評分高到低'},{v:'imdb',label:'IMDb 高到低'},{v:'premiere',label:'首播新到舊'}]};
+const FILM_SEL={tag:{title:'選擇標籤',all:'全部標籤',get:()=>tagFilter,set:v=>tagFilter=v,btn:()=>$('#tagSelBtn'),disp:v=>v?'#'+v:'全部標籤'},
+ year:{title:'選擇年份',all:'全部年份',get:()=>yearFilter,set:v=>yearFilter=v,btn:()=>$('#yearSelBtn'),disp:v=>v||'年份'},
+ platform:{title:'選擇平台',all:'全部平台',get:()=>platformFilter,set:v=>platformFilter=v,btn:()=>$('#platformSelBtn'),disp:v=>v||'平台'},
+ sort:{title:'選擇排序',all:null,get:()=>sortMode,set:v=>sortMode=v,btn:()=>$('#sortSelBtn'),disp:v=>(FILM_OPTS.sort.find(o=>o.v===v)||{}).label||'排序'}};
+let fSelOpenKey=null;
+function syncFilmSels(){Object.values(FILM_SEL).forEach(c=>{let b=c.btn();if(!b)return;let v=c.get();b.querySelector('.fSelVal').textContent=c.disp(v);b.classList.toggle('hasVal',!!v&&v!=='finish')})}
+function closeFilmSel(){let bd=$('#fSelBackdrop'),pn=$('#fSelPanel');if(bd)bd.remove();if(pn)pn.remove();document.querySelectorAll('.fSelBtn[aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));document.body.style.overflow='';fSelOpenKey=null}
+function pickFilmSel(key,v){FILM_SEL[key].set(v);closeFilmSel();syncFilmSels();render()}
+function openFilmSel(key,btn){
+ if(fSelOpenKey===key){closeFilmSel();return}
+ closeFilmSel();fSelOpenKey=key;btn.setAttribute('aria-expanded','true');
+ let c=FILM_SEL[key],cur=c.get(),mobile=innerWidth<=767;
+ let bd=document.createElement('div');bd.id='fSelBackdrop';bd.onclick=closeFilmSel;
+ if(!mobile){bd.style.background='transparent';bd.style.backdropFilter='none';bd.style.webkitBackdropFilter='none'}
+ document.body.appendChild(bd);
+ let pn=document.createElement('div');pn.id='fSelPanel';pn.setAttribute('role','listbox');pn.setAttribute('aria-label',c.title);
+ let opts=(c.all!==null?[{v:'',label:c.all,cnt:null}]:[]).concat(FILM_OPTS[key]);
+ let body=key==='tag'
+  ?`<div class="fSelTags">`+opts.map(o=>`<button type="button" class="fTagOpt${o.v===cur?' on':''}" role="option" aria-selected="${o.v===cur}" onclick="pickFilmSel('${key}',this.dataset.v)" data-v="${esc(o.v)}">${esc(o.label)}${o.cnt!=null?`<span class="cnt">${o.cnt}</span>`:''}</button>`).join('')+'</div>'
+  :opts.map(o=>`<button type="button" class="fSelOpt${o.v===cur?' on':''}" role="option" aria-selected="${o.v===cur}" onclick="pickFilmSel('${key}',this.dataset.v)" data-v="${esc(o.v)}"><span>${esc(o.label)}</span><span style="display:inline-flex;align-items:center;gap:10px">${o.cnt!=null?`<span class="cnt">${o.cnt}</span>`:''}<span class="chk">${o.v===cur?'✓':''}</span></span></button>`).join('');
+ pn.innerHTML=`<div class="fSelHead"><b>${c.title}</b><button type="button" class="fSelX" aria-label="關閉" onclick="closeFilmSel()">✕</button></div><div class="fSelBody">${body}</div>`;
+ document.body.appendChild(pn);
+ if(mobile){document.body.style.overflow='hidden'}
+ else{let r=btn.getBoundingClientRect(),w=key==='tag'?Math.min(380,Math.max(320,r.width)):Math.max(r.width,220);
+  w=Math.min(w,innerWidth-24);pn.style.width=w+'px';
+  pn.style.left=Math.max(12,Math.min(r.left,innerWidth-w-12))+'px';
+  let top=r.bottom+8;pn.style.top=top+'px';
+  let h=pn.offsetHeight;if(top+h>innerHeight-12)pn.style.top=Math.max(12,r.top-h-8)+'px';}
+ let on=pn.querySelector('.on');if(on&&key!=='tag')on.scrollIntoView({block:'nearest'});
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fSelOpenKey)closeFilmSel()});
+addEventListener('resize',()=>{if(fSelOpenKey)closeFilmSel()});
 function paintGold(){document.querySelectorAll('.gold').forEach(e=>{e.style.setProperty('color','#000','important');e.style.setProperty('-webkit-text-fill-color','#000','important');e.style.setProperty('text-align','center','important')})}
 function syncChips(){document.querySelectorAll('.chip[data-k]').forEach(b=>b.classList.toggle('on',filters[b.dataset.k].has(b.dataset.v)));
  document.querySelectorAll('.chip[data-all]').forEach(b=>b.classList.toggle('on',filters[b.dataset.all].size===0));paintGold()}
 const rank={SSS:7,SS:6,S:5,'A+':4,A:3,B:2,'C':1,'':0};
 function dateKey(v){let m=String(v||'').match(/(\d{4})(?:[/-](\d{1,2}))?(?:[/-](\d{1,2}))?/);return m?+m[1]*10000+(+m[2]||0)*100+(+m[3]||0):0}
 function filtered(){let q=$('#q').value.toLowerCase();
- return T.filter(t=>(!filters.rating.size||filters.rating.has(t.rating))&&(!filters.category.size||filters.category.has(t.category))&&(!filters.status.size||filters.status.has(t.status))&&(!tagFilter||t.tags.includes(tagFilter))&&(!$('#year').value||(t.premiere||'').startsWith($('#year').value))&&(!$('#platform').value||t.platforms.includes($('#platform').value))&&(!q||JSON.stringify(t).toLowerCase().includes(q)))}
-function render(){let list=filtered(),s=$('#sort').value;
+ return T.filter(t=>(!filters.rating.size||filters.rating.has(t.rating))&&(!filters.category.size||filters.category.has(t.category))&&(!filters.status.size||filters.status.has(t.status))&&(!tagFilter||t.tags.includes(tagFilter))&&(!yearFilter||(t.premiere||'').startsWith(yearFilter))&&(!platformFilter||t.platforms.includes(platformFilter))&&(!q||JSON.stringify(t).toLowerCase().includes(q)))}
+function render(){let list=filtered(),s=sortMode;
  list.sort((a,b)=>(s==='rating'?rank[b.rating]-rank[a.rating]:s==='imdb'?(b.imdbRating||0)-(a.imdbRating||0):s==='premiere'?dateKey(b.premiere)-dateKey(a.premiere):dateKey(b.finishDate)-dateKey(a.finishDate))||dateKey(b.finishDate)-dateKey(a.finishDate));
  $('#resultCount').textContent=list.length===T.length?`共 ${T.length} 部`:`共 ${list.length} 部（全部 ${T.length} 部）`;
  let act=[];Object.entries(filters).forEach(([k,set])=>set.forEach(v=>act.push(`<button class="chip on" onclick="removeFilter('${k}','${esc(v)}')">${esc(v)} ✕</button>`)));
  if(tagFilter)act.push(`<button class="chip on" onclick="removeTag()">${esc(tagFilter)} ✕</button>`);
- if($('#year').value)act.push(`<button class="chip on" onclick="$('#year').value='';render()">${esc($('#year').value)} ✕</button>`);
- if($('#platform').value)act.push(`<button class="chip on" onclick="$('#platform').value='';render()">${esc($('#platform').value)} ✕</button>`);
+ if(yearFilter)act.push(`<button class="chip on" onclick="yearFilter='';syncFilmSels();render()">${esc(yearFilter)} ✕</button>`);
+ if(platformFilter)act.push(`<button class="chip on" onclick="platformFilter='';syncFilmSels();render()">${esc(platformFilter)} ✕</button>`);
  $('#activeChips').innerHTML=act.join('')+(act.length?'<button class="chip" onclick="clearFilters()">清除全部篩選</button>':'');
  $('#grid').innerHTML=list.map(card).join('')||'<p>沒有符合的作品</p>';paintGold()}
 function removeFilter(k,v){filters[k].delete(v);syncChips();render()}
-function removeTag(){tagFilter='';$('#tagSel').value='';render()}
-function clearFilters(){Object.values(filters).forEach(s=>s.clear());tagFilter='';$('#tagSel').value='';$('#year').value='';$('#platform').value='';$('#q').value='';syncChips();render()}
+function removeTag(){tagFilter='';syncFilmSels();render()}
+function clearFilters(){Object.values(filters).forEach(s=>s.clear());tagFilter='';yearFilter='';platformFilter='';$('#q').value='';syncChips();syncFilmSels();render()}
 function card(t){let date=t.finishDate||'不可考';
  return `<article class="card${t.rating==='SSS'?' sssCard':t.rating==='SS'?' ssCard':''}" onclick="openDetail(${t.id})"><div class="poster"><img loading="lazy" src="${t.coverThumb}" alt="${esc(t.title)}">
  ${t.rating?`<span class="badge rate ${t.rating==='SSS'?'b-sss':t.rating==='SS'?'b-ss':t.rating==='S'?'b-s':t.rating.startsWith('A')?'b-a':'b-other'}">${esc(t.rating)}</span>`:''}<span class="badge imdb">IMDb ${t.imdbRating??'—'}</span>
