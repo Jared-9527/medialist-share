@@ -961,6 +961,40 @@ body.light #tab-gannual .genreBar .tr{background:rgba(20,30,50,.12)}
 @media(min-width:768px){#tab-gannual .monthCol:first-child:hover .monthTip,#tab-gannual .monthCol:last-child:hover .monthTip{transform:translateY(0)}}
 @media(max-width:767px){#tab-gannual .monthTip{display:none}}
 
+/* ===== 年度回顧調整：切換器 sticky／全生涯年卡入口／全部遊戲牆 ===== */
+@media(min-width:768px){#tab-gannual .annualYears{justify-content:flex-start}#tab-gannual .annualYearBtn:first-child{margin-left:auto}#tab-gannual .annualYearBtn:last-child{margin-right:auto}}
+#tab-gannual .annualYears{position:sticky;top:var(--headH,120px);z-index:20;margin:0 -14px;padding:10px 14px;background:rgba(9,11,16,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08);transition:transform .25s ease}
+body.light #tab-gannual .annualYears{background:rgba(244,239,228,.88);border-bottom-color:rgba(20,30,50,.12)}
+@media(max-width:767px){
+ #tab-gannual .annualYears{margin:0 -10px;padding:8px 10px}
+ #tab-gannual .annualYears.hideUp{transform:translateY(-100%)}
+ #tab-gannual .annualYearBtn{min-height:38px}
+}
+#tab-gannual .gReplay{position:relative;cursor:pointer;transition:transform .16s,border-color .16s,box-shadow .16s}
+#tab-gannual .gReplay:hover{transform:translateY(-3px);border-color:rgba(0,229,255,.55);box-shadow:0 14px 30px rgba(0,0,0,.35),0 0 16px rgba(0,229,255,.14)}
+#tab-gannual .gReplay .podium figure{cursor:pointer}
+#tab-gannual .gReplay .go{margin-top:14px;font-family:"JetBrains Mono","Noto Sans TC",monospace;font-size:12.5px;font-weight:700;letter-spacing:.14em;color:#00e5ff}
+body.light #tab-gannual .gReplay .go{color:#00758f}
+#tab-gannual .annualModHead .wallCount{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:700;color:#00e5ff;letter-spacing:.08em;font-variant-numeric:tabular-nums;white-space:nowrap}
+body.light #tab-gannual .annualModHead .wallCount{color:#00758f}
+#tab-gannual .annualWall{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:16px}
+#tab-gannual .wallCard{position:relative;cursor:pointer;padding:8px 8px 10px;background:linear-gradient(165deg,rgba(255,255,255,.04),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.08);border-radius:4px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:transform .16s,border-color .16s,box-shadow .16s;min-width:0}
+body.light #tab-gannual .wallCard{background:rgba(255,250,240,.92);border-color:rgba(20,30,50,.14)}
+#tab-gannual .wallCard:hover{transform:translateY(-3px);border-color:rgba(0,229,255,.5);box-shadow:0 14px 30px rgba(0,0,0,.42),0 0 16px rgba(0,229,255,.14)}
+#tab-gannual .wallCard.full{border-color:rgba(245,176,65,.65)}
+#tab-gannual .wallPoster{overflow:hidden;border-radius:3px;background:rgba(255,255,255,.05)}
+#tab-gannual .wallPoster img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block}
+#tab-gannual .wallCard h4{margin:9px 2px 5px;font-size:14.5px;font-weight:700;line-height:1.35;height:2.7em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#tab-gannual .wallInfo{margin:0 2px;display:flex;align-items:center;gap:6px;font-family:"JetBrains Mono","Noto Sans TC",monospace;font-size:12px;color:var(--muted);letter-spacing:.03em;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+#tab-gannual .wallInfo .wallTrophy{color:#f5b041;display:inline-flex;flex:none}
+#tab-gannual .wallInfo .wallTrophy svg{width:13px;height:13px}
+@media(max-width:767px){
+ #tab-gannual .annualWall{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ #tab-gannual .wallCard{padding:5px 5px 8px}
+ #tab-gannual .wallCard h4{font-size:12px;margin:7px 1px 4px}
+ #tab-gannual .wallInfo{font-size:11px;margin:0 1px}
+}
+
 /* ===== 雙門入口頁（#home）＋聲音提醒劇院風 ===== */
 body.atHome{background:#0B0C0E}
 body.atHome>header,body.atHome>main{display:none}
@@ -1124,7 +1158,7 @@ body.atHome #homePage{display:block}
 <div class="gStats" id="gStats"></div></div></section>
 <div id="annualYearView"></div>
 <div id="allTimeView" hidden>
-<h2 class="sec">Steam 年度回顧</h2><p class="secSub">2022–2026 每年玩了什麼，前三名點封面看詳情</p>
+<h2 class="sec">Steam 年度回顧</h2><p class="secSub">2022–2026 每年玩了什麼，點擊卡片進入該年度完整回顧</p>
 <section class="gReplays" id="replays"></section>
 </div>
 </section>
@@ -1362,12 +1396,12 @@ const EXTRA={'MIMESIS':2827200,'Soulmask':2646460,'Realm of the Mad God Exalt':2
 $('#replays').innerHTML=[...R].sort((a,b)=>b.year-a.year).map(r=>{
  const tops=(r.top||[]).map((t,i)=>{const nm=t[0],g=byName(nm),h=t[1];
   const src=g?gCover(g):(EXTRA[nm]?BASE+'games-covers/'+EXTRA[nm]+'.jpg':'');
-  return `<figure ${g?`onclick="openM(${G.indexOf(g)})"`:''}><img src="${src}"><figcaption><span class="rank">${i+1}</span>${esc(nm)}<br><span class="h">${h} 小時</span></figcaption></figure>`}).join('');
- return `<article class="gReplay"><div class="y">${r.year}</div>
+  return `<figure><img src="${src}" alt="${esc(nm)}"><figcaption><span class="rank">${i+1}</span>${esc(nm)}<br><span class="h">${h} 小時</span></figcaption></figure>`}).join('');
+ return `<article class="gReplay" role="button" tabindex="0" aria-label="查看 ${r.year} 年度完整回顧" onclick="setAnnual(${r.year})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setAnnual(${r.year})}"><div class="y">${r.year}</div>
  <div class="nums"><span><b>${r.played}</b> 玩過</span><span><b>${r.fresh}</b> 新玩</span><span><b>${r.demos}</b> 試玩版</span><span><b>${r.achievements}</b> 成就</span></div>
- <div class="podium">${tops}</div></article>`}).join('');
+ <div class="podium">${tops}</div><div class="go">查看完整回顧 →</div></article>`}).join('');
 
-/* ===== 年度回顧戰報：全部由 games-data.js 真實欄位即時計算，不寫死 =====
+/* ===== 年度回顧：2022–2026 吃 Steam 年度回顧精準資料，其餘由 games-data.js 真實欄位即時計算，不寫死 =====
    欄位：lastPlayed（精確日期，153 款）、firstYear（110 款有值）、releaseYear、genres、
    playtimeMinutes、achievementsUnlocked/Total。無單顆成就解鎖時間戳。
    年度歸屬口徑：以每款「最後遊玩日期」落在該年為準（畫面上明示），跨年續玩歸入最後一年。 */
@@ -1375,11 +1409,36 @@ const annualYears=[...new Set(G.filter(g=>g.lastPlayed).map(g=>+g.lastPlayed.sli
 let annualSel=annualYears[0],annualMonthData=[];
 const annualActive=y=>G.filter(g=>g.lastPlayed&&+g.lastPlayed.slice(0,4)===y);
 const annualByHours=a=>[...a].sort((x,y)=>y.playtimeMinutes-x.playtimeMinutes||(y.achievementsUnlocked||0)-(x.achievementsUnlocked||0));
-function setAnnual(v){annualSel=v==='all'?'all':+v;renderAnnual();if(area==='game'&&sub.game==='gannual')animateGameHud()}
+function annualHeadH(){const h=document.querySelector('header');return h?h.offsetHeight:0}
+function syncAnnualHeadH(){document.documentElement.style.setProperty('--headH',annualHeadH()+'px')}
+syncAnnualHeadH();
+if(window.ResizeObserver)new ResizeObserver(syncAnnualHeadH).observe(document.querySelector('header'));
+addEventListener('resize',syncAnnualHeadH);
+/* 手機智慧收合吸頂：往下捲超過門檻收起、往上回拉立即浮現；PC 常駐不收 */
+let annualLastY=scrollY;
+addEventListener('scroll',()=>{
+ const bar=$('#annualYears');if(!bar)return;
+ const y=scrollY;
+ if(innerWidth>767||area!=='game'||sub.game!=='gannual'||y<80){bar.classList.remove('hideUp');annualLastY=y;return}
+ if(y>annualLastY+15){bar.classList.add('hideUp');annualLastY=y}
+ else if(y<annualLastY-5){bar.classList.remove('hideUp');annualLastY=y}
+},{passive:true});
+function setAnnual(v){
+ annualSel=v==='all'?'all':+v;renderAnnual();
+ if(area==='game'&&sub.game==='gannual')animateGameHud();
+ const bar=$('#annualYears');if(bar){bar.classList.remove('hideUp');
+  const on=bar.querySelector('.annualYearBtn.on');
+  if(on)bar.scrollTo({left:on.offsetLeft-(bar.clientWidth-on.clientWidth)/2,behavior:'smooth'})}
+ const tab=$('#tab-gannual');
+ if(tab&&area==='game'&&sub.game==='gannual'){
+  const top=Math.max(0,tab.getBoundingClientRect().top+scrollY-annualHeadH());
+  window.scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+ annualLastY=scrollY;
+}
 function selectAnnualMonth(m){
  document.querySelectorAll('#tab-gannual .monthCol').forEach((el,i)=>el.classList.toggle('sel',i===m));
  const d=annualMonthData[m],box=$('#annualMonthSummary');if(!d||!box)return;
- box.innerHTML=d.count?`<b>${d.month} 月</b>・最後遊玩落在這個月共 <b>${d.count}</b> 款${d.top.length?'・代表作：'+d.top.map(esc).join('、'):''}`:`<b>${d.month} 月</b>・這個月沒有最後遊玩紀錄`;
+ box.innerHTML=d.count?`<b>${d.month} 月</b>・最後遊玩落在這個月共 <b>${d.count}</b> 款${d.top.length?'・常玩：'+d.top.map(esc).join('、'):''}`:`<b>${d.month} 月</b>・這個月沒有最後遊玩紀錄`;
 }
 function annualDonut(newN,oldN,laterN){
  const total=newN+oldN+laterN,r=70,c=2*Math.PI*r;
@@ -1411,37 +1470,56 @@ function annualRadar(rows){
 }
 function renderAnnual(){
  const all=annualSel==='all',y=all?null:annualSel,active=all?[]:annualActive(y);
+ const replay=all?null:(R.find(r=>r.year===y)||null);
+ /* 常玩前三：2022–2026 依 Steam 年度回顧當年排行（含不在收藏清單的作品），其餘年份依生涯時數 */
+ const topEntries=all?[]:(replay
+  ?(replay.top||[]).map(t=>{const g=byName(t[0])||null;return{g,name:t[0],yearHours:t[1],appid:g?g.coverId:(EXTRA[t[0]]||null)}})
+  :annualByHours(active).slice(0,3).map(g=>({g,name:g.name,yearHours:null,appid:g.coverId})));
  $('#annualYears').innerHTML=annualYears.map(v=>`<button type="button" class="annualYearBtn${v===annualSel?' on':''}" onclick="setAnnual(${v})">${v}</button>`).join('')
   +`<button type="button" class="annualYearBtn allBtn${all?' on':''}" onclick="setAnnual('all')">全生涯</button>`;
- const heroGames=all?top5:annualByHours(active).slice(0,6);
- $('#heroBg').innerHTML=heroGames.map(g=>`<img src="${gCover(g)}" alt="">`).join('');
+ const heroSeen=new Set(),heroGames=[];
+ const heroPush=(src)=>{if(src&&!heroSeen.has(src)&&heroGames.length<6){heroSeen.add(src);heroGames.push(src)}};
+ if(all)top5.forEach(g=>heroPush(gCover(g)));
+ else{topEntries.forEach(e=>heroPush(e.g?gCover(e.g):(e.appid?BASE+'games-covers/'+e.appid+'.jpg':'')));
+  annualByHours(active).forEach(g=>heroPush(gCover(g)))}
+ $('#heroBg').innerHTML=heroGames.map(src=>`<img src="${src}" alt="">`).join('');
  const fresh=all?0:active.filter(g=>g.firstYear===y).length;
- $('#annualHeroTitle').innerHTML=all?'<span class="goldTxt">ALL-TIME</span> // 生涯總覽':`<span class="yr">${y}</span> // 賽季戰報`;
+ $('#annualHeroTitle').innerHTML=all?'<span class="goldTxt">全生涯總覽</span>':`<span class="yr">${y}</span> 年度回顧`;
  $('#annualHeroSub').innerHTML=all
   ?`收藏 <b>${G.length}</b> 款・累計 <b>${gTotalH.toLocaleString()}</b> 小時・已玩 <b>${gPlayed.length}</b> 款`
-  :`最後遊玩落在 ${y} 年共 <b>${active.length}</b> 款・今年新開坑 <b>${fresh}</b> 款`;
+  :(replay
+   ?`Steam 年度回顧・玩過 <b>${replay.played}</b> 款・新玩 <b>${replay.fresh}</b> 款・解鎖成就 <b>${replay.achievements}</b>`
+   :`最後遊玩落在 ${y} 年共 <b>${active.length}</b> 款・當年新玩 <b>${fresh}</b> 款`);
  $('#gStats').style.display=all?'':'none';
  $('#annualYearView').hidden=all;$('#allTimeView').hidden=!all;
  if(all)return;
- /* 模組 A */
+ /* 模組 A：2022–2026 用回顧精準數字（與全生涯年卡一致），其餘年份 API 計算 */
  const firstKnown=active.filter(g=>g.firstYear).length;
  const achSum=active.reduce((s,g)=>s+(g.achievementsUnlocked||0),0);
  const fullN=active.filter(g=>g.achievementsTotal&&g.achievementsUnlocked===g.achievementsTotal).length;
- const cards=[
+ const cards=replay?[
+  ['玩過遊戲 PLAYED',replay.played,'款','Steam 年度回顧精準數字'],
+  ['當年新玩 NEW',replay.fresh,'款','第一次玩的遊戲'],
+  ['當年解鎖成就 ACHIEVEMENTS',replay.achievements,'','該年度實際解鎖'],
+  ['試玩版 DEMOS',replay.demos,'款','玩過的試玩版']
+ ]:[
   ['活躍遊戲 ACTIVE',active.length,'款','最後遊玩日期落在該年'],
-  ['今年新開坑 NEW',fresh,'款',`首次遊玩年份等於 ${y} 年（${firstKnown}/${active.length} 款有首次年份紀錄）`],
+  ['當年新玩 NEW',fresh,'款',`首次遊玩年份等於 ${y} 年（${firstKnown}/${active.length} 款有首次年份紀錄）`],
   ['成就總計 ACHIEVEMENTS',achSum,'','活躍作品已解鎖成就總計（生涯累計口徑）'],
   ['全成就達成 PLATINUM',fullN,'款','活躍作品中成就 100%']
  ];
+ const goldIdx=replay?2:3;
  let html=`<section class="annualMod"><div class="annualModHead"><h3>${y} 核心戰績</h3><span>CORE TELEMETRY</span></div>
- <div class="annualCards">${cards.map((c,i)=>`<div class="annualCard${i===3?' goldCard':''}"><small>${c[0]}</small><b data-count="${c[1]}">${c[1].toLocaleString()}</b>${c[2]?`<span class="unit" style="color:var(--muted);font-size:15px;margin-left:5px">${c[2]}</span>`:''}<div class="note">${c[3]}</div></div>`).join('')}</div>
- <p class="annualFoot">口徑說明：年度歸屬以每款最後遊玩日期為準，跨年續玩的遊戲歸入最後一年；資料沒有單顆成就的解鎖時間，所以成就顯示活躍作品的生涯累計，不冒充該年新解鎖數。</p></section>`;
+ <div class="annualCards">${cards.map((c,i)=>`<div class="annualCard${i===goldIdx?' goldCard':''}"><small>${c[0]}</small><b data-count="${c[1]}">${c[1].toLocaleString()}</b>${c[2]?`<span class="unit" style="color:var(--muted);font-size:15px;margin-left:5px">${c[2]}</span>`:''}<div class="note">${c[3]}</div></div>`).join('')}</div>
+ <p class="annualFoot">${replay
+  ?`口徑說明：上方四格與下方「${y} 年度常玩遊戲」排行來自 Steam 年度回顧，與全生涯底部年卡一致；月份分佈、探索屬性與類型偏好依收藏庫最後遊玩日期落在 ${y} 年的 ${active.length} 款計算（跨年續玩歸入最後一年），口徑不同、數字不直接相加。`
+  :`口徑說明：年度歸屬以每款最後遊玩日期為準，跨年續玩的遊戲歸入最後一年；資料沒有單顆成就的解鎖時間，所以成就顯示活躍作品的生涯累計，不冒充該年新解鎖數。`}</p></section>`;
  /* 模組 B */
  const months=Array.from({length:12},(_,m)=>annualByHours(active.filter(g=>+g.lastPlayed.slice(5,7)===m+1)));
  annualMonthData=months.map((a,m)=>({month:m+1,count:a.length,top:a.slice(0,3).map(g=>g.name)}));
  if(active.length){
   const maxM=Math.max(...months.map(a=>a.length),1);
-  html+=`<section class="annualMod"><div class="annualModHead"><h3>1–12 月活躍分佈</h3><span>以最後遊玩月份計・點柱子看明細</span></div>
+  html+=`<section class="annualMod"><div class="annualModHead"><h3>1–12 月活躍分佈</h3><span>以最後遊玩月份計（收藏庫 ${active.length} 款）・點柱子看明細</span></div>
   <div class="annualPanel"><div class="monthChart">${months.map((a,m)=>`
    <button type="button" class="monthCol${a.length?'':' zero'}" onclick="selectAnnualMonth(${m})" aria-label="${m+1} 月 ${a.length} 款">
    <span class="monthTip"><b>${m+1} 月</b>・${a.length} 款${a.length?'<br>'+a.slice(0,3).map(g=>esc(g.name)).join('<br>'):''}</span>
@@ -1465,22 +1543,47 @@ function renderAnnual(){
  <div class="annualPanel"><p class="chartTitle">探索屬性 EXPLORATION</p>${annualDonut(newN,oldN,laterN)}</div>
  ${genreHTML?`<div class="annualPanel"><p class="chartTitle">類型偏好 GENRE RADAR</p>${genreHTML}</div>`:''}
  </div></section>`;
- /* 模組 D */
- const mvp=annualByHours(active).slice(0,3);
- html+=`<section class="annualMod"><div class="annualModHead"><h3>${y} 年度代表作</h3><span>依生涯累計時數排序・點卡片看詳情</span></div>
- <div class="mvpList">${mvp.map((g,i)=>{
-  const pct=g.achievementsTotal?Math.round(g.achievementsUnlocked/g.achievementsTotal*100):null;
-  const idTag=g.firstYear===y?'<span class="mvpId">今年新開坑</span>':(g.firstYear&&g.firstYear<y?'<span class="mvpId old">老戰友回歸</span>':'<span class="mvpId unknown">首次年份未記錄</span>');
-  return `<button type="button" class="mvpCard" onclick="openM(${G.indexOf(g)})">
-  <img class="mvpBg" loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${g.coverId}/library_hero.jpg" alt="" onerror="this.onerror=null;this.classList.add('mvpFallback');this.src='${gCover(g)}'">
+ /* 模組 D：年度常玩遊戲 */
+ html+=`<section class="annualMod"><div class="annualModHead"><h3>${y} 年度常玩遊戲</h3><span>${replay?'依 Steam 年度回顧當年排行':'依生涯累計時數排序'}・點卡片看詳情</span></div>
+ <div class="mvpList">${topEntries.map((e,i)=>{
+  const g=e.g;
+  const pct=g&&g.achievementsTotal?Math.round(g.achievementsUnlocked/g.achievementsTotal*100):null;
+  const idTag=!g?'<span class="mvpId unknown">未在收藏清單</span>'
+   :(g.firstYear===y?'<span class="mvpId">當年新玩</span>':(g.firstYear&&g.firstYear<y?'<span class="mvpId old">老戰友回歸</span>':'<span class="mvpId unknown">首次年份未記錄</span>'));
+  const cover=g?gCover(g):(e.appid?BASE+'games-covers/'+e.appid+'.jpg':'');
+  const click=g?`openM(${G.indexOf(g)})`:(e.appid?`window.open('https://store.steampowered.com/app/${e.appid}/','_blank','noopener')`:'');
+  const nums=[
+   e.yearHours!=null?`<div><small>當年遊玩</small><b class="goldNum">${e.yearHours} 小時</b></div>`:'',
+   g?`<div><small>生涯累計時數</small><b${e.yearHours!=null?'':' class="goldNum"'}>${fmtH(g)}</b></div>`:'',
+   g?`<div><small>成就進度</small><b>${pct===null?'無成就系統':g.achievementsUnlocked+'/'+g.achievementsTotal+'（'+pct+'%）'}</b>${pct===null?'':`<span class="mvpAchBar"><i style="display:block;width:${pct}%"></i></span>`}</div>`:'',
+   g&&g.lastPlayed?`<div><small>最後遊玩</small><b>${g.lastPlayed.replaceAll('-','.')}</b></div>`:''
+  ].join('');
+  return `<button type="button" class="mvpCard" onclick="${click}">
+  <img class="mvpBg" loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${e.appid}/library_hero.jpg" alt="" onerror="this.onerror=null;this.classList.add('mvpFallback');this.src='${cover}'">
   <span class="mvpVeil"></span>
-  <span class="mvpIn"><span class="mvpTags"><span class="mvpRank">#0${i+1} 年度代表</span>${idTag}</span>
-  <h4>${esc(g.name)}</h4>
-  <span class="mvpNums">
-   <div><small>生涯累計時數</small><b class="goldNum">${fmtH(g)}</b></div>
-   <div><small>成就進度</small><b>${pct===null?'無成就系統':g.achievementsUnlocked+'/'+g.achievementsTotal+'（'+pct+'%）'}</b>${pct===null?'':`<span class="mvpAchBar"><i style="display:block;width:${pct}%"></i></span>`}</div>
-   <div><small>最後遊玩</small><b>${g.lastPlayed.replaceAll('-','.')}</b></div>
-  </span></span></button>`}).join('')}
+  <span class="mvpIn"><span class="mvpTags"><span class="mvpRank">TOP 0${i+1}</span>${idTag}</span>
+  <h4>${esc(e.name)}</h4>
+  <span class="mvpNums">${nums}</span></span></button>`}).join('')}
+ </div></section>`;
+ /* 模組 F：當年度全部遊戲回顧牆（常玩排行優先＋收藏庫該年紀錄，appid 去重、全數呈現） */
+ const wallSeen=new Set(),wall=[];
+ const wallPush=e=>{const key=e.appid||e.name;if(!wallSeen.has(key)){wallSeen.add(key);wall.push(e)}};
+ topEntries.forEach(wallPush);
+ [...active].sort((a,b)=>b.lastPlayed.localeCompare(a.lastPlayed)||b.playtimeMinutes-a.playtimeMinutes)
+  .forEach(g=>wallPush({g,name:g.name,yearHours:null,appid:g.coverId}));
+ html+=`<section class="annualMod"><div class="annualModHead"><h3>${y} 遊玩全紀錄</h3><span class="wallCount">共 ${wall.length} 款</span></div>
+ <p class="annualFoot" style="margin:0 2px 14px">${replay
+  ?`Steam 年度回顧當年玩過 ${replay.played} 款；此牆列出常玩前三與收藏庫最後遊玩落在 ${y} 年的作品去重後共 ${wall.length} 款（跨年續玩、試玩版與未收藏作品會造成口徑差異）。常玩排行優先，其餘依最後遊玩日期新到舊。`
+  :`收藏庫最後遊玩落在 ${y} 年的全部作品，常玩前三優先，其餘依最後遊玩日期新到舊。`}</p>
+ <div class="annualWall">${wall.map(e=>{
+  const g=e.g,full=g&&g.achievementsTotal&&g.achievementsUnlocked===g.achievementsTotal;
+  const cover=g?gCover(g):(e.appid?BASE+'games-covers/'+e.appid+'.jpg':'');
+  const click=g?`openM(${G.indexOf(g)})`:(e.appid?`window.open('https://store.steampowered.com/app/${e.appid}/','_blank','noopener')`:'');
+  const info=g?`生涯 ${fmtH(g)}`:(e.yearHours!=null?`當年 ${e.yearHours} 小時`:'');
+  return `<article class="wallCard${full?' full':''}" onclick="${click}" title="${esc(e.name)}">
+  <div class="wallPoster"><img loading="lazy" src="${cover}" alt="${esc(e.name)}"></div>
+  <h4>${esc(e.name)}</h4>
+  <div class="wallInfo"><span>${info}</span>${full?`<span class="wallTrophy" title="全成就">${TROPHY}</span>`:''}</div></article>`}).join('')}
  </div></section>`;
  $('#annualYearView').innerHTML=html;
  const bestM=annualMonthData.reduce((bi,d,i)=>d.count>(annualMonthData[bi]?.count||0)?i:bi,0);
