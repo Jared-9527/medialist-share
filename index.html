@@ -1091,6 +1091,9 @@ body.atHome .homeVeil{display:block}
 .doorGame .doorCta i.chargeSlow::before{animation-duration:1.05s}
 .doorGame .doorCta i .enterTip{position:absolute;top:50%;left:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff,0 0 18px rgba(0,229,255,.95);opacity:0;pointer-events:none}
 .doorGame .doorCta i.chargeSlow .enterTip{animation:enterTip 1.05s cubic-bezier(.22,1,.36,1) forwards}
+.doorGame .doorCta i.chargeHolo::before{animation-duration:.85s}
+.doorGame .doorCta i.chargeHolo .enterTip{animation:enterTip .85s cubic-bezier(.22,1,.36,1) forwards}
+.doorGame .doorCta i.chargeHolo::after{animation-delay:.85s}
 @keyframes enterTip{0%{left:0;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:100%;opacity:0}}
 .doorGame .doorCta i::after{content:"";position:absolute;top:0;bottom:0;left:0;width:32%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95) 42%,rgba(0,229,255,.85) 68%,transparent);box-shadow:0 0 14px rgba(0,229,255,.8);transform:translateX(-120%)}
 .doorGame .doorCta i.charge::after{animation:enterSweep 4s ease-in-out .9s infinite}
@@ -1109,7 +1112,7 @@ body.atHome .homeVeil{display:block}
  #soundGate .box{width:min(calc(100% - 40px),360px);padding:32px 24px 24px}
 }
 
-/* ===== 入口進場劇本：PC 1s 片頭／手機 1.5s＋遊戲門接力（慢速雙風格特效） ===== */
+/* ===== 入口進場劇本：影視 CRT 皺摺開機 × 遊戲全息解碼 × 手機訊號瞬移 ===== */
 html.introLock,body.introLock{overflow:hidden;overscroll-behavior:none}
 #homePage{overflow-anchor:none}
 body.introBoot #homePage .homeHead,body.introBoot #homePage .door,body.introBoot #homePage .homeStats,body.introBoot #homePage .homeNote{opacity:0;visibility:hidden}
@@ -1117,32 +1120,82 @@ body.introBoot #homePage .homeHead,body.introBoot #homePage .door,body.introBoot
 #homePage.intro .door,#homePage.intro .homeStats,#homePage.intro .homeNote{opacity:0;visibility:hidden}
 #homePage.intro .door{pointer-events:none}
 #homePage.intro.showFilm .doorFilm,#homePage.intro.showGame .doorGame{visibility:visible;pointer-events:auto}
-#homePage.intro.showFilm .doorFilm{animation:doorFilmIn 1.6s cubic-bezier(.22,1,.36,1) forwards}
-#homePage.intro.showGame .doorGame{opacity:1}
-#homePage.intro.showGame .doorGameInner{animation:doorGameIn 1.35s cubic-bezier(.22,1,.36,1) forwards}
 #homePage.intro.showStats .homeStats,#homePage.intro.showStats .homeNote{visibility:visible;animation:homeStatsIn .8s cubic-bezier(.22,1,.36,1) forwards}
-#homePage.intro .doorGame{position:relative}
-#homePage.intro .doorGame::before,#homePage.intro .doorGame::after{transition:transform .65s cubic-bezier(.16,1,.3,1),opacity .65s cubic-bezier(.16,1,.3,1)}
-#homePage.intro:not(.showCorners) .doorGame::before{transform:translate(-28px,-28px);opacity:0}
-#homePage.intro:not(.showCorners) .doorGame::after{transform:translate(28px,28px);opacity:0}
-#homePage.intro.showCorners .doorGame::before{animation:cornerFlashCyan .65s cubic-bezier(.16,1,.3,1)}
-#homePage.intro.showCorners .doorGame::after{animation:cornerFlashGold .65s cubic-bezier(.16,1,.3,1)}
-.doorGame .scanLine{position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,rgba(0,229,255,.55) 12%,#fff 50%,rgba(0,229,255,.55) 88%,transparent);box-shadow:0 0 14px #00E5FF,0 0 28px rgba(0,229,255,.7);opacity:0;pointer-events:none;z-index:2}
-#homePage.intro.showGame .doorGame .scanLine{animation:doorScan 1.35s cubic-bezier(.22,1,.36,1) forwards}
-#homePage.intro .doorGame.gameLift{transition:transform 1.2s cubic-bezier(.22,1,.36,1);z-index:4;box-shadow:0 0 0 1px rgba(0,229,255,.35),0 24px 60px rgba(0,0,0,.55)}
 #homePage.quickIn .homeIn{animation:homeQuickIn .25s ease}
-@keyframes doorFilmIn{0%{opacity:0;filter:blur(18px) brightness(.45);transform:translateY(22px) scale(.96);border-color:rgba(212,175,55,.12)}62%{opacity:1;filter:blur(5px) brightness(.82)}82%{border-color:rgba(229,200,120,.75);box-shadow:0 0 34px rgba(212,175,55,.20),inset 0 0 26px rgba(212,175,55,.10)}100%{opacity:1;filter:blur(0) brightness(1);transform:translateY(0) scale(1);border-color:rgba(212,175,55,.28);box-shadow:none}}
-@keyframes doorGameIn{0%{opacity:0;clip-path:inset(0 0 100% 0)}7%{opacity:1}100%{opacity:1;clip-path:inset(0 0 0 0)}}
-@keyframes doorScan{0%{opacity:0;top:0}6%{opacity:1}88%{opacity:1}100%{opacity:0;top:calc(100% - 2px)}}
-@keyframes cornerFlashCyan{0%,72%{filter:none}86%{filter:drop-shadow(0 0 7px #00E5FF) brightness(1.8)}100%{filter:none}}
-@keyframes cornerFlashGold{0%,72%{filter:none}86%{filter:drop-shadow(0 0 7px #FFB800) brightness(1.8)}100%{filter:none}}
+.crtFx{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;border-radius:inherit;overflow:hidden}
+.crtFx i{position:absolute;left:0;right:0;pointer-events:none}
+.crtScan{inset:0;background:repeating-linear-gradient(180deg,rgba(0,0,0,.20) 0 1px,transparent 1px 3px),radial-gradient(circle at 18% 24%,rgba(243,226,190,.16) 0 1px,transparent 1.6px),radial-gradient(circle at 76% 68%,rgba(243,226,190,.12) 0 1px,transparent 1.6px);background-size:auto,23px 19px,29px 17px;mix-blend-mode:screen}
+.crtSlice{height:17%;mix-blend-mode:screen;opacity:.85}
+.crtSliceA{top:19%;background:linear-gradient(90deg,transparent,rgba(196,78,72,.34) 18%,rgba(243,226,190,.20) 50%,rgba(86,152,160,.30) 82%,transparent)}
+.crtSliceB{top:58%;background:linear-gradient(90deg,transparent,rgba(86,152,160,.30) 16%,rgba(243,226,190,.16) 52%,rgba(196,78,72,.32) 84%,transparent)}
+#homePage.intro .doorFilm{overflow:hidden;transform-origin:50% 50%}
+#homePage.intro.showFilm .doorFilm{animation:crtPowerOn 1.6s cubic-bezier(.22,1,.36,1) forwards}
+#homePage.intro.showFilm .crtFx{animation:crtFxLife 1.6s steps(1,end) forwards}
+#homePage.intro.showFilm .crtScan{animation:crtNoise .16s steps(2,end) 6}
+#homePage.intro.showFilm .crtSliceA{animation:crtSliceA 1.6s steps(1,end) forwards}
+#homePage.intro.showFilm .crtSliceB{animation:crtSliceB 1.6s steps(1,end) forwards}
+.doorFilm h2{position:relative}
+.doorFilm h2::before,.doorFilm h2::after{content:attr(data-text);position:absolute;inset:0;opacity:0;pointer-events:none}
+.doorFilm h2::before{color:rgba(196,78,72,.78)}
+.doorFilm h2::after{color:rgba(86,152,160,.68)}
+#homePage.intro.showFilm .doorFilm h2::before{animation:crtChromaR 1.6s steps(1,end) forwards}
+#homePage.intro.showFilm .doorFilm h2::after{animation:crtChromaT 1.6s steps(1,end) forwards}
+@keyframes crtPowerOn{0%{opacity:0;transform:scaleX(0) scaleY(.008);filter:brightness(2.1);box-shadow:0 0 26px rgba(243,226,190,.75)}10%{opacity:1;transform:scaleX(1) scaleY(.008);filter:brightness(2)}24%{opacity:1;transform:scaleX(1) scaleY(1);filter:brightness(1.25);box-shadow:0 0 22px rgba(212,175,55,.35)}32%{transform:translateX(-9px) skewX(-5deg);filter:brightness(.92);box-shadow:inset 4px 0 rgba(196,78,72,.42),inset -4px 0 rgba(86,152,160,.38)}42%{transform:translateX(8px) skewX(4deg);filter:brightness(1.08);box-shadow:inset -4px 0 rgba(196,78,72,.38),inset 4px 0 rgba(86,152,160,.34)}53%{transform:translateX(-5px) skewX(-2.5deg);box-shadow:inset 3px 0 rgba(196,78,72,.28),inset -3px 0 rgba(86,152,160,.25)}64%{transform:translateX(3px) skewX(1.5deg)}78%{transform:translateX(0) skewX(0);filter:brightness(1);box-shadow:0 0 30px rgba(212,175,55,.18)}88%{border-color:rgba(229,200,120,.78);box-shadow:0 0 34px rgba(212,175,55,.20),inset 0 0 26px rgba(212,175,55,.10)}100%{opacity:1;transform:none;filter:none;border-color:rgba(212,175,55,.28);box-shadow:none}}
+@keyframes crtFxLife{0%,20%{opacity:0}24%,76%{opacity:1}84%,100%{opacity:0}}
+@keyframes crtNoise{0%{background-position:0 0,0 0,0 0}50%{background-position:0 2px,7px -4px,-5px 6px}100%{background-position:0 -1px,-6px 5px,8px -3px}}
+@keyframes crtSliceA{0%,23%{transform:translateX(0)}32%{transform:translateX(12px) skewX(-6deg);clip-path:inset(8% 0 18% 0)}42%{transform:translateX(-10px) skewX(5deg);clip-path:inset(22% 0 4% 0)}53%{transform:translateX(7px) skewX(-3deg)}64%{transform:translateX(-4px) skewX(2deg)}78%,100%{transform:none;opacity:0}}
+@keyframes crtSliceB{0%,23%{transform:translateX(0)}32%{transform:translateX(-12px) skewX(6deg);clip-path:inset(16% 0 6% 0)}42%{transform:translateX(10px) skewX(-5deg);clip-path:inset(4% 0 24% 0)}53%{transform:translateX(-7px) skewX(3deg)}64%{transform:translateX(4px) skewX(-2deg)}78%,100%{transform:none;opacity:0}}
+@keyframes crtChromaR{0%,23%{opacity:0;transform:none}32%{opacity:.85;transform:translateX(-4px)}42%{opacity:.75;transform:translateX(-3px)}53%{opacity:.55;transform:translateX(-2px)}64%{opacity:.35;transform:translateX(-1px)}78%,100%{opacity:0;transform:none}}
+@keyframes crtChromaT{0%,23%{opacity:0;transform:none}32%{opacity:.8;transform:translateX(4px)}42%{opacity:.7;transform:translateX(3px)}53%{opacity:.5;transform:translateX(2px)}64%{opacity:.3;transform:translateX(1px)}78%,100%{opacity:0;transform:none}}
+#homePage.intro .doorGame{position:relative;transform-origin:50% 50%}
+#homePage.intro.showGame .doorGame{opacity:1}
+.doorGameInner{position:relative}
+.holoPulse,.holoGrid,.holoFrame{position:absolute;pointer-events:none;opacity:0}
+.holoPulse{left:50%;top:50%;width:min(360px,92vw);aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid rgba(0,229,255,.9);border-radius:50%;box-shadow:0 0 24px rgba(0,229,255,.65),inset 0 0 24px rgba(0,229,255,.35);z-index:3}
+.holoGrid{inset:0;z-index:1;background:linear-gradient(rgba(0,229,255,.20) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.20) 1px,transparent 1px);background-size:34px 34px;clip-path:circle(0% at 50% 50%)}
+.holoFrame{inset:0;width:100%;height:100%;z-index:3;overflow:visible}
+.holoFrame rect{fill:none;stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:18 82;stroke-dashoffset:18;filter:drop-shadow(0 0 6px currentColor)}
+.holoFrame .frameCyan{stroke:#00E5FF;color:#00E5FF;--dashFrom:18}
+.holoFrame .frameGold{stroke:#FFB800;color:#FFB800;--dashFrom:68;stroke-dashoffset:68}
+#homePage.intro.showGame .holoPulse{animation:holoPulse .55s cubic-bezier(.16,1,.3,1) forwards}
+#homePage.intro.showGame .holoGrid{animation:holoRadar .75s cubic-bezier(.22,1,.36,1) forwards}
+#homePage.intro.showGame .holoFrame{opacity:1}
+#homePage.intro.showGame .holoFrame rect{animation:holoFrameDraw .65s cubic-bezier(.22,1,.36,1) .25s forwards}
+#homePage.intro .doorGame::before,#homePage.intro .doorGame::after{transition:transform .55s cubic-bezier(.16,1,.3,1),opacity .3s ease}
+#homePage.intro:not(.showGame) .doorGame::before{transform:translate(-26px,-26px);opacity:0}
+#homePage.intro:not(.showGame) .doorGame::after{transform:translate(26px,26px);opacity:0}
+#homePage.intro.showGame .doorGame::before{animation:cornerFlashCyan .3s ease .48s}
+#homePage.intro.showGame .doorGame::after{animation:cornerFlashGold .3s ease .48s}
+#homePage.intro .doorGameInner>*:not(.holoPulse):not(.holoGrid):not(.holoFrame){position:relative;z-index:2;opacity:0}
+#homePage.intro.showGame .doorGameInner>*:not(.holoPulse):not(.holoGrid):not(.holoFrame){animation:holoContentIn .4s ease .6s forwards}
+#homePage.intro .doorGame .doorLinks button{opacity:0}
+#homePage.intro.showGame .doorGame .doorLinks button{animation:holoBtnOn .38s steps(1,end) forwards}
+#homePage.intro.showGame .doorGame .doorLinks button:nth-child(1){animation-delay:.78s}
+#homePage.intro.showGame .doorGame .doorLinks button:nth-child(2){animation-delay:.89s}
+#homePage.intro.showGame .doorGame .doorLinks button:nth-child(3){animation-delay:1s}
+#homePage.intro.showGame .doorGame .doorCta{animation-delay:1.12s}
+.decodeText{display:inline-block;white-space:nowrap;font-variant-numeric:tabular-nums}
+#homePage.intro.gameReady .doorGameInner{animation:holoReady .5s ease-out}
+@keyframes holoPulse{0%{opacity:0;transform:translate(-50%,-50%) scale(.15)}18%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.25)}}
+@keyframes holoRadar{0%{opacity:0;clip-path:circle(0% at 50% 50%)}35%{opacity:.95}100%{opacity:0;clip-path:circle(78% at 50% 50%)}}
+@keyframes holoFrameDraw{0%{stroke-dashoffset:var(--dashFrom);opacity:1}82%{opacity:1}100%{stroke-dashoffset:calc(var(--dashFrom) - 100);opacity:0}}
+@keyframes holoContentIn{from{opacity:0;transform:translateX(-5px)}55%{opacity:.45}to{opacity:1;transform:none}}
+@keyframes holoBtnOn{0%{opacity:0}35%{opacity:1}62%{opacity:.35}100%{opacity:1}}
+@keyframes holoReady{0%{box-shadow:0 0 0 rgba(0,229,255,0)}35%{box-shadow:0 0 34px rgba(0,229,255,.55),inset 0 0 22px rgba(0,229,255,.18)}100%{box-shadow:none}}
+@keyframes cornerFlashCyan{0%,55%{filter:none}78%{filter:drop-shadow(0 0 8px #00E5FF) brightness(1.9)}100%{filter:none}}
+@keyframes cornerFlashGold{0%,55%{filter:none}78%{filter:drop-shadow(0 0 8px #FFB800) brightness(1.9)}100%{filter:none}}
+#homePage.intro .doorGame.gameTeleportOut{animation:gameTeleportOut .35s cubic-bezier(.55,0,.85,.36) forwards;z-index:4}
+#homePage.intro .doorGame.gameSlotWait{opacity:0!important;visibility:hidden!important;pointer-events:none}
+#homePage.intro .doorGame.gameTeleportIn{animation:gameTeleportIn .35s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes gameTeleportOut{0%{opacity:1;visibility:visible;transform:translateY(var(--stageDy,0px)) scale(1);filter:brightness(1)}18%{opacity:1;transform:translateY(var(--stageDy,0px)) translateX(-7px) skewX(-6deg);filter:brightness(1.7) drop-shadow(0 0 14px rgba(0,229,255,.8))}48%{opacity:1;transform:translateY(var(--stageDy,0px)) scaleX(1) scaleY(.015);filter:brightness(2.2)}100%{opacity:0;visibility:hidden;transform:translateY(var(--stageDy,0px)) scaleX(0) scaleY(.015);filter:brightness(2.4)}}
+@keyframes gameTeleportIn{0%{opacity:0;visibility:visible;transform:scaleX(0) scaleY(.015);filter:brightness(2.4);box-shadow:0 0 26px rgba(0,229,255,.75)}42%{opacity:1;transform:scaleX(1) scaleY(.015);filter:brightness(2)}78%{box-shadow:0 0 20px rgba(0,229,255,.28)}100%{opacity:1;visibility:visible;transform:scale(1);filter:none;box-shadow:none}}
 @keyframes homeStatsIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes homeQuickIn{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){
  #homePage.intro .door,#homePage.intro .homeStats,#homePage.intro .homeNote{opacity:1;visibility:visible;pointer-events:auto;animation:none}
- #homePage.intro .doorGameInner{animation:none}
+ #homePage.intro .doorGameInner>*{opacity:1;animation:none}
  #homePage.intro .doorGame::before,#homePage.intro .doorGame::after{transform:none;opacity:1;animation:none;transition:none}
- .doorGame .scanLine{display:none}
+ .crtFx,.holoPulse,.holoGrid,.holoFrame{display:none}
  #homePage.quickIn .homeIn{animation:none}
 }
 @media(prefers-reduced-motion:reduce){
@@ -1159,16 +1212,16 @@ body.introBoot #homePage .homeHead,body.introBoot #homePage .door,body.introBoot
 <h1 class="homeTitle" aria-label="影視｜遊戲紀錄">影視<span class="titleSep" aria-hidden="true"></span>遊戲紀錄</h1>
 </div>
 <div class="doors">
-<article class="door doorFilm" data-route="#movies" tabindex="0" role="button" aria-label="進入影視區">
+<article class="door doorFilm" data-route="#movies" tabindex="0" role="button" aria-label="進入影視區"><span class="crtFx" aria-hidden="true"><i class="crtScan"></i><i class="crtSlice crtSliceA"></i><i class="crtSlice crtSliceB"></i></span>
 <div class="doorIcon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></div>
-<h2>影視</h2><p class="doorEn">PRIVATE CINEMA</p>
+<h2 data-text="影視">影視</h2><p class="doorEn">PRIVATE CINEMA</p>
 <p class="doorDesc" id="homeFilmDesc">載入中…</p>
 <div class="doorLinks"><button type="button" data-route="#movies/wall">海報牆</button><button type="button" data-route="#movies/sss">SSS 殿堂</button><button type="button" data-route="#movies/stats">統計</button></div>
 <div class="doorCta"><span>進入影視區</span><i></i><span class="doorArrow" aria-hidden="true">→</span></div>
 </article>
-<article class="door doorGame" data-route="#games" tabindex="0" role="button" aria-label="進入遊戲區"><div class="doorGameInner"><span class="scanLine" aria-hidden="true"></span>
+<article class="door doorGame" data-route="#games" tabindex="0" role="button" aria-label="進入遊戲區"><div class="doorGameInner"><span class="holoPulse" aria-hidden="true"></span><span class="holoGrid" aria-hidden="true"></span><svg class="holoFrame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect class="frameCyan" x="0.5" y="0.5" width="99" height="99" pathLength="100"/><rect class="frameGold" x="0.5" y="0.5" width="99" height="99" pathLength="100"/></svg>
 <div class="doorIcon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.8A3 3 0 0 1 2 14v-1a4 4 0 0 1 4-4Z"/><path d="M7 12v3M5.5 13.5h3"/><circle cx="16" cy="12.5" r=".6" fill="currentColor"/><circle cx="18.5" cy="14.5" r=".6" fill="currentColor"/></svg></div>
-<h2>遊戲</h2><p class="doorEn">STEAM LIBRARY</p>
+<h2><span class="decodeText" data-decode="遊戲">遊戲</span></h2><p class="doorEn"><span class="decodeText" data-decode="STEAM LIBRARY">STEAM LIBRARY</span></p>
 <p class="doorDesc" id="homeGameDesc">載入中…</p>
 <div class="doorLinks"><button type="button" data-route="#games/recent">最近遊玩</button><button type="button" data-route="#games/wall">海報牆</button><button type="button" data-route="#games/recap">年度回顧</button></div>
 <div class="doorCta"><span>ENTER</span><i id="enterBar"><span class="enterTip" aria-hidden="true"></span></i><span class="doorArrow" aria-hidden="true">→</span></div>
@@ -1390,7 +1443,7 @@ function fillHome(){
  if(T.length)$('#homeFilmDesc').textContent=`${T.length} 部看過的作品，海報牆、SSS 神作殿堂與觀影統計。點開封面，動畫從副歌播 OP，其他作品播預告。`;
  let yrs=R.map(r=>r.year).filter(Boolean);
  let yrTxt=yrs.length?`${Math.min(...yrs)}-${Math.max(...yrs)} 歷年年度回顧`:'歷年年度回顧';
- $('#homeGameDesc').textContent=`${G.length} 款 Steam 收藏、${gTotalH.toLocaleString()} 小時。最近遊玩、海報牆即時篩選，還有 ${yrTxt}。`;
+ $('#homeGameDesc').innerHTML=`<span class="decodeText" data-decode="${G.length}">${G.length}</span> 款 Steam 收藏、<span class="decodeText" data-decode="${gTotalH.toLocaleString()}">${gTotalH.toLocaleString()}</span> 小時。最近遊玩、海報牆即時篩選，還有 ${yrs.length?`<span class="decodeText" data-decode="${Math.min(...yrs)}-${Math.max(...yrs)}">${Math.min(...yrs)}-${Math.max(...yrs)}</span> 歷年年度回顧`:'歷年年度回顧'}。`;
 }
 
 /* ===== 入口 3D 海報牆：影視高評分＋遊戲高時數混排，僅入口頁顯示 ===== */
@@ -1434,7 +1487,7 @@ addEventListener('mousemove',e=>{
  homeTilt.tx=((e.clientY/innerHeight)-.5)*-5;homeTilt.ty=((e.clientX/innerWidth)-.5)*5;
  if(!homeTilt.raf)homeTilt.raf=requestAnimationFrame(homeTiltLoop);
 });
-function restartEnterBar(slow){let b=$('#enterBar');if(!b)return;b.classList.remove('charge','chargeSlow','sweepNow');void b.offsetWidth;b.classList.add('charge');if(slow)b.classList.add('chargeSlow')}
+function restartEnterBar(mode){let b=$('#enterBar');if(!b)return;b.classList.remove('charge','chargeSlow','chargeHolo','sweepNow');void b.offsetWidth;b.classList.add('charge');if(mode===true||mode==='slow')b.classList.add('chargeSlow');if(mode==='holo')b.classList.add('chargeHolo')}
 function triggerEnterSweep(){let b=$('#enterBar');if(!b||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let hp=$('#homePage');if(hp&&hp.classList.contains('intro')&&!b.classList.contains('charge'))return;b.classList.remove('sweepNow');void b.offsetWidth;b.classList.add('sweepNow')}
 (()=>{let door=document.querySelector('.doorGame'),bar=$('#enterBar');if(!door||!bar)return;door.addEventListener('mouseenter',triggerEnterSweep);door.addEventListener('pointerdown',triggerEnterSweep);bar.addEventListener('animationend',e=>{if(e.animationName==='enterSweepNow')bar.classList.remove('sweepNow')})})();
 let homeRaf=0,statsCounted=false,statsArmed=false;
@@ -1464,12 +1517,39 @@ function animateHomeNums(){
 /* ===== 入口進場劇本：首次完整演出，站內退回大門 250ms 淡入 ===== */
 let hasVisitedPortalIntro=false,portalTimers=[];
 function portalLater(ms,fn){portalTimers.push(setTimeout(fn,ms))}
+let decodeTimer=0,decodeTargets=[];
+function stopDecode(restore=true){
+ if(decodeTimer){clearInterval(decodeTimer);decodeTimer=0}
+ if(restore)decodeTargets.forEach(([el,orig])=>{el.textContent=orig;el.style.minWidth=''});
+ decodeTargets=[];
+}
+function startDecode(){
+ stopDecode(true);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const chars='01X#/_[]<>ABCDEF';
+ decodeTargets=[...document.querySelectorAll('.doorGame .decodeText')].map(el=>{
+  const orig=el.dataset.decode||el.textContent;
+  el.style.minWidth=Math.ceil(el.getBoundingClientRect().width)+'px';
+  return[el,orig];
+ });
+ if(!decodeTargets.length)return;
+ const t0=performance.now(),dur=650;
+ decodeTimer=setInterval(()=>{
+  const p=Math.min(1,(performance.now()-t0)/dur);
+  decodeTargets.forEach(([el,orig])=>{
+   const lock=Math.floor(orig.length*p);
+   el.textContent=[...orig].map((c,i)=>i<lock||/[\s,\-.]/.test(c)?c:chars[Math.floor(Math.random()*chars.length)]).join('');
+  });
+  if(p>=1)stopDecode(true);
+ },40);
+}
 function clearPortalIntro(){
+ stopDecode(true);
  portalTimers.forEach(clearTimeout);portalTimers=[];
  let hp=$('#homePage'),head=$('#homeHead'),game=document.querySelector('.doorGame');
- if(hp)hp.classList.remove('intro','showFilm','showGame','showCorners','showStats','quickIn');
+ if(hp)hp.classList.remove('intro','showFilm','showGame','showStats','quickIn','gameReady');
  if(head){head.style.transition='';head.style.transform=''}
- if(game){game.classList.remove('gameLift');game.style.transform='';game.style.zIndex='';game.style.transition=''}
+ if(game){game.classList.remove('gameTeleportOut','gameSlotWait','gameTeleportIn');game.style.transform='';game.style.zIndex='';game.style.transition='';game.style.removeProperty('--stageDy')}
  document.body.classList.remove('introLock','introBoot');
  document.documentElement.classList.remove('introLock');
 }
@@ -1498,7 +1578,7 @@ function playPortalIntro(){
  hp.classList.add('intro');
  document.documentElement.classList.add('introLock');
  document.body.classList.add('introLock');
- let bar=$('#enterBar');if(bar)bar.classList.remove('charge','chargeSlow','sweepNow');
+ let bar=$('#enterBar');if(bar)bar.classList.remove('charge','chargeSlow','chargeHolo','sweepNow');
  /* 前置量測（第 0 毫秒）：標題真正垂直置中；手機遊戲門拉升至影視門同高主舞台 */
  let hr=head.getBoundingClientRect();
  let titleDy=Math.round(innerHeight/2-(hr.top+hr.height/2));
@@ -1513,13 +1593,13 @@ function playPortalIntro(){
  if(mobile){
   let fr=film.getBoundingClientRect(),gr=game.getBoundingClientRect();
   let stageDy=Math.round(fr.top-gr.top);
-  game.style.transition='none';game.style.transform=`translateY(${stageDy}px)`;game.style.zIndex='4';
+  game.style.transition='none';game.style.setProperty('--stageDy',stageDy+'px');game.style.transform=`translateY(${stageDy}px)`;game.style.zIndex='4';
  }
  void head.offsetWidth;
  document.body.classList.remove('introBoot');
  requestAnimationFrame(centerTitle);
  portalLater(320,centerTitle);
- const titleAt=mobile?1500:1000,titleDur=mobile?900:850;
+ const titleAt=mobile?1500:1000,titleDur=750;
  portalLater(titleAt-60,centerTitle);
  portalLater(titleAt,()=>{
   titleReturning=true;
@@ -1527,21 +1607,25 @@ function playPortalIntro(){
   head.style.transform='translateY(0)';
  });
  if(!mobile){
-  portalLater(1750,()=>hp.classList.add('showFilm'));
+  portalLater(1700,()=>hp.classList.add('showFilm'));
   portalLater(2100,()=>hp.classList.add('showGame'));
-  portalLater(2850,()=>hp.classList.add('showCorners'));
-  portalLater(3500,()=>restartEnterBar(true));
-  portalLater(3900,()=>{hp.classList.add('showStats');animateHomeNums()});
-  portalLater(5000,finishPortalIntro);
+  portalLater(2700,startDecode);
+  portalLater(3350,()=>restartEnterBar('holo'));
+  portalLater(3800,()=>{hp.classList.add('showStats');animateHomeNums()});
+  portalLater(4200,()=>hp.classList.add('gameReady'));
+  portalLater(4900,finishPortalIntro);
  }else{
-  portalLater(2300,()=>hp.classList.add('showGame'));
-  portalLater(3050,()=>hp.classList.add('showCorners'));
-  portalLater(3700,()=>restartEnterBar(true));
-  /* 充能完停留 0.8s 後下移歸位（純 translateY，全程 scrollY=0） */
-  portalLater(5550,()=>{game.classList.add('gameLift');void game.offsetWidth;game.style.transform='translateY(0)'});
-  portalLater(6350,()=>hp.classList.add('showFilm'));
-  portalLater(7700,()=>{hp.classList.add('showStats');animateHomeNums()});
-  portalLater(8800,finishPortalIntro);
+  portalLater(2200,()=>hp.classList.add('showGame'));
+  portalLater(2800,startDecode);
+  portalLater(3450,()=>restartEnterBar('holo'));
+  portalLater(4300,()=>hp.classList.add('gameReady'));
+  /* 停留 0.65s 後訊號收折瞬移：絕不垂直拖移、全程 scrollY=0 */
+  portalLater(4950,()=>game.classList.add('gameTeleportOut'));
+  portalLater(5300,()=>{game.classList.remove('gameTeleportOut');game.classList.add('gameSlotWait');game.style.transition='none';game.style.transform='';game.style.zIndex='';game.style.removeProperty('--stageDy')});
+  portalLater(5450,()=>{game.classList.remove('gameSlotWait');void game.offsetWidth;game.classList.add('gameTeleportIn')});
+  portalLater(5550,()=>hp.classList.add('showFilm'));
+  portalLater(6900,()=>{hp.classList.add('showStats');animateHomeNums()});
+  portalLater(8000,finishPortalIntro);
  }
 }
 function showHome(){
