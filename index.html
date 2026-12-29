@@ -960,10 +960,114 @@ body.light #tab-gannual .genreBar .tr{background:rgba(20,30,50,.12)}
 #tab-gannual .monthCol:last-child .monthTip{left:auto;right:0;transform:translateY(4px)}
 @media(min-width:768px){#tab-gannual .monthCol:first-child:hover .monthTip,#tab-gannual .monthCol:last-child:hover .monthTip{transform:translateY(0)}}
 @media(max-width:767px){#tab-gannual .monthTip{display:none}}
-</style></head><body><!-- v20261226-gate-fix -->
+
+/* ===== 雙門入口頁（#home）＋聲音提醒劇院風 ===== */
+body.atHome{background:#0B0C0E}
+body.atHome>header,body.atHome>main{display:none}
+.brand{cursor:pointer}
+#homePage{display:none;background:#0B0C0E;color:#E6E1DA;font-family:"Noto Sans TC",sans-serif;transition:opacity .2s ease}
+body.atHome #homePage{display:block}
+#homePage.leaving{opacity:0}
+.homeIn{max-width:1080px;margin:0 auto;padding:44px 22px 40px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.homeEyebrow{text-align:center;letter-spacing:.42em;text-indent:.42em;font-size:12px;color:#8C8275;margin:0 0 14px;font-weight:500}
+.homeTitle{text-align:center;font-family:"Noto Serif TC",serif;font-size:52px;font-weight:900;margin:0;letter-spacing:.04em;color:#F2EDE4}
+.homeTitle .amp{color:#D9B45C;font-family:"Playfair Display","Noto Serif TC",serif;font-weight:600}
+.homeSub{text-align:center;color:#A79C8C;font-size:16px;line-height:1.75;margin:16px 0 0}
+.homeRule{width:72px;height:2px;margin:26px auto 30px;background:linear-gradient(90deg,#D9B45C,#00E5FF)}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.door{position:relative;cursor:pointer;padding:30px 30px 24px;display:flex;flex-direction:column;text-align:left;width:100%;font:inherit;color:inherit}
+.door:focus-visible{outline:2px solid #00E5FF;outline-offset:3px}
+.doorFilm{background:radial-gradient(420px 240px at 12% 0%,rgba(217,180,92,.16),transparent 65%),#151210;border:1px solid rgba(212,175,55,.28);border-radius:14px;transition:transform .18s ease,border-color .18s ease}
+.doorFilm:hover{transform:translateY(-3px);border-color:rgba(212,175,55,.6)}
+.doorGame{background:linear-gradient(rgba(0,229,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.045) 1px,transparent 1px),#0B0F16;background-size:34px 34px,34px 34px,auto;border:1px solid rgba(0,229,255,.22);border-radius:2px;transition:border-color .18s ease,transform .18s ease}
+.doorGame:hover{transform:translateY(-3px);border-color:rgba(0,229,255,.55)}
+.doorGame::before,.doorGame::after{content:"";position:absolute;width:22px;height:22px;pointer-events:none}
+.doorGame::before{top:-1px;left:-1px;border-top:2px solid #00E5FF;border-left:2px solid #00E5FF}
+.doorGame::after{bottom:-1px;right:-1px;border-bottom:2px solid #FFB800;border-right:2px solid #FFB800}
+.doorIcon{width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.doorFilm .doorIcon{border:1px solid rgba(212,175,55,.45);border-radius:50%;color:#D9B45C}
+.doorGame .doorIcon{border:1px solid rgba(0,229,255,.5);color:#00E5FF}
+.door h2{margin:0;font-size:36px;font-weight:900;color:#F2EDE4}
+.doorFilm h2{font-family:"Noto Serif TC",serif}
+.doorEn{margin:8px 0 0;font-size:12px;letter-spacing:.34em}
+.doorFilm .doorEn{color:#D9B45C}
+.doorGame .doorEn{color:#00E5FF;font-family:"JetBrains Mono",monospace}
+.doorDesc{color:#B4AA99;font-size:15px;line-height:1.8;margin:18px 0 22px;min-height:54px}
+.doorLinks{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.doorLinks button{font:inherit;font-size:13.5px;cursor:pointer;background:transparent;color:#E6E1DA;padding:7px 14px;min-height:32px}
+.doorFilm .doorLinks button{border:1px solid rgba(212,175,55,.4);border-radius:999px}
+.doorFilm .doorLinks button:hover{background:rgba(212,175,55,.14);color:#F5D98A}
+.doorGame .doorLinks button{border:1px solid rgba(0,229,255,.35);border-radius:0}
+.doorGame .doorLinks button:hover{background:rgba(0,229,255,.1);color:#9FF3FF}
+.doorCta{margin-top:auto;display:flex;align-items:center;gap:14px;font-weight:700;font-size:15px}
+.doorCta i{flex:1;height:1px}
+.doorFilm .doorCta{color:#D9B45C}.doorFilm .doorCta i{background:linear-gradient(90deg,rgba(212,175,55,.55),rgba(212,175,55,.08))}
+.doorGame .doorCta{color:#FFB800;font-family:"Rajdhani","Noto Sans TC",sans-serif;letter-spacing:.22em}
+.doorGame .doorCta i{background:linear-gradient(90deg,rgba(0,229,255,.55),rgba(0,229,255,.08))}
+.homeStats{display:grid;grid-template-columns:repeat(5,1fr);margin-top:20px;border:1px solid rgba(230,225,218,.14);border-radius:14px;background:rgba(21,18,16,.55);overflow:hidden}
+.homeStat{padding:22px 8px 18px;text-align:center}
+.homeStat+.homeStat{border-left:1px solid rgba(230,225,218,.1)}
+.homeStat b{display:block;font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums;font-size:34px;font-weight:700;color:#F2EDE4;line-height:1.1}
+.homeStat.gold b{color:#FFB800}
+.homeStat span{display:block;margin-top:7px;font-size:11px;letter-spacing:.18em;color:#8C8275}
+.homeNote{text-align:center;color:#6F6656;font-size:12.5px;margin:16px 0 0}
+/* 聲音提醒：與影視區暗黑私人劇院一致（暖炭黑＋香檳金＋明體） */
+#soundGate{background:rgba(10,8,6,.74)}
+#soundGate .box{background:radial-gradient(360px 200px at 50% 0%,rgba(217,180,92,.13),transparent 70%),#151210;border:1px solid rgba(212,175,55,.3);border-radius:18px;color:#E6E1DA;box-shadow:0 24px 70px rgba(0,0,0,.65)}
+#soundGate .spk{background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.45);color:#D9B45C}
+#soundGate h2{color:#F2EDE4;letter-spacing:.03em}
+#soundGate p{color:#B4AA99}
+#soundGate .gold{background:#D9B45C;border-radius:999px;font-weight:700}
+#soundGate .gold:hover{background:#E8C878}
+#soundGate .mute{border:1px solid rgba(212,175,55,.35);color:#E6E1DA}
+#soundGate .mute:hover{background:rgba(212,175,55,.1)}
+@media(max-width:767px){
+ .homeIn{min-height:0;padding:38px 16px 34px;justify-content:flex-start}
+ .homeTitle{font-size:36px}.homeSub{font-size:14.5px}
+ .doors{grid-template-columns:1fr;gap:16px}
+ .door{padding:24px 22px 20px}.door h2{font-size:30px}.doorDesc{min-height:0;margin:14px 0 18px}
+ .homeStats{grid-template-columns:repeat(6,1fr)}
+ .homeStat{padding:16px 4px 13px}
+ .homeStat:nth-child(1),.homeStat:nth-child(2){grid-column:span 3}
+ .homeStat:nth-child(n+3){grid-column:span 2;border-top:1px solid rgba(230,225,218,.1)}
+ .homeStat:nth-child(3){border-left:none}
+ .homeStat b{font-size:23px}.homeStat span{font-size:9.5px;letter-spacing:.1em}
+}
+</style></head><body><!-- v20261226-gate-fix --><script>if(!location.hash||location.hash==="#home")document.body.classList.add("atHome")</script>
 <div id="soundGate" style="display:none"><div class="box"><div class="spk"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></div><h2>部分內容會有聲音</h2><p>點開封面時，部分電影預告與動畫 OP 會自動播放。開啟聲音，體驗最完整；之後隨時能從右上角的喇叭靜音。</p><button class="gold" style="color:#000!important;-webkit-text-fill-color:#000!important;text-align:center" onclick="gate(true)">開啟聲音</button><button class="mute" onclick="gate(false)">靜音瀏覽</button></div></div>
+
+<section id="homePage" aria-label="影視與遊戲紀錄入口"><div class="homeIn">
+<p class="homeEyebrow">JARED'S COLLECTION</p>
+<h1 class="homeTitle">影視 <span class="amp">&amp;</span> 遊戲紀錄</h1>
+<p class="homeSub">看過的作品、玩過的遊戲，都收在同一個網站。<br>點下面任一扇門，直接進去。</p>
+<div class="homeRule"></div>
+<div class="doors">
+<article class="door doorFilm" data-route="#movies" tabindex="0" role="button" aria-label="進入影視區">
+<div class="doorIcon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></div>
+<h2>影視</h2><p class="doorEn">PRIVATE CINEMA</p>
+<p class="doorDesc" id="homeFilmDesc">載入中…</p>
+<div class="doorLinks"><button type="button" data-route="#movies/wall">海報牆</button><button type="button" data-route="#movies/sss">SSS 殿堂</button><button type="button" data-route="#movies/stats">統計</button></div>
+<div class="doorCta"><span>進入影視區</span><i></i><span aria-hidden="true">→</span></div>
+</article>
+<article class="door doorGame" data-route="#games" tabindex="0" role="button" aria-label="進入遊戲區">
+<div class="doorIcon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.8A3 3 0 0 1 2 14v-1a4 4 0 0 1 4-4Z"/><path d="M7 12v3M5.5 13.5h3"/><circle cx="16" cy="12.5" r=".6" fill="currentColor"/><circle cx="18.5" cy="14.5" r=".6" fill="currentColor"/></svg></div>
+<h2>遊戲</h2><p class="doorEn">STEAM LIBRARY</p>
+<p class="doorDesc" id="homeGameDesc">載入中…</p>
+<div class="doorLinks"><button type="button" data-route="#games/recent">最近遊玩</button><button type="button" data-route="#games/wall">海報牆</button><button type="button" data-route="#games/recap">年度回顧</button></div>
+<div class="doorCta"><span>ENTER</span><i></i><span aria-hidden="true">→</span></div>
+</article>
+</div>
+<div class="homeStats">
+<div class="homeStat"><b id="hsFilm">—</b><span>影視作品</span></div>
+<div class="homeStat"><b id="hsGames">—</b><span>GAMES</span></div>
+<div class="homeStat gold"><b id="hsHours">—</b><span>HRS PLAYED</span></div>
+<div class="homeStat"><b id="hsAch">—</b><span>ACHIEVEMENTS</span></div>
+<div class="homeStat gold"><b id="hsPlat">—</b><span>PLATINUM</span></div>
+</div>
+<p class="homeNote">Steam 時數與成就每週自動同步</p>
+</div></section>
 <header>
-<div class="brand"><h1>Jared 影視記錄分享</h1><p id="subtitle">已看完 113 部・觀看中 5 部・SSS 神作 14 部</p></div>
+<div class="brand" title="回入口頁"><h1>Jared 影視記錄分享</h1><p id="subtitle">已看完 113 部・觀看中 5 部・SSS 神作 14 部</p></div>
 <nav class="bigTabs" aria-label="大分類"><button data-area="film" class="on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>影視</button><button data-area="game"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.8A3 3 0 0 1 2 14v-1a4 4 0 0 1 4-4Z"/><path d="M7 12v3M5.5 13.5h3"/><circle cx="16" cy="12.5" r=".6" fill="currentColor"/><circle cx="18.5" cy="14.5" r=".6" fill="currentColor"/></svg>遊戲</button></nav>
 <div class="search"><input id="q" placeholder="搜尋作品、標籤、演員、簡評…"></div>
 <div class="headBtns"><button id="soundBtn" class="iconBtn" onclick="toggleSound()" title="聲音開關" aria-label="聲音開關"></button><button id="themeBtn" class="iconBtn" onclick="toggleTheme()" title="深淺色切換" aria-label="深淺色切換">☀</button></div>
@@ -1062,7 +1166,7 @@ function init(){
  FILM_OPTS.year=Object.keys(yc).sort().reverse().map(y=>({v:y,label:y,cnt:yc[y]}));
  let pc=counts('platforms');FILM_OPTS.platform=Object.keys(pc).sort().map(p=>({v:p,label:p,cnt:pc[p]}));
  $('#q').oninput=render;syncFilmSels();
- render();sss();stats();paintGold();
+ render();sss();stats();paintGold();fillHome();if(document.body.classList.contains('atHome'))animateHomeNums();
 }
 
 /* ===== 影視自訂選單元件（標籤膠囊／年份／平台／排序） ===== */
@@ -1130,23 +1234,80 @@ function toggleView(){let l=$('#grid').classList.toggle('list');$('#viewBtn').te
 
 /* ===== 大標籤：影視 / 遊戲 ===== */
 const SUBS={film:[['wall','海報牆'],['sss','SSS 殿堂'],['stats','統計']],game:[['grecent','最近遊玩'],['gwall','海報牆'],['gannual','年度回顧']]};
-function showArea(a,s){
- let prevArea=area;area=a;if(s)sub[a]=s;
+function showArea(a,s,opts){
+ opts=opts||{};let prevArea=area,wasHome=document.body.classList.contains('atHome');document.body.classList.remove('atHome');area=a;if(s)sub[a]=s;
  document.querySelectorAll('.bigTabs button').forEach(b=>b.classList.toggle('on',b.dataset.area===a));
  $('#subTabs').innerHTML=SUBS[a].map(([k,l])=>`<button data-sub="${k}" class="${sub[a]===k?'on':''}">${l}</button>`).join('');
- document.querySelectorAll('#subTabs button').forEach(b=>b.onclick=()=>showArea(a,b.dataset.sub));
+ document.querySelectorAll('#subTabs button').forEach(b=>b.onclick=()=>showArea(a,b.dataset.sub,{push:true}));
  ['wall','sss','stats','grecent','gwall','gannual'].forEach(x=>{let el=$('#tab-'+x);if(el)el.hidden=x!==sub[a]});
  let filmArea=a==='film';document.body.classList.toggle('gameArea',!filmArea);
  document.querySelector('.search').style.display=filmArea?'':'none';
  $('#soundBtn').style.visibility=filmArea?'':'hidden';
  $('#subtitle').textContent=filmArea?filmSubtitle:gameSubtitle;
- if(filmArea&&!(function(){try{return sessionStorage.gateDone}catch(e){return 1}})())$('#soundGate').style.display='flex';
+ if(filmArea&&(wasHome||prevArea!=='film'||opts.initial))$('#soundGate').style.display='flex';
  if(!filmArea)$('#soundGate').style.display='none';
- try{history.replaceState(null,'','#'+a+'/'+sub[a])}catch(e){}
+ try{let h=hashFor(a,sub[a]);if(opts.push&&location.hash!==h)history.pushState(null,'',h);else history.replaceState(null,'',h)}catch(e){}
  if(!filmArea)animateGameHud();
  paintGold();window.scrollTo({top:0});
 }
-document.querySelectorAll('.bigTabs button').forEach(b=>b.onclick=()=>showArea(b.dataset.area));
+document.querySelectorAll('.bigTabs button').forEach(b=>b.onclick=()=>showArea(b.dataset.area,null,{push:true}));
+
+/* ===== 雙門入口 hash 路由：#home / #movies[/wall|sss|stats] / #games[/recent|wall|recap]，相容舊 #film/* #game/* ===== */
+const SUB_HASH={film:{wall:'wall',sss:'sss',stats:'stats'},game:{grecent:'recent',gwall:'wall',gannual:'recap'}};
+function hashFor(a,s){return '#'+(a==='film'?'movies':'games')+'/'+SUB_HASH[a][s]}
+function parseHash(){
+ let h=location.hash;
+ if(!h||h==='#home')return{home:true};
+ let m=h.match(/^#movies(?:\/(wall|sss|stats))?$/);if(m)return{area:'film',sub:m[1]||'wall'};
+ m=h.match(/^#games(?:\/(recent|wall|recap))?$/);if(m)return{area:'game',sub:{recent:'grecent',wall:'gwall',recap:'gannual'}[m[1]||'recent']};
+ m=h.match(/^#(film|game)\/(\w+)$/);if(m&&SUBS[m[1]].some(x=>x[0]===m[2]))return{area:m[1],sub:m[2]};
+ return{home:true};
+}
+function fillHome(){
+ if(typeof G==='undefined')return;
+ let ach=G.reduce((s,g)=>s+(g.achievementsUnlocked||0),0);
+ let vals={hsFilm:T.length||null,hsGames:G.length,hsHours:gTotalH,hsAch:ach,hsPlat:gFull.length};
+ Object.entries(vals).forEach(([id,v])=>{let el=document.getElementById(id);if(!el)return;
+  if(v==null){el.textContent='—';delete el.dataset.val}else{el.dataset.val=v;if(!document.body.classList.contains('atHome'))el.textContent=v.toLocaleString()}});
+ if(T.length)$('#homeFilmDesc').textContent=`${T.length} 部看過的作品，海報牆、SSS 神作殿堂與觀影統計。點開封面，動畫從副歌播 OP，其他作品播預告。`;
+ let yrs=R.map(r=>r.year).filter(Boolean);
+ let yrTxt=yrs.length?`${Math.min(...yrs)}-${Math.max(...yrs)} 歷年年度回顧`:'歷年年度回顧';
+ $('#homeGameDesc').textContent=`${G.length} 款 Steam 收藏、${gTotalH.toLocaleString()} 小時。最近遊玩、海報牆即時篩選，還有 ${yrTxt}。`;
+}
+let homeRaf=0;
+function animateHomeNums(){
+ let items=[...document.querySelectorAll('.homeStat b[data-val]')].map(el=>[el,+el.dataset.val]);
+ cancelAnimationFrame(homeRaf);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){items.forEach(([el,v])=>el.textContent=v.toLocaleString());return}
+ const dur=1100,t0=performance.now();
+ function frame(now){let done=true;
+  items.forEach(([el,target],i)=>{let p=Math.min(1,Math.max(0,(now-t0-i*80)/dur));if(p<1)done=false;
+   el.textContent=Math.round(target*(1-Math.pow(1-p,4))).toLocaleString()});
+  if(!done)homeRaf=requestAnimationFrame(frame);else items.forEach(([el,v])=>el.textContent=v.toLocaleString())}
+ homeRaf=requestAnimationFrame(frame);
+}
+function showHome(){
+ document.body.classList.add('atHome');document.body.classList.remove('gameArea');
+ $('#soundGate').style.display='none';
+ let hp=$('#homePage');if(hp)hp.classList.remove('leaving');
+ fillHome();animateHomeNums();window.scrollTo({top:0});
+}
+function goRoute(h){
+ let hp=$('#homePage');
+ if(document.body.classList.contains('atHome')&&hp&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  hp.classList.add('leaving');setTimeout(()=>{location.hash=h},200);
+ }else location.hash=h;
+}
+document.querySelectorAll('#homePage [data-route]').forEach(el=>{
+ el.addEventListener('click',e=>{e.stopPropagation();goRoute(el.dataset.route)});
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();goRoute(el.dataset.route)}});
+});
+function route(initial){
+ let r=parseHash();
+ if(r.home)showHome();else showArea(r.area,r.sub,{initial:!!initial});
+}
+addEventListener('hashchange',()=>route(false));
+document.querySelector('.brand').addEventListener('click',()=>{location.hash='#home'});
 /* ===== 遊戲資料 ===== */
 const G=GDATA.games,R=GDATA.replays||[];
 const gCover=g=>BASE+'games-covers/'+g.coverId+'.jpg';
@@ -1160,6 +1321,7 @@ const gTotalH=Math.round(G.reduce((s,g)=>s+g.playtimeMinutes,0)/60);
 const gPlayed=G.filter(g=>g.playtimeMinutes>0),gFull=G.filter(g=>g.achievementsTotal&&g.achievementsUnlocked===g.achievementsTotal);
 gameSubtitle=`${G.length} 款遊戲・${gTotalH.toLocaleString()} 小時・已玩 ${gPlayed.length} 款`;
 $('#hudGames').textContent=G.length;$('#hudHours').textContent=gTotalH.toLocaleString();$('#hudPlayed').textContent=gPlayed.length;
+fillHome();
 /* 遊戲 HUD 數字跳動：每次切換（大標籤／子分頁）都從 0 快速增加、接近目標變慢（easeOutQuart） */
 let hudRaf=0,gWallStats=null;
 function telemetryVals(){return (sub.game==='gwall'&&gWallStats)?[gWallStats.count,gWallStats.hours,gWallStats.played]:[G.length,gTotalH,gPlayed.length]}
@@ -1452,8 +1614,7 @@ function recentCard(g,extra){
 })();
 gRender();
 /* 初始區：hash 指定，預設影視（聲音提示只在影視區） */
-(function(){let m=location.hash.match(/^#(film|game)\/(\w+)$/);
- if(m&&SUBS[m[1]].some(x=>x[0]===m[2]))showArea(m[1],m[2]);else showArea('film','wall')})();
+route(true);
 
 let audioEl=null;
 let curDetail=null,chorusPlaying=true;
