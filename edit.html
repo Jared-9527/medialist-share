@@ -246,9 +246,14 @@ function buildChips(){
   chipRow($("catChips"),cats,fCat,v=>{fCat=v;buildChips();render();},v=>v===""?"全部類別":v);
   $("catList").innerHTML=[...new Set(records.map(r=>r.category).filter(Boolean))].map(c=>'<option value="'+esc(c)+'">').join("");
 }
+function finishKey(r){
+  const m=String(r.finishDate||"").match(/^(\d{4})(?:\/(\d{1,2}))?(?:\/(\d{1,2}))?/);
+  if(!m)return -1;
+  return (+m[1])*10000+(+(m[2]||0))*100+(+(m[3]||0));
+}
 function filtered(){
   const q=query.trim().toLowerCase();
-  return records.filter(r=>
+  return records.slice().sort((a,b)=>finishKey(b)-finishKey(a)||b.id-a.id).filter(r=>
     (!fRating||r.rating===fRating)&&(!fStatus||r.status===fStatus)&&(!fCat||r.category===fCat)&&
     (!q||(r.title+" "+(r.actors||[]).join(" ")+" "+(r.tags||[]).join(" ")+" "+r.category).toLowerCase().includes(q)));
 }
