@@ -81,6 +81,15 @@ textarea{resize:vertical}
 #toast.show{opacity:1;transform:translateX(-50%)}
 #toast a{color:var(--gold2)}
 .empty{grid-column:1/-1;text-align:center;color:var(--dim);padding:50px 0}
+.searchRow{display:flex;gap:8px}
+.searchRow #search{flex:1;min-width:0}
+#addBtn{flex:0 0 auto;background:rgba(212,175,55,.12);border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;min-height:44px;white-space:nowrap}
+#addBtn:active{background:rgba(212,175,55,.25)}
+.badge.new{left:auto;right:6px;background:var(--gold);color:#171310;border-color:var(--gold)}
+.item.changed .badge.new{right:26px}
+.noCover{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;color:var(--dim);font-size:13px;line-height:1.7;background:linear-gradient(160deg,#2A211A,#1A1512)}
+#titleField{display:none}
+#revertBtn.danger{border-color:var(--bad);color:var(--bad)}
 </style>
 </head>
 <body>
@@ -104,7 +113,7 @@ textarea{resize:vertical}
   </section>
 
   <div class="filters">
-    <input id="search" type="search" placeholder="搜尋片名、演員、標籤…">
+    <div class="searchRow"><input id="search" type="search" placeholder="搜尋片名、演員、標籤…"><button id="addBtn">＋ 新增一部</button></div>
     <div class="chips" id="ratingChips"></div>
     <div class="chips" id="statusChips"></div>
     <div class="chips" id="catChips"></div>
@@ -121,6 +130,7 @@ textarea{resize:vertical}
       <div><h2 id="eTitle"></h2><div class="sub" id="eSub"></div></div>
       <button id="closeBtn" aria-label="關閉">✕</button>
     </div>
+    <div class="field" id="titleField"><label>片名（必填）</label><input type="text" id="title" placeholder="打上片名就好，封面／IMDb／預告之後請 Muse 補"></div>
     <div class="field"><label>評分</label><div class="seg" id="fRating"></div></div>
     <div class="field"><label>狀態</label><div class="seg" id="fStatus"></div></div>
     <div class="field"><label>簡評（封面卡上那句）</label><textarea id="review"></textarea></div>
@@ -153,12 +163,13 @@ const API="https://api.github.com/repos/"+REPO+"/contents/"+PATH;
 const TOK_KEY="medialist_github_token";
 const RATINGS=["SSS","SS","S","A+","A","B","C",""];
 const STATUSES=["已看完","觀看中","棄坑中","想看"];
-const EDITABLE=["rating","status","review","notes","finishDate","premiere","category","season","episodes","episodeMinutes","tags","platforms","actors"];
-const FIELD_ZH={rating:"評分",status:"狀態",review:"簡評",notes:"心得",finishDate:"看完日期",premiere:"首映日期",category:"類別",season:"季別",episodes:"集數",episodeMinutes:"單集分鐘",tags:"標籤",platforms:"平台",actors:"演員"};
+const EDITABLE=["title","rating","status","review","notes","finishDate","premiere","category","season","episodes","episodeMinutes","tags","platforms","actors"];
+const FIELD_ZH={title:"片名",rating:"評分",status:"狀態",review:"簡評",notes:"心得",finishDate:"看完日期",premiere:"首映日期",category:"類別",season:"季別",episodes:"集數",episodeMinutes:"單集分鐘",tags:"標籤",platforms:"平台",actors:"演員"};
 
 let records=[], baseline=new Map(), edits=new Map(); // id -> {field:value}
 let fRating="", fStatus="", fCat="", query="";
 let curId=null, saving=false;
+let newIds=new Set(); // 尚未存檔的新增作品 id
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -222,9 +233,9 @@ function chipRow(el,values,current,onPick,label){
 function buildChips(){
   chipRow($("ratingChips"),[""].concat(RATINGS.slice(0,7)),fRating,v=>{fRating=v;buildChips();render();},v=>v===""?"全部評分":v);
   chipRow($("statusChips"),[""].concat(STATUSES),fStatus,v=>{fStatus=v;buildChips();render();},v=>v===""?"全部狀態":v);
-  const cats=[""].concat([...new Set(records.map(r=>r.category))]);
+  const cats=[""].concat([...new Set(records.map(r=>r.category).filter(Boolean))]);
   chipRow($("catChips"),cats,fCat,v=>{fCat=v;buildChips();render();},v=>v===""?"全部類別":v);
-  $("catList").innerHTML=[...new Set(records.map(r=>r.category))].map(c=>'<option value="'+esc(c)+'">').join("");
+  $("catList").innerHTML=[...new Set(records.map(r=>r.category).filter(Boolean))].map(c=>'<option value="'+esc(c)+'">').join("");
 }
 function filtered(){
   const q=query.trim().toLowerCase();
@@ -237,17 +248,17 @@ function render(){
   $("count").textContent="共 "+list.length+" 部（全部 "+records.length+" 部）· 點封面編輯，金色圓點＝已改未存";
   $("grid").innerHTML=list.length?list.map(r=>
     '<button class="item'+(edits.has(r.id)?" changed":"")+'" data-id="'+r.id+'">'+
-    '<span class="poster"><img loading="lazy" src="'+esc(r.coverThumb)+'" alt="">'+
-    (r.rating?'<span class="badge">'+esc(r.rating)+'</span>':"")+'<span class="dot"></span></span>'+
+    '<span class="poster">'+(r.coverThumb?'<img loading="lazy" src="'+esc(r.coverThumb)+'" alt="">':'<span class="noCover">'+esc(r.title||"未命名")+'<br>封面待補</span>')+
+    (r.rating?'<span class="badge">'+esc(r.rating)+'</span>':"")+(newIds.has(r.id)?'<span class="badge new">新</span>':"")+'<span class="dot"></span></span>'+
     '<span class="t">'+esc(r.title)+'</span>'+
-    '<span class="m">'+esc(r.category)+"・"+esc(r.status)+(r.finishDate?"・"+esc(r.finishDate):"")+'</span></button>'
+    '<span class="m">'+(r.category?esc(r.category)+"・":"")+esc(r.status)+(r.finishDate?"・"+esc(r.finishDate):"")+'</span></button>'
   ).join(""):'<div class="empty">沒有符合的作品</div>';
   document.querySelectorAll(".item").forEach(el=>el.onclick=()=>openEditor(+el.dataset.id));
 }
 function updateSaveState(note){
   const n=edits.size, st=$("saveState");
   if(saving){st.textContent="存檔中…";st.className="dirty";}
-  else if(n){st.textContent="已改 "+n+" 部，尚未存檔";st.className="dirty";}
+  else if(n){st.textContent=(newIds.size?"新增 "+newIds.size+" 部、":"")+"共 "+n+" 部尚未存檔";st.className="dirty";}
   else{st.textContent=note?("已載入 "+records.length+" 部（"+note+"）"):"全部已存檔";st.className="";}
   $("saveBtn").disabled=!n||saving;
 }
@@ -263,8 +274,14 @@ function seg(el,values,current,onPick,label){
 const splitList=s=>s.split(/[、,，]/).map(x=>x.trim()).filter(Boolean);
 function openEditor(id){
   curId=id;const r=records.find(x=>x.id===id);
-  $("eCover").src=r.coverThumb;$("eTitle").textContent=r.title;
-  $("eSub").textContent=[r.category,r.premiere?("首映 "+r.premiere):"",r.imdbRating?("IMDb "+r.imdbRating):""].filter(Boolean).join("・");
+  const isNew=newIds.has(id);
+  $("titleField").style.display=isNew?"block":"none";
+  $("title").value=r.title||"";
+  $("revertBtn").textContent=isNew?"捨棄這部新增":"還原這部";
+  $("revertBtn").className="btn"+(isNew?" danger":"");
+  if(r.coverThumb){$("eCover").style.display="";$("eCover").src=r.coverThumb;}else{$("eCover").style.display="none";$("eCover").removeAttribute("src");}
+  $("eTitle").textContent=r.title||"新增一部";
+  $("eSub").textContent=isNew?"新作品：封面／IMDb／預告存檔後請 Muse 補":([r.category,r.premiere?("首映 "+r.premiere):"",r.imdbRating?("IMDb "+r.imdbRating):""].filter(Boolean).join("・"));
   openSegRating(r.rating);
   seg($("fStatus"),STATUSES,r.status,v=>{setField("status",v);openSegStatus(v);});
   ["review","notes","finishDate","premiere","category","season","episodes"].forEach(f=>{$(f).value=r[f]??"";});
@@ -284,12 +301,13 @@ function setField(field,value){
   r[field]=value;
   const base=baseline.get(curId), e=edits.get(curId)||{};
   if(same(value,base[field]))delete e[field];else e[field]=value;
-  if(Object.keys(e).length)edits.set(curId,e);else edits.delete(curId);
+  if(Object.keys(e).length||newIds.has(curId))edits.set(curId,e);else edits.delete(curId);
   updateSaveState();
 }
 ["review","notes","finishDate","premiere","category","season","episodes"].forEach(f=>{
   $(f).addEventListener("input",()=>setField(f,$(f).value));
 });
+$("title").addEventListener("input",()=>{setField("title",$("title").value);$("eTitle").textContent=$("title").value||"新增一部";});
 $("episodeMinutes").addEventListener("input",()=>{
   const v=$("episodeMinutes").value.trim();
   setField("episodeMinutes",v===""?0:Math.max(0,Math.round(+v)||0));
@@ -300,6 +318,11 @@ $("episodeMinutes").addEventListener("input",()=>{
 $("closeBtn").onclick=closeEditor;$("scrim").onclick=closeEditor;$("doneBtn").onclick=closeEditor;
 $("revertBtn").onclick=()=>{
   if(curId==null)return;
+  if(newIds.has(curId)){
+    records=records.filter(x=>x.id!==curId);edits.delete(curId);newIds.delete(curId);
+    updateSaveState();closeEditor();toast("已捨棄這部新增，沒有存檔");
+    return;
+  }
   const base=baseline.get(curId), idx=records.findIndex(x=>x.id===curId);
   records[idx]=JSON.parse(JSON.stringify(base));edits.delete(curId);
   updateSaveState();openEditor(curId);toast("這部已還原成存檔前的內容");
@@ -307,6 +330,30 @@ $("revertBtn").onclick=()=>{
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&curId!=null)closeEditor();});
 $("search").addEventListener("input",()=>{query=$("search").value;render();});
 window.addEventListener("beforeunload",e=>{if(edits.size){e.preventDefault();e.returnValue="";}});
+
+/* ---------- 新增一部 ---------- */
+function blankRecord(){
+  const now=new Date();
+  const today=now.getFullYear()+"/"+(now.getMonth()+1)+"/"+now.getDate();
+  const maxId=records.reduce((m,r)=>Math.max(m,r.id),0);
+  const minSort=records.reduce((m,r)=>Math.min(m,r.sortOrder??0),0);
+  // 欄位與順序跟 data.json 現有紀錄完全一致；封面／IMDb／預告先留空，之後請 Muse 補
+  return {actors:[],category:"",episodeMinutes:0,episodes:"",finishDate:today,id:maxId+1,
+    imdbId:null,imdbRating:null,imdbUpdatedAt:null,imdbVotes:null,notes:"",
+    opAudioUrl:null,opChorusStart:null,opSong:null,opUrl:null,platforms:[],premiere:"",
+    rating:"",review:"",season:"",sortOrder:minSort-1,status:"已看完",tags:[],title:"",
+    videoId:"",videoKind:"",watchDate:"",coverThumb:"",coverLarge:""};
+}
+$("addBtn").onclick=()=>{
+  const r=blankRecord();
+  records.unshift(r);
+  baseline.set(r.id,JSON.parse(JSON.stringify(r)));
+  newIds.add(r.id);edits.set(r.id,{});
+  fRating="";fStatus="";fCat="";query="";$("search").value="";
+  buildChips();render();updateSaveState();
+  openEditor(r.id);
+  setTimeout(()=>$("title").focus(),60);
+};
 
 /* ---------- 鑰匙 ---------- */
 $("tokSave").onclick=()=>{
@@ -337,6 +384,7 @@ function validate(recs,expectedCount){
   const ids=new Set();
   for(const r of recs){
     if(ids.has(r.id))return "作品編號重複，已取消存檔";ids.add(r.id);
+    if(!String(r.title||"").trim())return "有一部新作品還沒打片名，已取消存檔";
     if(!RATINGS.includes(r.rating))return "《"+r.title+"》評分不正確，已取消存檔";
     for(const f of["finishDate","premiere"])
       if(r[f]&&!/^\d{4}(\/\d{1,2}){0,2}(｜\d{4}(\/\d{1,2}){0,2})*$/.test(r[f]))return "《"+r.title+"》日期格式請用 2026/12/9（多季用｜分隔），已取消存檔";
@@ -346,16 +394,30 @@ function validate(recs,expectedCount){
 async function saveOnce(){
   const rem=await fetchRemote();
   const fresh=rem.records, byId=new Map(fresh.map(r=>[r.id,r]));
-  const changedTitles=[];
+  const changedTitles=[], addedTitles=[], addedIds=[];
+  let nextId=fresh.reduce((m,r)=>Math.max(m,r.id),0)+1;
+  let nextSort=fresh.reduce((m,r)=>Math.min(m,r.sortOrder??0),0)-1;
+  for(const id of newIds){
+    const local=records.find(r=>r.id===id);
+    if(!local)continue;
+    if(!String(local.title||"").trim())throw new Error("有一部新作品還沒打片名，已取消存檔");
+    const rec=JSON.parse(JSON.stringify(local));
+    rec.id=nextId++;rec.sortOrder=nextSort--;addedIds.push(rec.id);
+    fresh.push(rec);addedTitles.push(rec.title);
+  }
   for(const [id,fields] of edits){
+    if(newIds.has(id))continue;
     const target=byId.get(id);
     if(!target)throw new Error("找不到編號 "+id+" 的作品，已取消存檔");
     for(const f of EDITABLE)if(f in fields)target[f]=fields[f];
     changedTitles.push(target.title+"（"+Object.keys(fields).map(f=>FIELD_ZH[f]||f).join("、")+"）");
   }
-  const err=validate(fresh,rem.records.length);
+  const err=validate(fresh,rem.records.length+addedTitles.length);
   if(err)throw new Error(err);
-  const msg="編輯影視紀錄："+changedTitles.slice(0,3).join("；")+(changedTitles.length>3?" 等 "+changedTitles.length+" 部":"");
+  const parts=[];
+  if(addedTitles.length)parts.push("新增《"+addedTitles.join("》《")+"》（封面／IMDb／預告待補）");
+  if(changedTitles.length)parts.push("編輯："+changedTitles.slice(0,3).join("；")+(changedTitles.length>3?" 等 "+changedTitles.length+" 部":""));
+  const msg="影視紀錄："+parts.join("；");
   const r=await fetch(API,{method:"PUT",headers:Object.assign({"Content-Type":"application/json"},ghHeaders()),
     body:JSON.stringify({message:msg,content:b64encodeUtf8(serialize(fresh)),sha:rem.sha,branch:BRANCH})});
   if(r.status===409||r.status===422){const e=new Error("conflict");e.conflict=true;throw e;}
@@ -364,7 +426,7 @@ async function saveOnce(){
     throw new Error("存檔失敗（HTTP "+r.status+"）"+(detail?"："+detail:"")+(r.status===401||r.status===403?"，鑰匙可能已過期或權限不足":""));
   }
   const j=await r.json();
-  return {records:fresh,commitUrl:j.commit&&j.commit.html_url};
+  return {records:fresh,addedTitles,addedIds,commitUrl:j.commit&&j.commit.html_url};
 }
 $("saveBtn").onclick=async()=>{
   if(!edits.size||saving)return;
@@ -375,11 +437,15 @@ $("saveBtn").onclick=async()=>{
     try{out=await saveOnce();}
     catch(e){ if(e.conflict)out=await saveOnce(); else throw e; } // 版本衝突只自動重試一次
     records=out.records;
+    if(out.addedIds&&out.addedIds.length){
+      const added=records.filter(r=>out.addedIds.includes(r.id));
+      records=added.concat(records.filter(r=>!out.addedIds.includes(r.id)));
+    }
     baseline=new Map(records.map(r=>[r.id,JSON.parse(JSON.stringify(r))]));
-    edits.clear();buildChips();render();
+    edits.clear();newIds.clear();buildChips();render();
     const now=new Date().toLocaleTimeString("zh-TW",{hour:"2-digit",minute:"2-digit"});
     $("saveState").textContent="已存檔上線（"+now+"），公開頁重新整理就是新的";
-    toast("存檔成功，公開頁重新整理就是新內容。"+(out.commitUrl?' <a href="'+out.commitUrl+'" target="_blank" rel="noopener">看這次紀錄</a>':""),7000);
+    toast("存檔成功，公開頁重新整理就是新內容。"+(out.addedTitles&&out.addedTitles.length?"新作品《"+esc(out.addedTitles.join("》《"))+"》的封面／IMDb／預告還沒補，記得叫 Muse 補資料。":"")+(out.commitUrl?' <a href="'+out.commitUrl+'" target="_blank" rel="noopener">看這次紀錄</a>':""),9000);
   }catch(e){
     toast(esc(e.message||"存檔失敗")+"。你的修改還在這頁，沒有遺失。",8000);
   }finally{saving=false;updateSaveState();}
