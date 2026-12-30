@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<title>私人編輯｜影視紀錄</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#110F0E;--panel:#181513;--panel2:#1F1A17;--line:rgba(212,175,55,.22);--gold:#D4AF37;--gold2:#F5D67B;--text:#EDE6DA;--muted:#A79B8A;--dim:#8C8275;--bad:#E07856;--ok:#9BC53D}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC",sans-serif}
+body{background:radial-gradient(900px 420px at 50% -120px,rgba(212,175,55,.10),transparent 65%),var(--bg);min-height:100vh}
+button,input,textarea,select{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:30;background:rgba(17,15,14,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+.hrow{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px}
+h1{font-family:"Noto Serif TC",serif;font-size:20px;margin:0;letter-spacing:.06em;white-space:nowrap}
+h1 small{display:block;font-family:"Noto Sans TC",sans-serif;font-size:11px;color:var(--dim);letter-spacing:.28em;font-weight:400}
+.spacer{flex:1}
+#saveState{font-size:13px;color:var(--muted);text-align:right}
+#saveState.dirty{color:var(--gold2)}
+#saveBtn{background:transparent;border:1px solid var(--gold);color:var(--gold2);border-radius:8px;padding:10px 18px;font-weight:700;cursor:pointer;min-height:44px;white-space:nowrap}
+#saveBtn:disabled{opacity:.35;cursor:default}
+#saveBtn:not(:disabled):active{background:rgba(212,175,55,.16)}
+main{max-width:1180px;margin:0 auto;padding:14px 16px 90px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 8px;color:var(--gold2)}
+.card p{margin:6px 0;font-size:13.5px;line-height:1.7;color:var(--muted)}
+.tokrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tokrow input{flex:1;min-width:220px;background:#0D0B0A;border:1px solid #3A332C;border-radius:8px;padding:11px 12px;min-height:44px}
+.btn{background:var(--panel2);border:1px solid #3A332C;border-radius:8px;padding:10px 14px;cursor:pointer;min-height:44px}
+.btn.gold{border-color:var(--gold);color:var(--gold2)}
+#tokMsg{font-size:13px;margin-top:8px;min-height:1.2em}
+#tokMsg.ok{color:var(--ok)}#tokMsg.bad{color:var(--bad)}
+.filters{position:sticky;top:64px;z-index:20;background:rgba(17,15,14,.94);backdrop-filter:blur(10px);padding:10px 0 8px;margin:0 -4px}
+#search{width:100%;background:#0D0B0A;border:1px solid #3A332C;border-radius:999px;padding:11px 16px;min-height:44px;outline:none}
+#search:focus{border-color:var(--gold)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid #3A332C;background:transparent;color:var(--muted);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:13.5px;min-height:36px}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#171310;font-weight:700}
+#count{font-size:13px;color:var(--dim);padding:8px 2px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 12px;margin-top:10px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(7,1fr)}}
+.item{cursor:pointer;text-align:left;background:none;border:none;padding:0}
+.poster{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:2/3;background:#241E1A;border:1px solid rgba(255,255,255,.06)}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;top:6px;left:6px;background:rgba(10,8,7,.72);backdrop-filter:blur(4px);border:1px solid rgba(212,175,55,.45);color:var(--gold2);font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 7px}
+.dot{position:absolute;top:8px;right:8px;width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 10px rgba(212,175,55,.9);display:none}
+.item.changed .dot{display:block}
+.item .t{font-size:13.5px;font-weight:500;margin-top:7px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.item .m{font-size:12px;color:var(--dim);margin-top:2px}
+#editor{position:fixed;inset:0;z-index:50;display:none}
+#editor.open{display:block}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.68);backdrop-filter:blur(4px)}
+.sheet{position:absolute;left:0;right:0;bottom:0;top:4vh;background:#151210;border-top:1px solid var(--line);border-radius:18px 18px 0 0;overflow-y:auto;padding:18px 18px calc(28px + env(safe-area-inset-bottom))}
+@media(min-width:900px){.sheet{left:auto;width:min(560px,92vw);top:0;border-radius:0;border-left:1px solid var(--line);border-top:none}}
+.ehead{display:flex;gap:14px;align-items:flex-start}
+.ehead img{width:74px;aspect-ratio:2/3;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,.08)}
+.ehead h2{font-family:"Noto Serif TC",serif;font-size:21px;margin:2px 0 6px;line-height:1.35}
+.ehead .sub{font-size:12.5px;color:var(--dim);line-height:1.6}
+#closeBtn{margin-left:auto;flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:1px solid #3A332C;background:var(--panel2);cursor:pointer;font-size:17px}
+.field{margin-top:18px}
+.field label{display:block;font-size:13px;color:var(--gold2);letter-spacing:.12em;margin-bottom:8px}
+.field .hint{font-size:12px;color:var(--dim);margin-top:6px;line-height:1.6}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border:1px solid #3A332C;background:transparent;color:var(--muted);border-radius:999px;padding:9px 16px;cursor:pointer;min-height:42px}
+.seg button.on{background:var(--gold);border-color:var(--gold);color:#171310;font-weight:700}
+textarea,input[type=text],input[type=number]{width:100%;background:#0D0B0A;border:1px solid #3A332C;border-radius:10px;padding:11px 12px;line-height:1.7;outline:none}
+textarea:focus,input:focus{border-color:var(--gold)}
+textarea{resize:vertical}
+#review{height:76px}#notes{height:190px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.efoot{position:sticky;bottom:0;background:linear-gradient(transparent,#151210 26%);padding:22px 0 2px;margin-top:8px;display:flex;gap:10px}
+.efoot .btn{flex:1;padding:13px}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);z-index:80;background:#201913;border:1px solid var(--gold);color:var(--text);border-radius:10px;padding:12px 18px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;line-height:1.6}
+#toast.show{opacity:1;transform:translateX(-50%)}
+#toast a{color:var(--gold2)}
+.empty{grid-column:1/-1;text-align:center;color:var(--dim);padding:50px 0}
+</style>
+</head>
+<body>
+<header><div class="hrow">
+  <h1><small>PRIVATE EDIT</small>私人編輯</h1>
+  <div class="spacer"></div>
+  <div id="saveState">載入中…</div>
+  <button id="saveBtn" disabled>存檔上線</button>
+</div></header>
+<main>
+  <section class="card" id="tokCard">
+    <h2>鑰匙（第一次才需要）</h2>
+    <p>貼上你的 GitHub 金鑰（fine-grained token）後按「記住這把鑰匙」，這台瀏覽器之後就不用再貼。沒有鑰匙可以看、可以改，但存不了檔。鑰匙只存在這台瀏覽器裡，不會出現在網站上；相對地，用這台瀏覽器的人也能編輯。</p>
+    <div class="tokrow">
+      <input type="password" id="tokInput" placeholder="貼上 GitHub 金鑰（github_pat_ 開頭）" autocomplete="off">
+      <button class="btn gold" id="tokSave">記住這把鑰匙</button>
+      <button class="btn" id="tokTest">測試鑰匙</button>
+      <button class="btn" id="tokClear">忘掉鑰匙</button>
+    </div>
+    <div id="tokMsg"></div>
+  </section>
+
+  <div class="filters">
+    <input id="search" type="search" placeholder="搜尋片名、演員、標籤…">
+    <div class="chips" id="ratingChips"></div>
+    <div class="chips" id="statusChips"></div>
+    <div class="chips" id="catChips"></div>
+    <div id="count"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<div id="editor" aria-hidden="true">
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet">
+    <div class="ehead">
+      <img id="eCover" alt="">
+      <div><h2 id="eTitle"></h2><div class="sub" id="eSub"></div></div>
+      <button id="closeBtn" aria-label="關閉">✕</button>
+    </div>
+    <div class="field"><label>評分</label><div class="seg" id="fRating"></div></div>
+    <div class="field"><label>狀態</label><div class="seg" id="fStatus"></div></div>
+    <div class="field"><label>簡評（封面卡上那句）</label><textarea id="review"></textarea></div>
+    <div class="field"><label>心得（詳情頁全文）</label><textarea id="notes"></textarea></div>
+    <div class="two">
+      <div class="field"><label>看完日期</label><input type="text" id="finishDate" placeholder="2026/12/9，留空＝不可考"></div>
+      <div class="field"><label>首映／首播</label><input type="text" id="premiere" placeholder="2026/10/10"></div>
+    </div>
+    <div class="field"><label>類別</label><input type="text" id="category" list="catList"><datalist id="catList"></datalist></div>
+    <div class="three">
+      <div class="field"><label>季別</label><input type="text" id="season"></div>
+      <div class="field"><label>集數</label><input type="text" id="episodes"></div>
+      <div class="field"><label>單集分鐘</label><input type="number" id="episodeMinutes" min="0"></div>
+    </div>
+    <div class="field"><label>標籤</label><input type="text" id="tags"><div class="hint">用「、」或逗號分開，例如：熱血、戰鬥</div></div>
+    <div class="field"><label>平台</label><input type="text" id="platforms"><div class="hint">用「、」或逗號分開，例如：Netflix、動畫瘋</div></div>
+    <div class="field"><label>演員</label><input type="text" id="actors"><div class="hint">用「、」或逗號分開</div></div>
+    <div class="efoot">
+      <button class="btn" id="revertBtn">還原這部</button>
+      <button class="btn gold" id="doneBtn">改好了，回到清單</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+const REPO="Jared-9527/medialist-share", BRANCH="main", PATH="data.json";
+const API="https://api.github.com/repos/"+REPO+"/contents/"+PATH;
+const TOK_KEY="medialist_github_token";
+const RATINGS=["SSS","SS","S","A+","A","B","C",""];
+const STATUSES=["已看完","觀看中","棄坑中","想看"];
+const EDITABLE=["rating","status","review","notes","finishDate","premiere","category","season","episodes","episodeMinutes","tags","platforms","actors"];
+const FIELD_ZH={rating:"評分",status:"狀態",review:"簡評",notes:"心得",finishDate:"看完日期",premiere:"首映日期",category:"類別",season:"季別",episodes:"集數",episodeMinutes:"單集分鐘",tags:"標籤",platforms:"平台",actors:"演員"};
+
+let records=[], baseline=new Map(), edits=new Map(); // id -> {field:value}
+let fRating="", fStatus="", fCat="", query="";
+let curId=null, saving=false;
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const token=()=>localStorage.getItem(TOK_KEY)||"";
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+
+function toast(html,ms){const t=$("toast");t.innerHTML=html;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),ms||4200);}
+
+/* 與原本 data.json 完全相同的序列化格式（", " 與 ": " 分隔），未改的內容逐字不變 */
+function serialize(v){
+  if(v===null||typeof v!=="object")return JSON.stringify(v);
+  if(Array.isArray(v))return "["+v.map(serialize).join(", ")+"]";
+  return "{"+Object.keys(v).map(k=>JSON.stringify(k)+": "+serialize(v[k])).join(", ")+"}";
+}
+function b64encodeUtf8(str){
+  const bytes=new TextEncoder().encode(str);let bin="";
+  for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
+  return btoa(bin);
+}
+function b64decodeUtf8(b64){
+  const bin=atob(b64.replace(/\s/g,""));const bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function ghHeaders(){
+  return {"Authorization":"Bearer "+token(),"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};
+}
+async function fetchRemote(){
+  const r=await fetch(API+"?ref="+BRANCH,{headers:ghHeaders(),cache:"no-store"});
+  if(!r.ok)throw new Error("讀取 GitHub 失敗（HTTP "+r.status+"）"+(r.status===401?"，鑰匙可能已過期或貼錯":""));
+  const j=await r.json();
+  return {sha:j.sha, records:JSON.parse(b64decodeUtf8(j.content))};
+}
+
+async function load(){
+  let source="網站公開資料";
+  try{
+    if(token()){ const rem=await fetchRemote(); records=rem.records; source="GitHub 最新資料"; }
+    else{
+      const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});
+      if(!r.ok)throw new Error("HTTP "+r.status);
+      records=await r.json();
+    }
+  }catch(e){
+    try{ const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"}); records=await r.json(); source="網站公開資料（GitHub 讀取失敗："+e.message+"）"; }
+    catch(e2){ $("saveState").textContent="載入失敗，請重新整理"; return; }
+  }
+  baseline=new Map(records.map(r=>[r.id,JSON.parse(JSON.stringify(r))]));
+  buildChips(); render(); updateSaveState(source);
+  if(token())$("tokMsg").innerHTML='<span style="color:var(--ok)">這台瀏覽器已記住鑰匙，可以直接編輯存檔。</span>';
+}
+
+function chipRow(el,values,current,onPick,label){
+  el.innerHTML="";
+  values.forEach(v=>{
+    const b=document.createElement("button");b.className="chip"+(v===current?" on":"");
+    b.textContent=label?label(v):v;
+    b.onclick=()=>onPick(v);el.appendChild(b);
+  });
+}
+function buildChips(){
+  chipRow($("ratingChips"),[""].concat(RATINGS.slice(0,7)),fRating,v=>{fRating=v;buildChips();render();},v=>v===""?"全部評分":v);
+  chipRow($("statusChips"),[""].concat(STATUSES),fStatus,v=>{fStatus=v;buildChips();render();},v=>v===""?"全部狀態":v);
+  const cats=[""].concat([...new Set(records.map(r=>r.category))]);
+  chipRow($("catChips"),cats,fCat,v=>{fCat=v;buildChips();render();},v=>v===""?"全部類別":v);
+  $("catList").innerHTML=[...new Set(records.map(r=>r.category))].map(c=>'<option value="'+esc(c)+'">').join("");
+}
+function filtered(){
+  const q=query.trim().toLowerCase();
+  return records.filter(r=>
+    (!fRating||r.rating===fRating)&&(!fStatus||r.status===fStatus)&&(!fCat||r.category===fCat)&&
+    (!q||(r.title+" "+(r.actors||[]).join(" ")+" "+(r.tags||[]).join(" ")+" "+r.category).toLowerCase().includes(q)));
+}
+function render(){
+  const list=filtered();
+  $("count").textContent="共 "+list.length+" 部（全部 "+records.length+" 部）· 點封面編輯，金色圓點＝已改未存";
+  $("grid").innerHTML=list.length?list.map(r=>
+    '<button class="item'+(edits.has(r.id)?" changed":"")+'" data-id="'+r.id+'">'+
+    '<span class="poster"><img loading="lazy" src="'+esc(r.coverThumb)+'" alt="">'+
+    (r.rating?'<span class="badge">'+esc(r.rating)+'</span>':"")+'<span class="dot"></span></span>'+
+    '<span class="t">'+esc(r.title)+'</span>'+
+    '<span class="m">'+esc(r.category)+"・"+esc(r.status)+(r.finishDate?"・"+esc(r.finishDate):"")+'</span></button>'
+  ).join(""):'<div class="empty">沒有符合的作品</div>';
+  document.querySelectorAll(".item").forEach(el=>el.onclick=()=>openEditor(+el.dataset.id));
+}
+function updateSaveState(note){
+  const n=edits.size, st=$("saveState");
+  if(saving){st.textContent="存檔中…";st.className="dirty";}
+  else if(n){st.textContent="已改 "+n+" 部，尚未存檔";st.className="dirty";}
+  else{st.textContent=note?("已載入 "+records.length+" 部（"+note+"）"):"全部已存檔";st.className="";}
+  $("saveBtn").disabled=!n||saving;
+}
+
+/* ---------- 編輯 ---------- */
+function seg(el,values,current,onPick,label){
+  el.innerHTML="";
+  values.forEach(v=>{
+    const b=document.createElement("button");b.className=v===current?"on":"";
+    b.textContent=label?label(v):v;b.onclick=()=>onPick(v);el.appendChild(b);
+  });
+}
+const splitList=s=>s.split(/[、,，]/).map(x=>x.trim()).filter(Boolean);
+function openEditor(id){
+  curId=id;const r=records.find(x=>x.id===id);
+  $("eCover").src=r.coverThumb;$("eTitle").textContent=r.title;
+  $("eSub").textContent=[r.category,r.premiere?("首映 "+r.premiere):"",r.imdbRating?("IMDb "+r.imdbRating):""].filter(Boolean).join("・");
+  openSegRating(r.rating);
+  seg($("fStatus"),STATUSES,r.status,v=>{setField("status",v);openSegStatus(v);});
+  ["review","notes","finishDate","premiere","category","season","episodes"].forEach(f=>{$(f).value=r[f]??"";});
+  $("episodeMinutes").value=r.episodeMinutes??"";
+  ["tags","platforms","actors"].forEach(f=>{$(f).value=(r[f]||[]).join("、");});
+  $("editor").classList.add("open");$("editor").setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";document.querySelector(".sheet").scrollTop=0;
+}
+function openSegRating(v){seg($("fRating"),RATINGS,v,x=>{setField("rating",x);openSegRating(x);},x=>x===""?"未評分":x);}
+function openSegStatus(v){seg($("fStatus"),STATUSES,v,x=>{setField("status",x);openSegStatus(x);});}
+function closeEditor(){
+  $("editor").classList.remove("open");$("editor").setAttribute("aria-hidden","true");
+  document.body.style.overflow="";curId=null;render();
+}
+function setField(field,value){
+  const r=records.find(x=>x.id===curId);if(!r)return;
+  r[field]=value;
+  const base=baseline.get(curId), e=edits.get(curId)||{};
+  if(same(value,base[field]))delete e[field];else e[field]=value;
+  if(Object.keys(e).length)edits.set(curId,e);else edits.delete(curId);
+  updateSaveState();
+}
+["review","notes","finishDate","premiere","category","season","episodes"].forEach(f=>{
+  $(f).addEventListener("input",()=>setField(f,$(f).value));
+});
+$("episodeMinutes").addEventListener("input",()=>{
+  const v=$("episodeMinutes").value.trim();
+  setField("episodeMinutes",v===""?0:Math.max(0,Math.round(+v)||0));
+});
+["tags","platforms","actors"].forEach(f=>{
+  $(f).addEventListener("input",()=>setField(f,splitList($(f).value)));
+});
+$("closeBtn").onclick=closeEditor;$("scrim").onclick=closeEditor;$("doneBtn").onclick=closeEditor;
+$("revertBtn").onclick=()=>{
+  if(curId==null)return;
+  const base=baseline.get(curId), idx=records.findIndex(x=>x.id===curId);
+  records[idx]=JSON.parse(JSON.stringify(base));edits.delete(curId);
+  updateSaveState();openEditor(curId);toast("這部已還原成存檔前的內容");
+};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&curId!=null)closeEditor();});
+$("search").addEventListener("input",()=>{query=$("search").value;render();});
+window.addEventListener("beforeunload",e=>{if(edits.size){e.preventDefault();e.returnValue="";}});
+
+/* ---------- 鑰匙 ---------- */
+$("tokSave").onclick=()=>{
+  const v=$("tokInput").value.trim();
+  if(!v){$("tokMsg").className="bad";$("tokMsg").textContent="先把鑰匙貼進左邊欄位。";return;}
+  localStorage.setItem(TOK_KEY,v);$("tokInput").value="";
+  $("tokMsg").className="ok";$("tokMsg").textContent="記住了。按「測試鑰匙」確認能不能存檔。";
+};
+$("tokClear").onclick=()=>{
+  localStorage.removeItem(TOK_KEY);
+  $("tokMsg").className="";$("tokMsg").textContent="已忘掉鑰匙，這台瀏覽器不能再存檔。";
+};
+$("tokTest").onclick=async()=>{
+  if(!token()){$("tokMsg").className="bad";$("tokMsg").textContent="還沒有鑰匙，先貼上並記住。";return;}
+  $("tokMsg").className="";$("tokMsg").textContent="測試中…";
+  try{
+    const r=await fetch("https://api.github.com/repos/"+REPO,{headers:ghHeaders(),cache:"no-store"});
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    const j=await r.json();
+    if(j.permissions&&j.permissions.push){$("tokMsg").className="ok";$("tokMsg").textContent="鑰匙可用，可以存檔上線。";}
+    else{$("tokMsg").className="bad";$("tokMsg").textContent="鑰匙能讀但不能寫，請確認它有這個 repo 的 Contents 讀寫權限。";}
+  }catch(e){$("tokMsg").className="bad";$("tokMsg").textContent="鑰匙測試失敗（"+e.message+"），可能已過期或貼錯。";}
+};
+
+/* ---------- 存檔：讀最新版 → 只套用你改的欄位 → 寫回 ---------- */
+function validate(recs,expectedCount){
+  if(!Array.isArray(recs)||recs.length!==expectedCount)return "作品數量異常（"+(recs&&recs.length)+"／"+expectedCount+"），已取消存檔";
+  const ids=new Set();
+  for(const r of recs){
+    if(ids.has(r.id))return "作品編號重複，已取消存檔";ids.add(r.id);
+    if(!RATINGS.includes(r.rating))return "《"+r.title+"》評分不正確，已取消存檔";
+    for(const f of["finishDate","premiere"])
+      if(r[f]&&!/^\d{4}(\/\d{1,2}){0,2}(｜\d{4}(\/\d{1,2}){0,2})*$/.test(r[f]))return "《"+r.title+"》日期格式請用 2026/12/9（多季用｜分隔），已取消存檔";
+  }
+  return "";
+}
+async function saveOnce(){
+  const rem=await fetchRemote();
+  const fresh=rem.records, byId=new Map(fresh.map(r=>[r.id,r]));
+  const changedTitles=[];
+  for(const [id,fields] of edits){
+    const target=byId.get(id);
+    if(!target)throw new Error("找不到編號 "+id+" 的作品，已取消存檔");
+    for(const f of EDITABLE)if(f in fields)target[f]=fields[f];
+    changedTitles.push(target.title+"（"+Object.keys(fields).map(f=>FIELD_ZH[f]||f).join("、")+"）");
+  }
+  const err=validate(fresh,rem.records.length);
+  if(err)throw new Error(err);
+  const msg="編輯影視紀錄："+changedTitles.slice(0,3).join("；")+(changedTitles.length>3?" 等 "+changedTitles.length+" 部":"");
+  const r=await fetch(API,{method:"PUT",headers:Object.assign({"Content-Type":"application/json"},ghHeaders()),
+    body:JSON.stringify({message:msg,content:b64encodeUtf8(serialize(fresh)),sha:rem.sha,branch:BRANCH})});
+  if(r.status===409||r.status===422){const e=new Error("conflict");e.conflict=true;throw e;}
+  if(!r.ok){
+    let detail="";try{detail=(await r.json()).message||"";}catch(_){}
+    throw new Error("存檔失敗（HTTP "+r.status+"）"+(detail?"："+detail:"")+(r.status===401||r.status===403?"，鑰匙可能已過期或權限不足":""));
+  }
+  const j=await r.json();
+  return {records:fresh,commitUrl:j.commit&&j.commit.html_url};
+}
+$("saveBtn").onclick=async()=>{
+  if(!edits.size||saving)return;
+  if(!token()){toast("還沒有鑰匙：先到頁面上方貼上 GitHub 金鑰並記住，才能存檔。",6000);window.scrollTo({top:0,behavior:"smooth"});return;}
+  saving=true;updateSaveState();
+  try{
+    let out;
+    try{out=await saveOnce();}
+    catch(e){ if(e.conflict)out=await saveOnce(); else throw e; } // 版本衝突只自動重試一次
+    records=out.records;
+    baseline=new Map(records.map(r=>[r.id,JSON.parse(JSON.stringify(r))]));
+    edits.clear();buildChips();render();
+    const now=new Date().toLocaleTimeString("zh-TW",{hour:"2-digit",minute:"2-digit"});
+    $("saveState").textContent="已存檔上線（"+now+"），公開頁重新整理就是新的";
+    toast("存檔成功，公開頁重新整理就是新內容。"+(out.commitUrl?' <a href="'+out.commitUrl+'" target="_blank" rel="noopener">看這次紀錄</a>':""),7000);
+  }catch(e){
+    toast(esc(e.message||"存檔失敗")+"。你的修改還在這頁，沒有遺失。",8000);
+  }finally{saving=false;updateSaveState();}
+};
+
+load();
+</script>
+</body>
+</html>
