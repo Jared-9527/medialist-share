@@ -90,6 +90,22 @@ textarea{resize:vertical}
 .noCover{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;color:var(--dim);font-size:13px;line-height:1.7;background:linear-gradient(160deg,#2A211A,#1A1512)}
 #titleField{display:none}
 #revertBtn.danger{border-color:var(--bad);color:var(--bad)}
+.caps{display:flex;flex-wrap:wrap;gap:8px}
+.cap{border:1px solid #3A332C;background:transparent;color:var(--muted);border-radius:999px;padding:8px 15px;cursor:pointer;min-height:38px;font-size:14px}
+.cap:hover{border-color:rgba(212,175,55,.55);color:var(--text)}
+.cap.on{background:var(--gold);border-color:var(--gold);color:#171310;font-weight:700}
+.cap.more{border-style:dashed;color:var(--dim)}
+.addRow{display:flex;gap:8px;margin-top:10px}
+.addRow input{flex:1;min-width:0}
+.addRow .addOne{flex:0 0 auto;background:var(--panel2);border:1px solid #3A332C;border-radius:10px;padding:10px 16px;cursor:pointer;min-height:44px;color:var(--gold2);white-space:nowrap}
+.addRow .addOne:hover{border-color:var(--gold)}
+.suggest{display:none;margin-top:8px;border:1px solid var(--line);border-radius:10px;background:#1B1613;overflow:hidden}
+.suggest.open{display:block}
+.suggest button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid rgba(255,255,255,.05);padding:11px 14px;cursor:pointer;color:var(--text)}
+.suggest button:last-child{border-bottom:none}
+.suggest button:hover{background:rgba(212,175,55,.10)}
+.suggest small{color:var(--dim);font-size:12px;white-space:nowrap}
+@media(max-width:767px){.cap{min-height:34px;padding:6px 13px}}
 </style>
 </head>
 <body>
@@ -145,14 +161,14 @@ textarea{resize:vertical}
       <div class="field"><label>看完日期</label><input type="text" id="finishDate" placeholder="2026/12/9，留空＝不可考"></div>
       <div class="field"><label>首映／首播</label><input type="text" id="premiere" placeholder="2026/10/10"></div>
     </div>
-    <div class="field"><label>類別</label><input type="text" id="category" list="catList"><datalist id="catList"></datalist></div>
+    <div class="field"><label>類別</label><div class="picker" id="pick-category"></div></div>
     <div class="three">
       <div class="field"><label>季別</label><input type="text" id="season"></div>
       <div class="field"><label>集數</label><input type="text" id="episodes"></div>
       <div class="field"><label>單集分鐘</label><input type="number" id="episodeMinutes" min="0"></div>
     </div>
-    <div class="field"><label>標籤</label><input type="text" id="tags"><div class="hint">用「、」或逗號分開，例如：熱血、戰鬥</div></div>
-    <div class="field"><label>平台</label><input type="text" id="platforms"><div class="hint">用「、」或逗號分開，例如：Netflix、動畫瘋</div></div>
+    <div class="field"><label>標籤</label><div class="picker" id="pick-tags"></div></div>
+    <div class="field"><label>平台</label><div class="picker" id="pick-platforms"></div></div>
     <div class="field"><label>演員</label><input type="text" id="actors"><div class="hint">用「、」或逗號分開</div></div>
     <div class="efoot">
       <button class="btn" id="revertBtn">還原這部</button>
@@ -244,7 +260,6 @@ function buildChips(){
   chipRow($("statusChips"),[""].concat(STATUSES),fStatus,v=>{fStatus=v;buildChips();render();},v=>v===""?"全部狀態":v);
   const cats=[""].concat([...new Set(records.map(r=>r.category).filter(Boolean))]);
   chipRow($("catChips"),cats,fCat,v=>{fCat=v;buildChips();render();},v=>v===""?"全部類別":v);
-  $("catList").innerHTML=[...new Set(records.map(r=>r.category).filter(Boolean))].map(c=>'<option value="'+esc(c)+'">').join("");
 }
 function finishKey(r){
   const m=String(r.finishDate||"").match(/^(\d{4})(?:\/(\d{1,2}))?(?:\/(\d{1,2}))?/);
@@ -360,9 +375,12 @@ function openEditor(id){
   $("eSub").textContent=isNew?"新作品：封面／IMDb／預告存檔後請 Muse 補":([r.category,r.premiere?("首映 "+r.premiere):"",r.imdbRating?("IMDb "+r.imdbRating):""].filter(Boolean).join("・"));
   openSegRating(r.rating);
   seg($("fStatus"),STATUSES,r.status,v=>{setField("status",v);openSegStatus(v);});
-  ["review","notes","finishDate","premiere","category","season","episodes"].forEach(f=>{$(f).value=r[f]??"";});
+  ["review","notes","finishDate","premiere","season","episodes"].forEach(f=>{$(f).value=r[f]??"";});
   $("episodeMinutes").value=r.episodeMinutes??"";
-  ["tags","platforms","actors"].forEach(f=>{$(f).value=(r[f]||[]).join("、");});
+  $("actors").value=(r.actors||[]).join("、");
+  pickerExtra={category:new Set(),tags:new Set(),platforms:new Set()};
+  tagsExpanded=false;
+  renderPickers();
   $("editor").classList.add("open");$("editor").setAttribute("aria-hidden","false");
   document.body.style.overflow="hidden";document.querySelector(".sheet").scrollTop=0;
 }
@@ -380,7 +398,7 @@ function setField(field,value){
   if(Object.keys(e).length||newIds.has(curId))edits.set(curId,e);else edits.delete(curId);
   updateSaveState();persistDraft();
 }
-["review","notes","finishDate","premiere","category","season","episodes"].forEach(f=>{
+["review","notes","finishDate","premiere","season","episodes"].forEach(f=>{
   $(f).addEventListener("input",()=>setField(f,$(f).value));
 });
 $("title").addEventListener("input",()=>{setField("title",$("title").value);$("eTitle").textContent=$("title").value||"新增一部";});
@@ -388,9 +406,7 @@ $("episodeMinutes").addEventListener("input",()=>{
   const v=$("episodeMinutes").value.trim();
   setField("episodeMinutes",v===""?0:Math.max(0,Math.round(+v)||0));
 });
-["tags","platforms","actors"].forEach(f=>{
-  $(f).addEventListener("input",()=>setField(f,splitList($(f).value)));
-});
+$("actors").addEventListener("input",()=>setField("actors",splitList($("actors").value)));
 $("closeBtn").onclick=closeEditor;$("scrim").onclick=closeEditor;$("doneBtn").onclick=closeEditor;
 $("revertBtn").onclick=()=>{
   if(curId==null)return;
@@ -406,6 +422,113 @@ $("revertBtn").onclick=()=>{
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&curId!=null)closeEditor();});
 $("search").addEventListener("input",()=>{query=$("search").value;render();});
 window.addEventListener("beforeunload",e=>{if(edits.size){e.preventDefault();e.returnValue="";}});
+
+
+/* ---------- 類別／標籤／平台膠囊選單（清單即時掃全站資料，不寫死） ---------- */
+const PICKER_FIELDS=["category","tags","platforms"];
+let pickerExtra={category:new Set(),tags:new Set(),platforms:new Set()}; // 本次編輯新建、尚未存檔的值
+let tagsExpanded=false;
+const isSingle=f=>f==="category";
+function curRecord(){return records.find(x=>x.id===curId);}
+function selectedOf(field){
+  const r=curRecord();if(!r)return[];
+  return isSingle(field)?(r[field]?[r[field]]:[]):[...(r[field]||[])];
+}
+function aggregate(field){
+  const counts=new Map();
+  for(const r of records){
+    const vals=isSingle(field)?[r[field]]:(r[field]||[]);
+    for(const v of vals)if(v)counts.set(v,(counts.get(v)||0)+1);
+  }
+  // 本作品原本的值與本次新建的值，就算暫時取消選取也先留在清單裡，方便改回來；
+  // 存檔後若全站沒人用，下次開啟就自動消失（跟公開頁篩選同一邏輯）
+  const base=baseline.get(curId);
+  const keep=[...(base? (isSingle(field)?[base[field]]:(base[field]||[])) : []),...selectedOf(field),...pickerExtra[field]];
+  for(const v of keep)if(v&&!counts.has(v))counts.set(v,0);
+  return [...counts.entries()].map(([value,count])=>({value,count}))
+    .sort((a,b)=>b.count-a.count||a.value.localeCompare(b.value,"zh-Hant"));
+}
+function applySelection(field,values){
+  if(isSingle(field))setField(field,values[0]||"");
+  else setField(field,values);
+}
+function pickValue(field,value){ // 選取既有或新建的值（不取消）
+  const sel=selectedOf(field);
+  if(isSingle(field)){if(sel[0]!==value)applySelection(field,[value]);}
+  else if(!sel.includes(value))applySelection(field,sel.concat(value));
+}
+function toggleValue(field,value){
+  const sel=selectedOf(field);
+  if(isSingle(field))applySelection(field,sel[0]===value?[]:[value]);
+  else applySelection(field,sel.includes(value)?sel.filter(v=>v!==value):sel.concat(value));
+}
+const cleanValue=s=>String(s).trim().replace(/^#+/,"").trim();
+function submitAdd(field){
+  const box=$("pick-"+field), input=box.querySelector(".addInput");
+  const raw=input.value;
+  const parts=(isSingle(field)?[cleanValue(raw)]:splitList(raw).map(cleanValue)).filter(Boolean);
+  if(!parts.length)return;
+  const existing=aggregate(field);
+  let deduped=[];
+  for(const part of parts){
+    const hit=existing.find(e=>e.value.toLowerCase()===part.toLowerCase());
+    if(hit){pickValue(field,hit.value);if(hit.value!==part||selectedOf(field).includes(hit.value))deduped.push(hit.value);}
+    else{pickerExtra[field].add(part);pickValue(field,part);existing.push({value:part,count:0});}
+  }
+  renderPicker(field);
+  const ni=$("pick-"+field).querySelector(".addInput");if(ni)ni.focus();
+  if(deduped.length)toast("已選取既有"+FIELD_ZH[field]+"「"+esc([...new Set(deduped)].join("、"))+"」，沒有重複建立");
+}
+function renderSuggestions(field){
+  const box=$("pick-"+field), input=box.querySelector(".addInput"), sug=box.querySelector(".suggest");
+  const q=cleanValue(input.value).toLowerCase();
+  if(!q){sug.classList.remove("open");sug.innerHTML="";return;}
+  const sel=selectedOf(field);
+  const hits=aggregate(field).filter(e=>e.value.toLowerCase().includes(q)).slice(0,8);
+  if(!hits.length){sug.classList.remove("open");sug.innerHTML="";return;}
+  sug.innerHTML=hits.map(e=>'<button type="button" data-v="'+esc(e.value)+'"><span>'+esc(e.value)+'</span><small>'+(sel.includes(e.value)?"已選":"已存在，點此選取")+'</small></button>').join("");
+  sug.classList.add("open");
+  sug.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    pickValue(field,b.dataset.v);
+    renderPicker(field);
+    const ni=$("pick-"+field).querySelector(".addInput");if(ni)ni.focus();
+  });
+}
+function renderPicker(field){
+  const box=$("pick-"+field);if(!box)return;
+  const sel=selectedOf(field), all=aggregate(field);
+  let visible=all, hidden=0;
+  if(field==="tags"&&!tagsExpanded&&all.length>24){
+    const top=new Set(all.slice(0,24).map(e=>e.value));
+    visible=all.filter(e=>top.has(e.value)||sel.includes(e.value));
+    hidden=all.length-visible.length;
+  }
+  box.innerHTML='<div class="caps">'+visible.map(e=>
+      '<button type="button" class="cap'+(sel.includes(e.value)?" on":"")+'" data-v="'+esc(e.value)+'">'+esc(e.value)+'</button>').join("")+
+    (field==="tags"&&hidden>0?'<button type="button" class="cap more" data-more="1">展開全部 (+'+hidden+')</button>':"")+
+    (field==="tags"&&tagsExpanded&&all.length>24?'<button type="button" class="cap more" data-more="0">收合</button>':"")+
+    '</div><div class="addRow"><input type="text" class="addInput" placeholder="找不到？輸入後按 Enter 新增" autocomplete="off">'+
+    '<button type="button" class="addOne">＋ 新增</button></div><div class="suggest"></div>';
+  box.querySelectorAll(".cap[data-v]").forEach(b=>b.onclick=()=>{toggleValue(field,b.dataset.v);renderPicker(field);});
+  const more=box.querySelector(".cap[data-more]");
+  if(more)more.onclick=()=>{tagsExpanded=more.dataset.more==="1";renderPicker(field);};
+  const input=box.querySelector(".addInput");
+  input.addEventListener("input",()=>renderSuggestions(field));
+  input.addEventListener("keydown",e=>{
+    if(e.key==="Enter"){e.preventDefault();e.stopPropagation();submitAdd(field);}
+    else if(e.key==="Escape"){
+      const sug=box.querySelector(".suggest");
+      if(sug.classList.contains("open")){e.preventDefault();e.stopPropagation();sug.classList.remove("open");}
+    }
+  });
+  box.querySelector(".addOne").onclick=()=>submitAdd(field);
+}
+function renderPickers(){PICKER_FIELDS.forEach(renderPicker);}
+document.addEventListener("click",e=>{
+  document.querySelectorAll(".picker .suggest.open").forEach(sug=>{
+    if(!sug.closest(".picker").contains(e.target))sug.classList.remove("open");
+  });
+});
 
 /* ---------- 新增一部 ---------- */
 function blankRecord(){
