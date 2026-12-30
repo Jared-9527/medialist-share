@@ -112,6 +112,12 @@ textarea{resize:vertical}
     <div id="tokMsg"></div>
   </section>
 
+  <section class="card" id="draftBanner" style="display:none;border-color:var(--gold)">
+    <h2>未存檔草稿已還原</h2>
+    <p id="draftMsg"></p>
+    <div class="tokrow"><button class="btn" id="draftDiscard">捨棄全部草稿</button></div>
+  </section>
+
   <div class="filters">
     <div class="searchRow"><input id="search" type="search" placeholder="搜尋片名、演員、標籤…"><button id="addBtn">＋ 新增一部</button></div>
     <div class="chips" id="ratingChips"></div>
@@ -161,6 +167,7 @@ textarea{resize:vertical}
 const REPO="Jared-9527/medialist-share", BRANCH="main", PATH="data.json";
 const API="https://api.github.com/repos/"+REPO+"/contents/"+PATH;
 const TOK_KEY="medialist_github_token";
+const DRAFT_KEY="medialist_edit_draft_v1";
 const RATINGS=["SSS","SS","S","A+","A","B","C",""];
 const STATUSES=["已看完","觀看中","棄坑中","想看"];
 const EDITABLE=["title","rating","status","review","notes","finishDate","premiere","category","season","episodes","episodeMinutes","tags","platforms","actors"];
@@ -218,7 +225,9 @@ async function load(){
     catch(e2){ $("saveState").textContent="載入失敗，請重新整理"; return; }
   }
   baseline=new Map(records.map(r=>[r.id,JSON.parse(JSON.stringify(r))]));
+  const restoredDraft=restoreDraft();
   buildChips(); render(); updateSaveState(source);
+  if(restoredDraft)toast("已還原上次未存檔的草稿，共 "+edits.size+" 部，檢查後按「存檔上線」。",7000);
   if(token())$("tokMsg").innerHTML='<span style="color:var(--ok)">這台瀏覽器已記住鑰匙，可以直接編輯存檔。</span>';
 }
 
@@ -263,6 +272,68 @@ function updateSaveState(note){
   $("saveBtn").disabled=!n||saving;
 }
 
+/* ---------- 草稿自動保存：重新整理或誤關頁面，未存檔修改都還在 ---------- */
+function persistDraft(){
+  try{
+    if(!edits.size&&!newIds.size){localStorage.removeItem(DRAFT_KEY);return;}
+    localStorage.setItem(DRAFT_KEY,JSON.stringify({v:1,savedAt:Date.now(),
+      edits:[...edits.entries()],newRecords:records.filter(r=>newIds.has(r.id))}));
+  }catch(e){}
+}
+function clearDraft(){
+  try{localStorage.removeItem(DRAFT_KEY);}catch(e){}
+  const b=$("draftBanner");if(b)b.style.display="none";
+}
+function restoreDraft(){
+  let draft=null;
+  try{draft=JSON.parse(localStorage.getItem(DRAFT_KEY)||"null");}catch(e){}
+  if(!draft||draft.v!==1)return 0;
+  const storedEdits=new Map(draft.edits||[]);
+  const news=[];
+  for(const raw of (draft.newRecords||[])){
+    const rec=JSON.parse(JSON.stringify(raw));
+    if(records.some(r=>r.id===rec.id)||news.some(r=>r.id===rec.id)){
+      const oldId=rec.id;
+      rec.id=records.concat(news).reduce((m,r)=>Math.max(m,r.id),0)+1;
+      if(storedEdits.has(oldId)){storedEdits.set(rec.id,storedEdits.get(oldId));storedEdits.delete(oldId);}
+    }
+    news.push(rec);
+  }
+  let restored=0;
+  for(const rec of news){
+    baseline.set(rec.id,JSON.parse(JSON.stringify(rec)));
+    newIds.add(rec.id);edits.set(rec.id,storedEdits.get(rec.id)||{});restored++;
+  }
+  records=news.concat(records);
+  for(const [id,fields] of storedEdits){
+    if(newIds.has(id)||!fields)continue;
+    const r=records.find(x=>x.id===id);
+    if(!r||!baseline.has(id))continue;
+    const e={};
+    for(const f of EDITABLE)
+      if(f in fields&&!same(fields[f],baseline.get(id)[f])){r[f]=fields[f];e[f]=fields[f];}
+    if(Object.keys(e).length){edits.set(id,e);restored++;}
+  }
+  if(restored){
+    $("draftBanner").style.display="block";
+    $("draftMsg").textContent="這是上次還沒存檔就離開的修改：共 "+edits.size+" 部（新增 "+newIds.size+" 部）。檢查沒問題就按右上「存檔上線」；不要了就捨棄草稿。";
+  }else clearDraft();
+  return restored;
+}
+function discardDraft(){
+  records=records.filter(r=>!newIds.has(r.id));
+  for(const id of edits.keys()){
+    if(newIds.has(id))continue;
+    const idx=records.findIndex(r=>r.id===id);
+    if(idx>=0&&baseline.has(id))records[idx]=JSON.parse(JSON.stringify(baseline.get(id)));
+  }
+  for(const id of newIds)baseline.delete(id);
+  edits.clear();newIds.clear();clearDraft();
+  buildChips();render();updateSaveState();
+  toast("草稿已捨棄，回到上次存檔的內容");
+}
+$("draftDiscard").onclick=discardDraft;
+
 /* ---------- 編輯 ---------- */
 function seg(el,values,current,onPick,label){
   el.innerHTML="";
@@ -302,7 +373,7 @@ function setField(field,value){
   const base=baseline.get(curId), e=edits.get(curId)||{};
   if(same(value,base[field]))delete e[field];else e[field]=value;
   if(Object.keys(e).length||newIds.has(curId))edits.set(curId,e);else edits.delete(curId);
-  updateSaveState();
+  updateSaveState();persistDraft();
 }
 ["review","notes","finishDate","premiere","category","season","episodes"].forEach(f=>{
   $(f).addEventListener("input",()=>setField(f,$(f).value));
@@ -320,12 +391,12 @@ $("revertBtn").onclick=()=>{
   if(curId==null)return;
   if(newIds.has(curId)){
     records=records.filter(x=>x.id!==curId);edits.delete(curId);newIds.delete(curId);
-    updateSaveState();closeEditor();toast("已捨棄這部新增，沒有存檔");
+    updateSaveState();persistDraft();closeEditor();toast("已捨棄這部新增，沒有存檔");
     return;
   }
   const base=baseline.get(curId), idx=records.findIndex(x=>x.id===curId);
   records[idx]=JSON.parse(JSON.stringify(base));edits.delete(curId);
-  updateSaveState();openEditor(curId);toast("這部已還原成存檔前的內容");
+  updateSaveState();persistDraft();openEditor(curId);toast("這部已還原成存檔前的內容");
 };
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&curId!=null)closeEditor();});
 $("search").addEventListener("input",()=>{query=$("search").value;render();});
@@ -350,7 +421,7 @@ $("addBtn").onclick=()=>{
   baseline.set(r.id,JSON.parse(JSON.stringify(r)));
   newIds.add(r.id);edits.set(r.id,{});
   fRating="";fStatus="";fCat="";query="";$("search").value="";
-  buildChips();render();updateSaveState();
+  buildChips();render();updateSaveState();persistDraft();
   openEditor(r.id);
   setTimeout(()=>$("title").focus(),60);
 };
@@ -393,6 +464,7 @@ function validate(recs,expectedCount){
 }
 async function saveOnce(){
   const rem=await fetchRemote();
+  const originalCount=rem.records.length; // 先記下原數量：fresh 就是 rem.records，push 新增後長度會變
   const fresh=rem.records, byId=new Map(fresh.map(r=>[r.id,r]));
   const changedTitles=[], addedTitles=[], addedIds=[];
   let nextId=fresh.reduce((m,r)=>Math.max(m,r.id),0)+1;
@@ -412,7 +484,7 @@ async function saveOnce(){
     for(const f of EDITABLE)if(f in fields)target[f]=fields[f];
     changedTitles.push(target.title+"（"+Object.keys(fields).map(f=>FIELD_ZH[f]||f).join("、")+"）");
   }
-  const err=validate(fresh,rem.records.length+addedTitles.length);
+  const err=validate(fresh,originalCount+addedTitles.length);
   if(err)throw new Error(err);
   const parts=[];
   if(addedTitles.length)parts.push("新增《"+addedTitles.join("》《")+"》（封面／IMDb／預告待補）");
@@ -442,7 +514,7 @@ $("saveBtn").onclick=async()=>{
       records=added.concat(records.filter(r=>!out.addedIds.includes(r.id)));
     }
     baseline=new Map(records.map(r=>[r.id,JSON.parse(JSON.stringify(r))]));
-    edits.clear();newIds.clear();buildChips();render();
+    edits.clear();newIds.clear();clearDraft();buildChips();render();
     const now=new Date().toLocaleTimeString("zh-TW",{hour:"2-digit",minute:"2-digit"});
     $("saveState").textContent="已存檔上線（"+now+"），公開頁重新整理就是新的";
     toast("存檔成功，公開頁重新整理就是新內容。"+(out.addedTitles&&out.addedTitles.length?"新作品《"+esc(out.addedTitles.join("》《"))+"》的封面／IMDb／預告還沒補，記得叫 Muse 補資料。":"")+(out.commitUrl?' <a href="'+out.commitUrl+'" target="_blank" rel="noopener">看這次紀錄</a>':""),9000);
