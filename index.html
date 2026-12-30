@@ -1328,7 +1328,7 @@ updSound();
 function toggleTheme(){let l=document.body.classList.toggle('light');$('#themeBtn').textContent=l?'☾':'☀'}
 function setCW(v){document.documentElement.style.setProperty('--cw',v+'px');$('#cwVal').textContent=v+'px'}
 function toggleFilters(collapse){let f=$('#filters'),hide=collapse===true?true:f.style.display!=='none';f.style.display=hide?'none':'';$('#collapseLabel').textContent=hide?'展開 ∨':'收合 ∧'}
-const BASE='';fetch('data.json').then(r=>r.json()).then(d=>{T=d;init()});
+const BASE='';fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{T=d;init()});
 function counts(key){let m={};T.forEach(t=>{(Array.isArray(t[key])?t[key]:[t[key]]).forEach(v=>{if(v)m[v]=(m[v]||0)+1})});return m}
 function init(){
  let done=T.filter(t=>t.status==='已看完').length,watching=T.filter(t=>t.status==='觀看中').length,sssN=T.filter(t=>t.rating==='SSS').length;
