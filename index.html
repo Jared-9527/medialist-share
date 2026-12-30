@@ -1133,11 +1133,11 @@ body.atHome .homeBlackout{display:block}
 @media(max-width:767px){.filmPanel{background:radial-gradient(420px 240px at 12% 0%,rgba(212,175,55,.16),transparent 65%),rgba(21,18,16,.86)}}
 .filmStreak{left:6%;right:6%;top:50%;height:0;z-index:1}
 .filmStreak i{position:absolute;left:0;right:0;pointer-events:none}
-.filmStreakCore{top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.75) 22%,#FFF6E5 50%,rgba(212,175,55,.75) 78%,transparent);box-shadow:0 0 18px rgba(230,197,135,.85),0 0 46px rgba(212,175,55,.45);transform:scaleX(0);transform-origin:50% 50%}
+.filmStreakCore{top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.75) 22%,#FFF6E5 50%,rgba(212,175,55,.75) 78%,transparent);box-shadow:0 0 18px rgba(230,197,135,.9),0 0 46px rgba(212,175,55,.5);transform:scaleX(0);transform-origin:50% 50%}
 .filmHaze{top:-24vh;height:48vh;background:linear-gradient(180deg,transparent,rgba(230,197,135,.05) 28%,rgba(230,197,135,.30) 50%,rgba(230,197,135,.05) 72%,transparent);transform:scaleY(.06);transform-origin:50% 50%;opacity:0}
 .filmFrame{inset:0;width:100%;height:100%;z-index:3;overflow:visible;filter:drop-shadow(0 0 6px rgba(230,197,135,.65))}
 .filmFrame rect{fill:none;stroke:#E6C587;stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:0 100}
-.filmBlurDefs{position:absolute;width:0;height:0;overflow:hidden}
+.filmBlurDefs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
 #homePage.intro .doorFilm>*:not(.filmPanel):not(.filmStreak):not(.filmFrame):not(.filmBlurDefs){position:relative;z-index:2}
 #homePage.intro.showFilm .filmStreak{opacity:1}
 #homePage.intro.showFilm .filmStreakCore{animation:filmStreakCore 2.2s cubic-bezier(.22,1,.36,1) forwards}
