@@ -1119,11 +1119,20 @@ body.introBoot #homePage .homeHead,body.introBoot #homePage .door,body.introBoot
 #homePage.intro .door{pointer-events:none}
 #homePage.intro.showFilm .doorFilm,#homePage.intro.showGame .doorGame{opacity:1;visibility:visible;pointer-events:auto}
 #homePage.intro.showStats .homeStats,#homePage.intro.showStats .homeNote{visibility:visible;animation:homeStatsIn .8s cubic-bezier(.22,1,.36,1) forwards}
-#homePage.quickIn .homeIn{animation:homeQuickIn .25s ease}
+/* PC 結尾：無邊框裸字跳數→停數同步亮邊框與主標題（僅 >=768px，手機不套用） */
+@media(min-width:768px){
+ #homePage.intro.bareStats .homeStats{opacity:1;visibility:visible;animation:none;background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+ #homePage.intro.bareStats .homeStat+.homeStat{border-left-color:transparent}
+ #homePage.intro.bareStats .homeNote{opacity:0;visibility:hidden;transition:opacity .38s ease-out}
+ #homePage.intro.bareStats.frameIn .homeStats{background:rgba(12,13,16,.78);border-color:rgba(230,225,218,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .38s ease-out,border-color .38s ease-out,backdrop-filter .38s ease-out,-webkit-backdrop-filter .38s ease-out}
+ #homePage.intro.bareStats.frameIn .homeStat+.homeStat{border-left-color:rgba(255,255,255,.08);transition:border-left-color .38s ease-out}
+ #homePage.intro.bareStats.frameIn .homeNote{opacity:1;visibility:visible}
+ #homePage.intro.frameIn .homeHead{transition:opacity .38s ease-out}
+}
 .homeBlackout{position:fixed;inset:0;z-index:1;background:#06070A;opacity:0;pointer-events:none;transition:opacity .12s ease;display:none}
 body.atHome .homeBlackout{display:block}
 #homePage.pcDark .homeBlackout{opacity:1}
-#homePage.pcDarkOut .homeBlackout{transition:opacity .4s ease}
+#homePage.pcDarkOut .homeBlackout{transition:opacity .55s cubic-bezier(.22,1,.36,1)}
 #homePage.intro .homeHead{transition:opacity .3s ease}
 #homePage.intro.headOff .homeHead{opacity:0;visibility:hidden}
 #homePage.bgPaused .homeRow{animation-play-state:paused}
@@ -1200,13 +1209,11 @@ body.atHome .homeBlackout{display:block}
 @keyframes gameTeleportOut{0%{opacity:1;visibility:visible;transform:translateY(var(--stageDy,0px)) scale(1);filter:brightness(1)}18%{opacity:1;transform:translateY(var(--stageDy,0px)) translateX(-7px) skewX(-6deg);filter:brightness(1.7) drop-shadow(0 0 14px rgba(0,229,255,.8))}48%{opacity:1;transform:translateY(var(--stageDy,0px)) scaleX(1) scaleY(.015);filter:brightness(2.2)}100%{opacity:0;visibility:hidden;transform:translateY(var(--stageDy,0px)) scaleX(0) scaleY(.015);filter:brightness(2.4)}}
 @keyframes gameTeleportIn{0%{opacity:0;visibility:visible;transform:scaleX(0) scaleY(.015);filter:brightness(2.4);box-shadow:0 0 26px rgba(0,229,255,.75)}42%{opacity:1;transform:scaleX(1) scaleY(.015);filter:brightness(2)}78%{box-shadow:0 0 20px rgba(0,229,255,.28)}100%{opacity:1;visibility:visible;transform:scale(1);filter:none;box-shadow:none}}
 @keyframes homeStatsIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes homeQuickIn{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){
  #homePage.intro .door,#homePage.intro .homeStats,#homePage.intro .homeNote{opacity:1;visibility:visible;pointer-events:auto;animation:none}
  #homePage.intro .doorGameInner>*{opacity:1;animation:none}
  #homePage.intro .doorGame::before,#homePage.intro .doorGame::after{transform:none;opacity:1;animation:none;transition:none}
  .filmVeil,.filmGhost,.filmBlade,.filmFrame,.filmFlash,.holoPulse,.holoGrid,.holoFrame,.filmPanel,.homeBlackout{display:none}
- #homePage.quickIn .homeIn{animation:none}
 }
 @media(prefers-reduced-motion:reduce){
  .homeRow{animation:none}
@@ -1415,7 +1422,7 @@ function toggleView(){let l=$('#grid').classList.toggle('list');$('#viewBtn').te
 /* ===== 大標籤：影視 / 遊戲 ===== */
 const SUBS={film:[['wall','海報牆'],['sss','SSS 殿堂'],['stats','統計']],game:[['grecent','最近遊玩'],['gwall','海報牆'],['gannual','年度回顧']]};
 function showArea(a,s,opts){
- opts=opts||{};let prevArea=area,wasHome=document.body.classList.contains('atHome');if(wasHome&&typeof clearPortalIntro==='function'){clearPortalIntro();hasVisitedPortalIntro=true}document.body.classList.remove('atHome');cancelAnimationFrame(homeTilt.raf);homeTilt.raf=0;area=a;if(s)sub[a]=s;
+ opts=opts||{};let prevArea=area,wasHome=document.body.classList.contains('atHome');if(wasHome&&typeof clearPortalIntro==='function')clearPortalIntro();document.body.classList.remove('atHome');cancelAnimationFrame(homeTilt.raf);homeTilt.raf=0;area=a;if(s)sub[a]=s;
  document.querySelectorAll('.bigTabs button').forEach(b=>b.classList.toggle('on',b.dataset.area===a));
  $('#subTabs').innerHTML=SUBS[a].map(([k,l])=>`<button data-sub="${k}" class="${sub[a]===k?'on':''}">${l}</button>`).join('');
  document.querySelectorAll('#subTabs button').forEach(b=>b.onclick=()=>showArea(a,b.dataset.sub,{push:true}));
@@ -1530,18 +1537,19 @@ function cancelEnterStandby(){if(enterStandbyTimer){clearTimeout(enterStandbyTim
 function restartEnterBar(mode){let b=$('#enterBar');if(!b)return;cancelEnterStandby();b.classList.remove('charge','chargeSlow','chargeHolo','sweepNow','standby');void b.offsetWidth;b.classList.add('charge');if(mode===true||mode==='slow')b.classList.add('chargeSlow');if(mode==='holo')b.classList.add('chargeHolo');else scheduleEnterStandby(900)}
 function triggerEnterSweep(){let b=$('#enterBar');if(!b||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let hp=$('#homePage');if(hp&&hp.classList.contains('intro'))return;b.classList.remove('sweepNow');void b.offsetWidth;b.classList.add('sweepNow')}
 (()=>{let door=document.querySelector('.doorGame'),bar=$('#enterBar');if(!door||!bar)return;door.addEventListener('mouseenter',triggerEnterSweep);door.addEventListener('pointerdown',triggerEnterSweep);bar.addEventListener('animationend',e=>{if(e.animationName==='enterSweepNow')bar.classList.remove('sweepNow')})})();
-let homeRaf=0,statsCounted=false,statsArmed=false;
+let homeRaf=0,statsCounted=false,statsArmed=false,homeNumsDone=null;
 function setHomeNumsStatic(){
  document.querySelectorAll('.homeStat b[data-val]').forEach(el=>el.textContent=(+el.dataset.val).toLocaleString());
 }
-function animateHomeNums(){
+function animateHomeNums(onDone){
  statsArmed=true;
+ if(onDone)homeNumsDone=onDone;
  cancelAnimationFrame(homeRaf);
- if(statsCounted){setHomeNumsStatic();return}
+ if(statsCounted){setHomeNumsStatic();let cb=homeNumsDone;homeNumsDone=null;if(cb)cb();return}
  let items=[...document.querySelectorAll('.homeStat b[data-val]')].map(el=>[el,+el.dataset.val]);
  let filmEl=document.getElementById('hsFilm');
  if(!filmEl||!filmEl.dataset.val)return; /* 真實資料未備妥：先武裝，init 載入後再唯一一次跳數 */
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){statsCounted=true;setHomeNumsStatic();return}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){statsCounted=true;setHomeNumsStatic();let cb=homeNumsDone;homeNumsDone=null;if(cb)cb();return}
  statsCounted=true;
  items.forEach(([el])=>el.textContent='0');
  const dur=1100,t0=performance.now();
@@ -1550,12 +1558,12 @@ function animateHomeNums(){
   let e=p>=1?1:1-Math.pow(2,-10*p); /* easeOutExpo */
   items.forEach(([el,target])=>el.textContent=Math.round(target*e).toLocaleString());
   if(p<1)homeRaf=requestAnimationFrame(frame);
-  else setHomeNumsStatic();
+  else{setHomeNumsStatic();let cb=homeNumsDone;homeNumsDone=null;if(cb)cb()}
  }
  homeRaf=requestAnimationFrame(frame);
 }
-/* ===== 入口進場劇本：首次完整演出，站內退回大門 250ms 淡入 ===== */
-let hasVisitedPortalIntro=false,portalTimers=[];
+/* ===== 入口進場劇本：每次進大門完整重播，不可點擊跳過 ===== */
+let portalTimers=[];
 function portalLater(ms,fn){portalTimers.push(setTimeout(fn,ms))}
 let decodeTimer=0,decodeTargets=[];
 function stopDecode(restore=true){
@@ -1718,11 +1726,12 @@ function startFilmDoor(){
  }
  filmRaf=requestAnimationFrame(frameStep);
 }
-function clearPortalIntro(){
+function clearPortalIntro(keepCount){
  stopDecode(true);cancelFilmDoor();
  portalTimers.forEach(clearTimeout);portalTimers=[];
+ if(!keepCount){cancelAnimationFrame(homeRaf);homeNumsDone=null}
  let hp=$('#homePage'),head=$('#homeHead'),game=document.querySelector('.doorGame');
- if(hp)hp.classList.remove('intro','showFilm','filmConvert','showGame','showStats','quickIn','gameReady','pcDark','pcDarkOut','headOff','bgPaused');
+ if(hp){hp.classList.remove('intro','showFilm','filmConvert','showGame','showStats','bareStats','frameIn','gameReady','pcDark','pcDarkOut','headOff','bgPaused','leaving');hp.style.opacity=''}
  if(head){head.style.transition='';head.style.transform=''}
  if(game){game.classList.remove('gameTeleportOut','gameSlotWait','gameTeleportIn');game.style.transform='';game.style.zIndex='';game.style.transition='';game.style.removeProperty('--stageDy')}
  document.body.classList.remove('introLock','introBoot');
@@ -1731,30 +1740,33 @@ function clearPortalIntro(){
 /* 自然播完：數字已在數據條登場時唯一跳過，不重跑、不重充能 */
 function finishPortalIntro(){
  window.scrollTo(0,0);
- clearPortalIntro();hasVisitedPortalIntro=true;
+ clearPortalIntro(true); /* 手機跳數在收尾後 0.1s 才跑完，不可取消 */
  if(!statsCounted)animateHomeNums();
  let b=$('#enterBar');if(b&&!b.classList.contains('charge'))restartEnterBar('holo');
  scheduleEnterStandby(4000);
 }
-/* 點空白跳過／旋轉中斷：直接收斂最終畫面、數字靜態不重跳、停在最頂端 */
-function skipPortalIntro(){
- cancelAnimationFrame(homeRaf);
+/* 僅供元件缺失時的安全收斂（非點擊跳過）：直接顯示最終畫面 */
+function abortPortalIntro(){
  statsArmed=true;statsCounted=true;setHomeNumsStatic();
  window.scrollTo(0,0);
- clearPortalIntro();hasVisitedPortalIntro=true;
+ clearPortalIntro();
  restartEnterBar('holo');scheduleEnterStandby(4000);
 }
 function playPortalIntro(){
  let hp=$('#homePage'),head=$('#homeHead');
  let film=document.querySelector('.doorFilm'),game=document.querySelector('.doorGame');
- if(!hp||!head||!film||!game){skipPortalIntro();return}
+ if(!hp||!head||!film||!game){abortPortalIntro();return}
  const mobile=innerWidth<768;
+ /* 乾淨重置：清上輪計時器/rAF/臨時層，數字歸零，再從第 0 秒起跑 */
+ clearPortalIntro();cancelEnterStandby();
+ statsCounted=false;statsArmed=false;
+ document.querySelectorAll('.homeStat b[data-val]').forEach(el=>el.textContent='0');
  /* 全程鎖捲動、歸零頂端；元件保留文檔流（opacity/visibility 隱藏）才能精準 FLIP 量測 */
  window.scrollTo(0,0);
  hp.classList.add('intro');
  document.documentElement.classList.add('introLock');
  document.body.classList.add('introLock');
- let bar=$('#enterBar');if(bar)bar.classList.remove('charge','chargeSlow','chargeHolo','sweepNow');
+ let bar=$('#enterBar');if(bar)bar.classList.remove('charge','chargeSlow','chargeHolo','sweepNow','standby');
  /* 前置量測（第 0 毫秒）：標題真正垂直置中；手機遊戲門拉升至影視門同高主舞台 */
  let hr=head.getBoundingClientRect();
  let titleDy=Math.round(innerHeight/2-(hr.top+hr.height/2));
@@ -1809,12 +1821,15 @@ function playPortalIntro(){
   portalLater(4400,()=>restartEnterBar('holo'));
   portalLater(5250,()=>hp.classList.add('gameReady'));
   portalLater(5300,startFilmDoor);
-  portalLater(9250,()=>{
-   hp.classList.add('pcDarkOut');hp.classList.remove('pcDark','bgPaused','headOff');
-   hp.classList.add('showStats');animateHomeNums();
-   scheduleEnterStandby(4000);
+  /* 結尾四拍：影視門 3.95s 收筆（9250）→靜默 0.6s→裸字跳數 1.1s→停數同步亮邊框+主標題→+0.5s 退黑幕 */
+  portalLater(9850,()=>{
+   hp.classList.add('bareStats');
+   animateHomeNums(()=>{
+    hp.classList.add('frameIn');hp.classList.remove('headOff');
+    portalLater(880,()=>{hp.classList.add('pcDarkOut');hp.classList.remove('pcDark','bgPaused');scheduleEnterStandby(4000)});
+    portalLater(1500,finishPortalIntro);
+   });
   });
-  portalLater(10050,finishPortalIntro);
  }
 }
 function showHome(){
@@ -1823,20 +1838,14 @@ function showHome(){
  let hp=$('#homePage');if(hp){hp.classList.remove('leaving');hp.style.opacity=''}
  fillHome(true);window.scrollTo({top:0});
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
-  clearPortalIntro();hasVisitedPortalIntro=true;animateHomeNums();restartEnterBar();return;
+  clearPortalIntro();statsCounted=false;animateHomeNums();restartEnterBar();return;
  }
- if(!hasVisitedPortalIntro){playPortalIntro()}
- else{
-  clearPortalIntro();
-  if(hp){hp.classList.remove('quickIn');void hp.offsetWidth;hp.classList.add('quickIn');
-   portalLater(300,()=>hp.classList.remove('quickIn'))}
-  animateHomeNums();restartEnterBar();
- }
+ playPortalIntro();
 }
 function goRoute(h){
  let hp=$('#homePage');
  if(hp&&hp.classList.contains('intro'))hp.style.opacity='0';
- cancelEnterStandby();clearPortalIntro();hasVisitedPortalIntro=true;
+ cancelEnterStandby();clearPortalIntro();
  if(document.body.classList.contains('atHome')&&hp&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   hp.classList.add('leaving');setTimeout(()=>{location.hash=h},200);
  }else location.hash=h;
@@ -1850,14 +1859,12 @@ function route(initial){
  if(r.home)showHome();else showArea(r.area,r.sub,{initial:!!initial});
 }
 addEventListener('hashchange',()=>route(false));
-let portalW=innerWidth;
+let portalW=innerWidth,portalResizeT=0;
 addEventListener('resize',()=>{if(innerWidth!==portalW){portalW=innerWidth;
- if(document.body.classList.contains('atHome')&&$('#homePage')&&$('#homePage').classList.contains('intro'))skipPortalIntro()}});
+ /* 寬度改變（旋轉/跨斷點）不跳過：防抖後乾淨重播對應平台演出 */
+ if(document.body.classList.contains('atHome')&&$('#homePage')&&$('#homePage').classList.contains('intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  clearTimeout(portalResizeT);portalResizeT=setTimeout(()=>{if(document.body.classList.contains('atHome'))playPortalIntro()},250)}}});
 document.querySelector('.brand').addEventListener('click',()=>{location.hash='#home'});
-$('#homePage').addEventListener('click',e=>{
- let hp=$('#homePage');
- if(hp.classList.contains('intro')&&!e.target.closest('[data-route],button,a'))skipPortalIntro();
-});
 /* ===== 遊戲資料 ===== */
 const G=GDATA.games,R=GDATA.replays||[];
 const gCover=g=>BASE+'games-covers/'+g.coverId+'.jpg';
