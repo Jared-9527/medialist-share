@@ -106,6 +106,20 @@ textarea{resize:vertical}
 .suggest button:hover{background:rgba(212,175,55,.10)}
 .suggest small{color:var(--dim);font-size:12px;white-space:nowrap}
 @media(max-width:767px){.cap{min-height:34px;padding:6px 13px}}
+
+/* 跨裝置響應式體檢：僅尺寸/安全區，膠囊功能不動 */
+html,body{overflow-x:clip}
+body{min-height:100vh;min-height:100dvh}
+.sheet{top:4vh;top:4dvh}
+@media(min-width:900px){.sheet{width:min(520px,92vw);top:0}}
+@media(max-width:767px){
+ .sheet{top:3vh;top:3dvh;padding-left:16px;padding-right:16px}
+ .three{gap:8px}.two{gap:8px}
+ .addRow input{min-width:0}
+ header{padding-left:12px;padding-right:12px}
+ main{padding-left:12px;padding-right:12px}
+}
+.efoot{padding-bottom:calc(2px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
