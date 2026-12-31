@@ -1154,8 +1154,9 @@ body.atHome .homeBlackout{display:block}
 .filmFlash::after{width:2px;height:100%;transform:translate(-50%,-50%);background:linear-gradient(180deg,transparent,#FFF6E2,transparent)}
 #homePage.intro.showFilm.filmConvert .filmFlash{animation:filmFlash .5s cubic-bezier(.22,1,.36,1) forwards}
 @keyframes filmFlash{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}22%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.55)}}
-#homePage.intro.showFilm .doorFilm .doorCta i{transform:scaleX(0);transform-origin:left;animation:filmCtaLine .35s cubic-bezier(.22,1,.36,1) 2.4s forwards}
-@keyframes filmCtaLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.filmGhost .doorLinks,.filmGhost .doorCta{visibility:hidden}
+#homePage.intro.showFilm .doorFilm .doorCta{will-change:opacity;transform:translateZ(0)}
+#homePage.intro.showFilm .doorFilm .doorCta i{transform:scaleX(0);transform-origin:left}
 #homePage.intro .doorGame{position:relative;transform-origin:50% 50%}
 #homePage.intro.showGame .doorGame{opacity:1}
 .doorGameInner{position:relative}
@@ -1564,7 +1565,7 @@ function startDecode(){
   if(p>=1)stopDecode(true);
  },40);
 }
-/* 影視門四拍底片顯影：暗幕殘影→紅金光刃掃描→紅金描框→淬鍊香檳金（總長 2.75s） */
+/* 影視門四拍底片顯影：紅金溢出跳格→光刃勻速慢掃逐行顯影→三標籤依序柔亮→描框星芒淬鍊香檳金（總長 3.95s） */
 let filmRaf=0;
 function bezierEase(x1,y1,x2,y2){return function(p){
  if(p<=0)return 0;if(p>=1)return 1;
@@ -1572,7 +1573,7 @@ function bezierEase(x1,y1,x2,y2){return function(p){
  for(let i=0;i<24;i++){let u=1-t,x=3*u*u*t*x1+3*u*t*t*x2+t*t*t;if(x<p)lo=t;else hi=t;t=(lo+hi)/2}
  let u=1-t;return 3*u*u*t*y1+3*u*t*t*y2+t*t*t;
 }}
-const filmEase=bezierEase(.22,1,.36,1),bladeEase=bezierEase(.37,0,.25,1);
+const filmEase=bezierEase(.22,1,.36,1),bladeEase=p=>Math.min(1,Math.max(0,p)); /* 光刃真線性勻速，逐行等速顯影 */
 function cancelFilmDoor(){
  if(filmRaf){cancelAnimationFrame(filmRaf);filmRaf=0}
  let hp=$('#homePage'),film=document.querySelector('.doorFilm');
@@ -1580,7 +1581,8 @@ function cancelFilmDoor(){
  if(!film)return;
  film.querySelectorAll('.filmVeil,.filmPanel,.filmGhost,.filmBlade,.filmFrame,.filmFlash').forEach(el=>{el.style.opacity='';el.style.transform='';el.style.clipPath=''});
  let real=film.querySelector('.filmReal');
- if(real){real.style.clipPath='';real.style.filter=''}
+ if(real){real.style.clipPath='';real.style.filter='';
+  real.querySelectorAll('.doorIcon,h2,.doorEn,.doorDesc,.doorLinks button,.doorCta,.doorCta i').forEach(el=>{el.style.opacity='';el.style.transform='';el.style.filter='';el.style.boxShadow='';el.style.borderColor=''})}
  let ghost=film.querySelector('.filmGhost');if(ghost)ghost.innerHTML='';
  film.querySelectorAll('.filmBeam').forEach(r=>{r.removeAttribute('stroke-dasharray');r.removeAttribute('stroke-dashoffset')});
 }
@@ -1591,16 +1593,25 @@ function startFilmDoor(){
  let veil=film.querySelector('.filmVeil'),panel=film.querySelector('.filmPanel'),
      ghost=film.querySelector('.filmGhost'),real=film.querySelector('.filmReal'),
      blade=film.querySelector('.filmBlade'),frame=film.querySelector('.filmFrame'),
-     beams=[...film.querySelectorAll('.filmBeam')];
- /* 殘影層：複製真實內容（動態部數已填入），去 id/路由、不可點 */
+     beams=[...film.querySelectorAll('.filmBeam')],
+     btns=real?[...real.querySelectorAll('.doorLinks button')]:[],
+     cta=real?real.querySelector('.doorCta'):null,
+     ctaLine=cta?cta.querySelector('i'):null,
+     lines=real?[real.querySelector('.doorIcon'),real.querySelector('h2'),real.querySelector('.doorEn'),real.querySelector('.doorDesc')].filter(Boolean):[];
+ /* 殘影層：複製上半文字區（動態部數已填入），去 id/路由；標籤與 CTA 不參與掃描、殘影不呈現 */
  if(ghost&&real){
   ghost.innerHTML=real.innerHTML;
   ghost.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
   ghost.querySelectorAll('[data-route]').forEach(el=>el.removeAttribute('data-route'));
   ghost.querySelectorAll('button').forEach(b=>{b.tabIndex=-1;b.setAttribute('aria-hidden','true')});
+  ghost.querySelectorAll('.doorLinks,.doorCta').forEach(el=>el.style.visibility='hidden');
  }
- const H=film.offsetHeight||300;
- /* 起始狀態先寫入再亮門：實像全裁、殘影全露、容器本身可見 */
+ const filmTop=film.getBoundingClientRect().top,H=film.offsetHeight||300;
+ const desc=real?real.querySelector('.doorDesc'):null;
+ const scanEnd=desc?Math.min(H,desc.getBoundingClientRect().bottom-filmTop+6):H*.6;
+ const lineBottoms=lines.map(el=>el.getBoundingClientRect().bottom-filmTop);
+ const warmZone=scanEnd/1600*180; /* 顯影後 180ms 紅金餘溫 */
+ /* 起始狀態先寫入再亮門：實像全裁、殘影全露、標籤/CTA 隔離、容器本身可見 */
  if(real)real.style.clipPath='inset(0% 0% 100% 0%)';
  if(ghost){ghost.style.clipPath='inset(0% -25% -25% -25%)';ghost.style.opacity='0';ghost.style.transform='translateY(0) scaleY(1.42) scaleX(.96)'}
  if(veil)veil.style.opacity='0';
@@ -1608,55 +1619,75 @@ function startFilmDoor(){
  if(blade){blade.style.opacity='0';blade.style.transform='translateY(0px)'}
  if(frame)frame.style.opacity='0';
  beams.forEach(b=>b.setAttribute('stroke-dasharray','0 100'));
+ btns.forEach(b=>{b.style.opacity='0';b.style.transform='translateY(6px)'});
+ if(cta)cta.style.opacity='0';
+ if(ctaLine)ctaLine.style.transform='scaleX(0)';
  hp.classList.add('showFilm');
- const twitch=[[150,0],[215,-10],[285,7],[355,-5],[425,4],[500,0]];
+ const twitch=[[180,0],[260,-10],[350,7],[440,-5],[530,4],[620,0]];
  function twitchY(t){
-  if(t<=150||t>=500)return 0;
+  if(t<=180||t>=620)return 0;
   for(let i=1;i<twitch.length;i++){if(t<=twitch[i][0]){let[a,ya]=twitch[i-1],[b,yb]=twitch[i];return ya+(yb-ya)*((t-a)/(b-a))}}
   return 0;
  }
- const t0=performance.now();let converted=false;
+ const t0=performance.now();let converted=false,scanDone=false;
  function frameStep(now){
   let t=now-t0;
-  /* 第一拍：暗幕沉降＋殘影現身＋垂直跳格 */
-  if(veil&&t<2350)veil.style.opacity=filmEase(Math.min(1,t/550)).toFixed(3);
-  if(ghost&&t<1700){
+  /* 拍點1（0–0.7s）：暗幕沉降＋大面積紅金殘影溢出＋垂直跳格 */
+  if(veil&&t<3550)veil.style.opacity=filmEase(Math.min(1,t/550)).toFixed(3);
+  if(ghost&&t<2300){
    ghost.style.opacity=filmEase(Math.min(1,t/300)).toFixed(3);
-   let breathe=1.42+Math.sin(Math.min(1,Math.max(0,(t-150)/350))*Math.PI*2)*.05;
-   ghost.style.transform='translateY('+twitchY(t).toFixed(1)+'px) scaleY('+(t<500?breathe:1.42).toFixed(3)+') scaleX(.96)';
+   let breathe=1.42+Math.sin(Math.min(1,Math.max(0,(t-180)/440))*Math.PI*2)*.05;
+   ghost.style.transform='translateY('+twitchY(t).toFixed(1)+'px) scaleY('+(t<620?breathe:1.42).toFixed(3)+') scaleX(.96)';
   }
-  /* 第二拍：紅金光刃由上往下掃描顯影 */
-  if(t>=500&&t<1750){
-   let P=bladeEase(Math.min(1,(t-500)/1200))*100;
-   if(blade){blade.style.opacity=t<600?((t-500)/100).toFixed(3):(t>1650?Math.max(0,1-(t-1650)/100).toFixed(3):'1');
-    blade.style.transform='translateY('+(P/100*H).toFixed(1)+'px)'}
-   if(real){real.style.clipPath='inset(0% 0% '+(100-P).toFixed(2)+'% 0%)';
-    real.style.filter='drop-shadow(0 3px 7px rgba(220,104,75,.35))'}
-   if(ghost)ghost.style.clipPath='inset('+P.toFixed(2)+'% -25% -25% -25%)';
-   if(P>=100){if(real){real.style.clipPath='';real.style.filter=''}if(ghost){ghost.style.opacity='0';ghost.style.clipPath=''}}
+  /* 拍點2（0.7–2.3s）：紅金光刃 1.6s 勻速慢掃，逐行顯影文字區 */
+  if(t>=700&&t<2300){
+   let P=bladeEase(Math.min(1,(t-700)/1600)),bladeY=P*scanEnd,pct=bladeY/H*100;
+   if(blade){blade.style.opacity=t<800?((t-700)/100).toFixed(3):(t>2200?Math.max(0,1-(t-2200)/100).toFixed(3):'1');
+    blade.style.transform='translateY('+bladeY.toFixed(1)+'px)'}
+   if(real)real.style.clipPath='inset(0% 0% '+(100-pct).toFixed(2)+'% 0%)';
+   if(ghost)ghost.style.clipPath='inset('+pct.toFixed(2)+'% -25% -25% -25%)';
+   lines.forEach((el,i)=>{let d=bladeY-lineBottoms[i];
+    el.style.filter=(d>=0&&d<warmZone)?'drop-shadow(0 2px 7px rgba(220,104,75,'+(.55*(1-d/warmZone)).toFixed(3)+'))':''});
   }
-  if(t>=1700){if(real&&(real.style.clipPath||real.style.filter)){real.style.clipPath='';real.style.filter=''}
-   if(ghost&&ghost.style.opacity!=='0'){ghost.style.opacity='0';ghost.style.clipPath=''}
-   if(blade&&t>=1750)blade.style.opacity='0'}
-  /* 第三拍：紅金雙光束由下往上描框（毛玻璃尚未浮現） */
-  if(t>=1650){
-   let len=filmEase(Math.min(1,(t-1650)/650))*100;
+  if(t>=2300&&!scanDone){scanDone=true;
+   if(real)real.style.clipPath='';
+   lines.forEach(el=>el.style.filter='');
+   if(ghost){ghost.style.opacity='0';ghost.style.clipPath=''}
+   if(blade)blade.style.opacity='0'}
+  /* 拍點3（2.35–2.85s）：停頓斷點後三標籤由左至右依序紅金柔亮 */
+  btns.forEach((b,i)=>{
+   let p=Math.min(1,Math.max(0,(t-(2350+i*150))/280)),e=filmEase(p);
+   if(p>=1){b.style.opacity='1';b.style.transform='';b.style.boxShadow='';b.style.borderColor=''}
+   else if(p>0){b.style.opacity=e.toFixed(3);b.style.transform='translateY('+(6*(1-e)).toFixed(2)+'px)';
+    b.style.borderColor='rgba(220,104,75,'+(.4+.5*(1-e)).toFixed(3)+')';
+    b.style.boxShadow='0 0 12px rgba(220,104,75,'+(.5*(1-e)).toFixed(3)+')'}
+  });
+  /* 拍點4（2.85–3.95s）：紅金描框→星芒轉香檳金→毛玻璃落底→CTA 與細金線收筆 */
+  if(t>=2850){
+   let len=filmEase(Math.min(1,(t-2850)/700))*100;
    if(frame)frame.style.opacity='1';
    beams.forEach(b=>b.setAttribute('stroke-dasharray',len.toFixed(2)+' 100'));
   }
-  /* 第四拍：合龍閃光轉香檳金＋毛玻璃落底＋暗幕淡出 */
-  if(t>=2300&&!converted){converted=true;hp.classList.add('filmConvert')}
-  if(t>=2350){
-   let p=filmEase(Math.min(1,(t-2350)/350));
+  if(t>=3550&&!converted){converted=true;hp.classList.add('filmConvert')}
+  if(t>=3550){
+   let p=filmEase(Math.min(1,(t-3550)/350));
    if(panel)panel.style.opacity=p.toFixed(3);
    if(veil)veil.style.opacity=(1-p).toFixed(3);
   }
-  if(t<2750)filmRaf=requestAnimationFrame(frameStep);
+  if(t>=3600){
+   let p=filmEase(Math.min(1,(t-3600)/350));
+   if(cta)cta.style.opacity=p>=1?'1':p.toFixed(3); /* 浮現後只增不減、鎖定 1，零閃爍 */
+   if(ctaLine)ctaLine.style.transform='scaleX('+p.toFixed(3)+')';
+  }
+  if(t<3950)filmRaf=requestAnimationFrame(frameStep);
   else{filmRaf=0;
    if(ghost){ghost.style.opacity='0';ghost.innerHTML=''}
    if(blade)blade.style.opacity='0';
    if(veil)veil.style.opacity='0';
-   if(real){real.style.clipPath='';real.style.filter=''}
+   if(panel)panel.style.opacity='1';
+   if(real)real.style.clipPath='';
+   if(cta)cta.style.opacity='1';
+   if(ctaLine)ctaLine.style.transform='scaleX(1)';
   }
  }
  filmRaf=requestAnimationFrame(frameStep);
@@ -1735,8 +1766,8 @@ function playPortalIntro(){
   portalLater(6250,()=>{game.classList.remove('gameTeleportOut');game.classList.add('gameSlotWait');game.style.transition='none';game.style.transform='';game.style.zIndex='';game.style.removeProperty('--stageDy')});
   portalLater(6400,()=>{game.classList.remove('gameSlotWait');void game.offsetWidth;game.classList.add('gameTeleportIn')});
   portalLater(6600,startFilmDoor);
-  portalLater(9350,()=>{hp.classList.add('showStats');animateHomeNums()});
-  portalLater(10450,finishPortalIntro);
+  portalLater(10350,()=>{hp.classList.add('showStats');animateHomeNums()});
+  portalLater(11350,finishPortalIntro);
  }else{
   /* PC 雙切暗劇場：背景→關燈→再亮背景→再關燈→遊戲→影視→背景回歸 */
   portalLater(1040,centerTitle);
@@ -1752,12 +1783,12 @@ function playPortalIntro(){
   portalLater(4400,()=>restartEnterBar('holo'));
   portalLater(5250,()=>hp.classList.add('gameReady'));
   portalLater(5300,startFilmDoor);
-  portalLater(8050,()=>{
+  portalLater(9250,()=>{
    hp.classList.add('pcDarkOut');hp.classList.remove('pcDark','bgPaused','headOff');
    hp.classList.add('showStats');animateHomeNums();
    scheduleEnterStandby(4000);
   });
-  portalLater(8850,finishPortalIntro);
+  portalLater(10050,finishPortalIntro);
  }
 }
 function showHome(){
