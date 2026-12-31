@@ -1075,10 +1075,10 @@ body.atHome #homePage{display:block}
 body.atHome .homeBg{display:block}
 body:not(.atHome) .homeBg .homeRow{animation-play-state:paused}
 .homeWall{position:absolute;top:50%;left:50%;width:220vmax;height:220vmax;display:flex;flex-direction:column;justify-content:center;gap:14px;transform:translate(-50%,-50%) perspective(1200px) rotateX(calc(18deg + var(--tiltX,0deg))) rotateZ(calc(-12deg + var(--tiltY,0deg)));transform-origin:50% 50%;filter:grayscale(72%) contrast(1.06) brightness(.68)}
-.homeRow{display:flex;width:max-content;will-change:transform;animation:homeFlow 78s linear infinite}
+.homeRow{display:flex;width:max-content;align-self:center;will-change:transform;animation:homeFlow 78s linear infinite}
 .homeRow.rev{animation-direction:reverse}
 .homeRowSet{display:flex;gap:14px;padding-right:14px}
-.homeRow img{width:150px;aspect-ratio:2/3;object-fit:cover;border-radius:6px;flex:none;background:#1a1a1a}
+.homeRow img{width:150px;aspect-ratio:2/3;object-fit:cover;border-radius:6px;flex:none;background:#1a1a1a;opacity:0;transition:opacity .6s ease}
 @keyframes homeFlow{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 .homeVeil{position:fixed;inset:0;z-index:1;pointer-events:none;display:none;background:radial-gradient(ellipse 78% 68% at 50% 42%,rgba(11,12,14,.38),rgba(11,12,14,.68) 82%),linear-gradient(180deg,rgba(11,12,14,.42),rgba(11,12,14,.16) 40%,rgba(11,12,14,.58))}
 body.atHome .homeVeil{display:block}
@@ -1517,54 +1517,41 @@ function fillHome(forceWall){
  if(!(typeof decodeTimer!=='undefined'&&decodeTimer))$('#homeGameDesc').textContent=`${G.length} 款 Steam 收藏、${gTotalH.toLocaleString()} 小時。最近遊玩、海報牆即時篩選，還有 ${yrTxt}。`;
 }
 
-/* ===== 入口 3D 海報牆：每次進入口隨機抽 50 張（影視 SSS→SS→S 優先、遊戲時數優先），僅入口頁顯示 ===== */
-let homeWallSig='',homeWallPool=null;
-function drawHomeWallPool(){
- const rankW={'SSS':7,'SS':6,'S':5,'A+':4,'A':3,'B':2,'C':1};
- const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
- /* 影視候選池：SSS+SS+S 優先，不足 25 再往下一個評級擴 */
- const filmsAll=T.filter(t=>t.coverThumb).sort((a,b)=>((rankW[b.rating]||0)-(rankW[a.rating]||0))||((b.imdbRating||0)-(a.imdbRating||0)));
- let filmPool=filmsAll.filter(t=>(rankW[t.rating]||0)>=5);
- if(filmPool.length<25)filmPool=filmsAll.slice(0,Math.max(25,filmPool.length));
- /* 遊戲候選池：時數前 70 優先 */
- const gamePool=[...G].filter(g=>g.coverId&&g.playtimeMinutes>0).sort((a,b)=>b.playtimeMinutes-a.playtimeMinutes).slice(0,70);
- const films=shuffle(filmPool).slice(0,25).map(t=>t.coverThumb);
- const games=shuffle(gamePool).slice(0,25).map(g=>gCover(g));
- const mix=[];for(let i=0;i<Math.max(films.length,games.length);i++){if(films[i])mix.push(films[i]);if(games[i])mix.push(games[i])}
- return [...new Set(mix)];
+/* ===== 入口 3D 海報牆：全庫統一洗牌、8 排互斥發牌（跨排零重複），僅入口頁顯示 ===== */
+let homeWallSig='',homeWallDeck=null;
+function homeWallLibrary(){
+ /* 全庫：影視全部封面＋遊戲全部封面，依路徑去重；背景吃 200px 專用小縮圖，原圖僅作缺圖備援 */
+ const seen=new Set(),lib=[];
+ T.forEach(t=>{if(!t.coverThumb||seen.has(t.coverThumb))return;seen.add(t.coverThumb);
+  lib.push({wall:t.coverThumb.replace('covers/thumb/','covers/wall/'),orig:t.coverThumb})});
+ G.forEach(g=>{if(!g.coverId)return;const orig='games-covers/'+g.coverId+'.jpg';
+  if(seen.has(orig))return;seen.add(orig);
+  lib.push({wall:'games-covers/wall/'+g.coverId+'.webp',orig})});
+ return lib;
 }
 function buildHomeWall(forceRedraw){
  if(!T.length||typeof G==='undefined')return;
  const mobile=innerWidth<768;
- const vmax=Math.max(innerWidth,innerHeight);
  const pitch=mobile?114:164; /* 海報寬＋間距：手機 102+12／PC 150+14 */
- const perSet=Math.ceil(2.2*vmax/pitch)+1; /* 單一循環單元寬 > 220vmax 容器，左右永不露尾端 */
- const sig=(mobile?'m':'p')+':'+perSet;
- if(forceRedraw||!homeWallPool)homeWallPool=drawHomeWallPool();
- else if(sig===homeWallSig)return; /* resize 同尺寸不重抽、不閃爍，沿用本次 50 張 */
- const pool=homeWallPool;
- if(!pool.length)return;
- const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ /* 每排專屬張數：至少 11 張，且單組寬度須蓋滿傾斜後的可視跨度（寬×cos12°＋高×sin12°），超寬螢幕自動加張 */
+ const span=innerWidth*0.978+innerHeight*0.208;
+ const perRow=Math.max(11,Math.ceil(span/pitch));
+ const sig=(mobile?'m':'p')+':'+perRow;
+ if(forceRedraw||!homeWallDeck){
+  /* 每次進入口全庫重新洗牌，依序發牌給 8 排：跨排 100% 互斥 */
+  const deck=homeWallLibrary();
+  for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+  homeWallDeck=deck;
+ }else if(sig===homeWallSig)return; /* resize 同尺寸不重抽、不閃爍，沿用本次牌組 */
+ const deck=homeWallDeck;
+ if(deck.length<8)return;
  /* 視覺流速 px/s：PC 18–24 優雅慢流；手機約 2 倍（38–48），開場一眼看得出流動 */
  const speeds=mobile?[42,46,39,44,41,47,40,45]:[20,23,18,22,19,24,21,18.5];
- const setW=perSet*pitch;
- let html='',prev=null;
+ const setW=perRow*pitch;
+ let html='';
  for(let r=0;r<8;r++){
-  /* 每排從本次 50 張獨立洗牌取 perSet 張：單排不重複、相鄰不相同 */
-  let set=shuffle(pool);
-  while(set.length<perSet)set=set.concat(shuffle(pool));
-  set=set.slice(0,perSet);
-  for(let k=1;k<set.length;k++)if(set[k]===set[k-1]){const j=set.findIndex((v,i)=>i>k&&v!==set[k-1]&&v!==set[k+1]);if(j>0)[set[k],set[j]]=[set[j],set[k]]}
-  /* 上下同欄撞圖交換修復 */
-  if(prev)for(let k=0;k<set.length;k++){
-   if(set[k]!==prev[k])continue;
-   for(let j=k+1;j<set.length;j++){
-    if(prev[j]===set[k]||prev[k]===set[j]||set[j]===set[k-1]||set[j]===set[k+1])continue;
-    [set[k],set[j]]=[set[j],set[k]];break;
-   }
-  }
-  prev=set;
-  const imgs=set.map(src=>`<img src="${esc(src)}" alt="" draggable="false" decoding="async" onerror="this.style.visibility='hidden'">`).join('');
+  const set=deck.slice(r*perRow,(r+1)*perRow);
+  const imgs=set.map(p=>`<img src="${esc(p.wall)}" data-orig="${esc(p.orig)}" alt="" draggable="false" decoding="async" fetchpriority="low" onload="this.style.opacity=1" onerror="if(this.dataset.orig&&this.src.indexOf(this.dataset.orig)<0){this.src=this.dataset.orig}else{this.style.visibility='hidden'}">`).join('');
   html+=`<div class="homeRow${r%2?' rev':''}" style="animation-duration:${(setW/speeds[r]).toFixed(1)}s"><div class="homeRowSet">${imgs}</div><div class="homeRowSet" aria-hidden="true">${imgs}</div></div>`;
  }
  $('#homeWall').innerHTML=html;homeWallSig=sig;
