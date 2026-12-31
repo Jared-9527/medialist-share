@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark">
 <title>Jared 影視／遊戲記錄分享</title><meta property="og:title" content="Jared 影視記錄分享"><meta property="og:description" content="140 部影視作品的評分、簡評與回顧"><meta property="og:image" content="covers/large/1.webp">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -1229,6 +1229,48 @@ body.atHome .homeBlackout{display:block}
  .doorGame .doorCta i::before{transform:scaleX(1)}
  .doorGame .doorCta i.charge::before,.doorGame .doorCta i.charge::after,.doorGame .doorCta i.charge.sweepNow::after{animation:none}
 }
+
+/* ===== 跨裝置響應式體檢（2027-01-01）：僅尺寸/間距，不動動畫邏輯 ===== */
+html,body{overflow-x:clip}
+header{padding-top:calc(12px + env(safe-area-inset-top))}
+#themeBtn{bottom:calc(18px + env(safe-area-inset-bottom))}
+dialog{--dh:min(94vh,840px);--dh:min(94dvh,840px);max-height:96vh;max-height:96dvh}
+.closeBtn{width:42px;height:42px}
+.homeIn{min-height:100vh;min-height:100dvh;padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+.stSec,.stCard,.cols>*,.gCard,.card{min-width:0}
+.stBar .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:1023px){
+ header{padding-top:calc(10px + env(safe-area-inset-top))}
+ dialog{max-height:92vh;max-height:92dvh}
+ .closeBtn{top:calc(14px + env(safe-area-inset-top))}
+}
+@media(max-width:767px){
+ #fSelPanel{max-height:70vh;max-height:70dvh}
+ .homeIn{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+ .doorLinks button{min-height:36px}
+}
+@media(min-width:768px){
+ .homeTitle{font-size:clamp(38px,5vw,52px)}
+}
+@media(min-width:768px) and (max-height:860px){
+ .homeIn{padding-top:clamp(14px,2.6vh,36px);padding-bottom:calc(clamp(14px,2.6vh,36px) + env(safe-area-inset-bottom))}
+ .homeEyebrow{margin-bottom:clamp(6px,1.4vh,14px)}
+ .homeTitle{font-size:clamp(38px,6.4vh,52px)}
+ .doors{margin-top:clamp(14px,3vh,34px)}
+ .door{padding-top:clamp(18px,3.2vh,30px);padding-bottom:clamp(14px,2.6vh,24px)}
+ .doorGame{padding:0}
+ .doorGameInner{padding-top:clamp(18px,3.2vh,30px);padding-bottom:clamp(14px,2.6vh,24px)}
+ .doorIcon{margin-bottom:clamp(10px,2vh,20px)}
+ .doorDesc{margin:clamp(10px,2vh,18px) 0 clamp(12px,2.2vh,22px)}
+ .doorLinks{margin-bottom:clamp(14px,2.6vh,26px)}
+ .homeStats{margin-top:clamp(12px,2.2vh,20px)}
+ .homeStat{padding-top:clamp(12px,2.2vh,22px);padding-bottom:clamp(10px,2vh,18px)}
+ .homeStat b{font-size:clamp(26px,4.4vh,34px)}
+ .homeNote{margin-top:clamp(8px,1.6vh,16px)}
+}
+@media(min-width:1280px){
+ #grid{grid-template-columns:repeat(auto-fill,minmax(var(--cw,calc((100vw - 174px)/9)),1fr))}
+}
 </style></head><body><!-- v20261226-gate-fix --><script>if(!location.hash||location.hash==="#home"){document.body.classList.add("atHome");if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("introLock");document.body.classList.add("introLock","introBoot");setTimeout(()=>{if(document.body.classList.contains("introBoot")){document.body.classList.remove("introBoot","introLock");document.documentElement.classList.remove("introLock")}},4000)}}</script>
 <div id="soundGate" style="display:none"><div class="box"><div class="spk"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></div><p class="gateEyebrow">PRIVATE CINEMA</p><h2>部分內容會有聲音</h2><p>點開封面時，部分電影預告與動畫 OP 會自動播放。開啟聲音，體驗最完整；之後隨時能從右上角的喇叭靜音。</p><button class="gateMain" onclick="gate(true)">開啟聲音</button><button class="mute" onclick="gate(false)">靜音瀏覽</button></div></div>
 
@@ -1273,7 +1315,7 @@ body.atHome .homeBlackout{display:block}
 <section id="filmHud" aria-label="影視數據"><div class="hudCard filmHudCard"><b id="hudDone">—</b><span>WATCHED 已看完</span></div><div class="hudCard filmHudCard"><b id="hudWatching">—</b><span>WATCHING 觀看中</span></div><div class="hudCard filmHudCard"><b id="hudSss">—</b><span>SSS 神作</span></div></section>
 <section id="tab-wall">
 <div id="filterBar"><button id="collapseBtn" onclick="toggleFilters()">⇄ 篩選 <span id="collapseLabel">收合 ∧</span></button><span id="totalLabel">全部 140 部</span>
-<div class="widthCtl"><span>卡片寬度</span><input type="range" min="160" max="340" value="190" oninput="setCW(this.value)"><span id="cwVal">190px</span><button class="pillBtn" onclick="toggleView()" id="viewBtn">清單</button></div></div>
+<div class="widthCtl"><span>卡片寬度</span><input type="range" min="110" max="340" value="190" id="cwRange" oninput="setCW(this.value)"><span id="cwVal">190px</span><button class="pillBtn" onclick="toggleView()" id="viewBtn">清單</button></div></div>
 <div id="filters"><div id="filterRows"></div>
 <div class="frow" id="activeChips"></div>
 </div>
@@ -1338,7 +1380,10 @@ function toggleSound(){sound=!sound;localStorage.sound=sound?'1':'0';updSound()}
 function updSound(){$('#soundBtn').innerHTML=sound?'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>':'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 6 6M22 9l-6 6"/></svg>';$('#soundBtn').classList.toggle('muted',!sound)}
 updSound();
 function toggleTheme(){let l=document.body.classList.toggle('light');$('#themeBtn').textContent=l?'☾':'☀'}
-function setCW(v){document.documentElement.style.setProperty('--cw',v+'px');$('#cwVal').textContent=v+'px'}
+let cwTouched=false;
+function setCW(v){cwTouched=true;document.documentElement.style.setProperty('--cw',v+'px');$('#cwVal').textContent=v+'px'}
+function syncCWDefault(){if(cwTouched)return;let v=innerWidth>=1280?Math.round((innerWidth-174)/9):190;let r=$('#cwRange');if(r)r.value=v;$('#cwVal').textContent=v+'px'}
+syncCWDefault();addEventListener('resize',syncCWDefault);
 function toggleFilters(collapse){let f=$('#filters'),hide=collapse===true?true:f.style.display!=='none';f.style.display=hide?'none':'';$('#collapseLabel').textContent=hide?'展開 ∨':'收合 ∧'}
 const BASE='';fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{T=d;init()});
 function counts(key){let m={};T.forEach(t=>{(Array.isArray(t[key])?t[key]:[t[key]]).forEach(v=>{if(v)m[v]=(m[v]||0)+1})});return m}
