@@ -407,7 +407,6 @@ function openEditor(id){
   $("episodeMinutes").value=r.episodeMinutes??"";
   $("actors").value=(r.actors||[]).join("、");
   pickerExtra={category:new Set(),tags:new Set(),platforms:new Set()};
-  tagsExpanded=false;
   renderPickers();
   $("editor").classList.add("open");$("editor").setAttribute("aria-hidden","false");
   document.body.style.overflow="hidden";document.querySelector(".sheet").scrollTop=0;
@@ -455,7 +454,6 @@ window.addEventListener("beforeunload",e=>{if(edits.size){e.preventDefault();e.r
 /* ---------- 類別／標籤／平台膠囊選單（清單即時掃全站資料，不寫死） ---------- */
 const PICKER_FIELDS=["category","tags","platforms"];
 let pickerExtra={category:new Set(),tags:new Set(),platforms:new Set()}; // 本次編輯新建、尚未存檔的值
-let tagsExpanded=false;
 const isSingle=f=>f==="category";
 function curRecord(){return records.find(x=>x.id===curId);}
 function selectedOf(field){
@@ -525,21 +523,11 @@ function renderSuggestions(field){
 function renderPicker(field){
   const box=$("pick-"+field);if(!box)return;
   const sel=selectedOf(field), all=aggregate(field);
-  let visible=all, hidden=0;
-  if(field==="tags"&&!tagsExpanded&&all.length>24){
-    const top=new Set(all.slice(0,24).map(e=>e.value));
-    visible=all.filter(e=>top.has(e.value)||sel.includes(e.value));
-    hidden=all.length-visible.length;
-  }
-  box.innerHTML='<div class="caps">'+visible.map(e=>
+  box.innerHTML='<div class="caps">'+all.map(e=>
       '<button type="button" class="cap'+(sel.includes(e.value)?" on":"")+'" data-v="'+esc(e.value)+'">'+esc(e.value)+'</button>').join("")+
-    (field==="tags"&&hidden>0?'<button type="button" class="cap more" data-more="1">展開全部 (+'+hidden+')</button>':"")+
-    (field==="tags"&&tagsExpanded&&all.length>24?'<button type="button" class="cap more" data-more="0">收合</button>':"")+
     '</div><div class="addRow"><input type="text" class="addInput" placeholder="找不到？輸入後按 Enter 新增" autocomplete="off">'+
     '<button type="button" class="addOne">＋ 新增</button></div><div class="suggest"></div>';
   box.querySelectorAll(".cap[data-v]").forEach(b=>b.onclick=()=>{toggleValue(field,b.dataset.v);renderPicker(field);});
-  const more=box.querySelector(".cap[data-more]");
-  if(more)more.onclick=()=>{tagsExpanded=more.dataset.more==="1";renderPicker(field);};
   const input=box.querySelector(".addInput");
   input.addEventListener("input",()=>renderSuggestions(field));
   input.addEventListener("keydown",e=>{
