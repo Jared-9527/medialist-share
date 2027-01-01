@@ -547,7 +547,7 @@ document.addEventListener("click",e=>{
 /* ---------- 新增一部 ---------- */
 function blankRecord(){
   const now=new Date();
-  const today=now.getFullYear()+"/"+(now.getMonth()+1)+"/"+now.getDate();
+  const today=now.getFullYear()+"/"+String(now.getMonth()+1).padStart(2,"0")+"/"+String(now.getDate()).padStart(2,"0");
   const maxId=records.reduce((m,r)=>Math.max(m,r.id),0);
   const minSort=records.reduce((m,r)=>Math.min(m,r.sortOrder??0),0);
   // 欄位與順序跟 data.json 現有紀錄完全一致；封面／IMDb／預告先留空，之後請 Muse 補
