@@ -576,6 +576,14 @@ body:not(.gameArea) .chip:hover{border-color:rgba(245,176,65,.45);color:#f6f0e6;
 body:not(.gameArea) .chip.on{background:#f5b041;color:#1c1408!important;-webkit-text-fill-color:#1c1408!important;border-color:#f5b041;box-shadow:none;font-weight:700}
 body.light:not(.gameArea) .chip{background:#ece3d0;border-color:rgba(120,95,40,.18)}
 body.light:not(.gameArea) .chip.on{background:#b8860b;color:#fffaf0!important;-webkit-text-fill-color:#fffaf0!important;border-color:#b8860b;box-shadow:none}
+/* 跨列關聯紅框：玫瑰酒紅（呼應影視門暗紅金），無關聯收斂透明度 */
+body:not(.gameArea) .chip{transition:color .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease,opacity .2s ease}
+body:not(.gameArea) .chip.rel{border-color:rgba(212,82,88,.85);background:rgba(165,38,46,.10);color:#f3e6e6;box-shadow:0 0 8px rgba(190,52,62,.28),inset 0 0 6px rgba(190,52,62,.12)}
+body:not(.gameArea) .chip.rel:hover{border-color:rgba(228,108,115,.95);background:rgba(165,38,46,.17);color:#fbf0f0;box-shadow:0 0 12px rgba(190,52,62,.40),inset 0 0 8px rgba(190,52,62,.18)}
+body:not(.gameArea) .chip.dim{opacity:.5}
+body:not(.gameArea) .chip.dim:hover{opacity:.78}
+body.light:not(.gameArea) .chip.rel{border-color:rgba(178,58,66,.8);background:rgba(165,38,46,.07);color:#7c2027;box-shadow:0 0 8px rgba(190,52,62,.16),inset 0 0 6px rgba(190,52,62,.07)}
+body.light:not(.gameArea) .chip.rel:hover{border-color:rgba(178,58,66,.95);background:rgba(165,38,46,.12);color:#6d1a21}
 body:not(.gameArea) #filters select,body:not(.gameArea) .search input{border-radius:999px;background:rgba(255,248,235,.045);border:1px solid rgba(255,240,214,.12);box-shadow:none}
 body:not(.gameArea) .search input:focus,body:not(.gameArea) #filters select:focus{border-color:rgba(245,176,65,.55);box-shadow:none;outline:none}
 body.light:not(.gameArea) #filters select,body.light:not(.gameArea) .search input{background:rgba(255,255,255,.82);border-color:rgba(120,95,40,.22)}
@@ -628,14 +636,21 @@ body.light:not(.gameArea) .fSelBtn.hasVal{color:#7a5806;border-color:rgba(184,13
 .fTagOpt{appearance:none;font-family:inherit;font-size:14px;cursor:pointer;display:inline-flex;align-items:baseline;gap:6px;padding:7px 13px;border-radius:999px;background:rgba(245,176,65,.08);border:1px solid rgba(245,176,65,.20);color:#e8cf8f;transition:border-color .15s,background .15s,color .15s}
 .fTagOpt:hover{border-color:rgba(212,175,55,.55)}
 .fTagOpt .cnt{font-size:11.5px;color:#8c8275;font-variant-numeric:tabular-nums}
-.fTagOpt.on{background:rgba(212,175,55,.16);border-color:#d4af37;color:#f7e3a1;box-shadow:inset 0 0 0 1px rgba(212,175,55,.35)}
-.fTagOpt.on .cnt{color:#cbb27a}
+.fTagOpt{transition:border-color .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease,opacity .2s ease}
+.fTagOpt.on{background:#f5b041;border-color:#f5b041;color:#1c1408;font-weight:700;box-shadow:none}
+.fTagOpt.on .cnt{color:rgba(28,20,8,.62)}
+.fTagOpt.rel{border-color:rgba(212,82,88,.85);background:rgba(165,38,46,.10);color:#f3e6e6;box-shadow:0 0 8px rgba(190,52,62,.28),inset 0 0 6px rgba(190,52,62,.12)}
+.fTagOpt.rel:hover{border-color:rgba(228,108,115,.95);background:rgba(165,38,46,.17);color:#fbf0f0}
+.fTagOpt.dim{opacity:.5}
+.fTagOpt.dim:hover{opacity:.78}
 body.light #fSelPanel{background:#fffaf0;border-color:rgba(184,134,11,.35);color:#221c12}
 body.light .fSelOpt{color:#33291a;border-bottom-color:rgba(120,95,40,.10)}
 body.light .fSelOpt:hover{background:rgba(184,134,11,.07)}
 body.light .fSelOpt.on{background:rgba(184,134,11,.13);border-color:rgba(184,134,11,.55);color:#7a5806}
 body.light .fTagOpt{background:rgba(184,134,11,.08);border-color:rgba(184,134,11,.28);color:#7a5806}
-body.light .fTagOpt.on{background:rgba(184,134,11,.16);border-color:#b8860b;color:#5f4504}
+body.light .fTagOpt.on{background:#b8860b;border-color:#b8860b;color:#fffaf0}
+body.light .fTagOpt.on .cnt{color:rgba(255,250,240,.7)}
+body.light .fTagOpt.rel{border-color:rgba(178,58,66,.8);background:rgba(165,38,46,.07);color:#7c2027;box-shadow:0 0 8px rgba(190,52,62,.16),inset 0 0 6px rgba(190,52,62,.07)}
 @media(min-width:768px){.fSelBody{max-height:360px}}
 /* PC 標籤全列膠囊、不用選單；手機維持選單抽屜 */
 .tagPills,.tagAll{display:none}
@@ -1376,7 +1391,7 @@ dialog{--dh:min(94vh,840px);--dh:min(94dvh,840px);max-height:96vh;max-height:96d
 <script src="games-data.js"></script>
 <script>
 let filmSubtitle='已看完 113 部・觀看中 5 部・SSS 神作 14 部',gameSubtitle='',area='film',sub={film:'wall',game:'grecent'};
-let T=[],sound=(function(){try{return localStorage.sound!=='0'}catch(e){return true}})(),filters={rating:new Set(),category:new Set(),status:new Set()},tagFilter='',yearFilter='',platformFilter='',sortMode='finish';
+let T=[],sound=(function(){try{return localStorage.sound!=='0'}catch(e){return true}})(),filters={rating:new Set(),category:new Set(),status:new Set(),tags:new Set()},yearFilter='',platformFilter='',sortMode='finish';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function gate(v){sound=v;localStorage.sound=v?'1':'0';sessionStorage.gateDone=1;$('#soundGate').style.display='none';updSound()}
 function toggleSound(){sound=!sound;localStorage.sound=sound?'1':'0';updSound()}
@@ -1400,40 +1415,41 @@ function init(){
   html+=`<div class="frow${k==='status'?' statusRow':''}"><span class="flabel">${label}</span><button class="chip on" data-all="${k}">${allLabel}</button>`+keys.map(v=>`<button class="chip" data-k="${k}" data-v="${esc(v)}">${esc(v)}</button>`).join('')+'</div>';
   if(k==='category'){let tc=counts('tags');
    FILM_OPTS.tag=Object.keys(tc).sort((a,b)=>tc[b]-tc[a]).map(v=>({v,label:'#'+v,cnt:tc[v]}));
-   html+=`<div class="frow"><span class="flabel">標籤</span><button type="button" class="fSelBtn" id="tagSelBtn" aria-haspopup="listbox" aria-expanded="false" onclick="openFilmSel('tag',this)"><span class="fSelVal">全部標籤</span><span class="fSelChev">▾</span></button><button type="button" class="chip tagChip tagAll on" data-v="" onclick="pickFilmSel('tag','')">全部標籤</button><span class="tagPills">`+FILM_OPTS.tag.map(o=>`<button type="button" class="chip tagChip" data-v="${esc(o.v)}" onclick="pickFilmSel('tag',this.dataset.v)">#${esc(o.v)}<span class="cnt">${o.cnt}</span></button>`).join('')+'</span></div>'}
+   html+=`<div class="frow"><span class="flabel">標籤</span><button type="button" class="fSelBtn" id="tagSelBtn" aria-haspopup="listbox" aria-expanded="false" onclick="openFilmSel('tag',this)"><span class="fSelVal">全部標籤</span><span class="fSelChev">▾</span></button><button type="button" class="chip tagChip tagAll on" data-all="tags">全部標籤</button><span class="tagPills">`+FILM_OPTS.tag.map(o=>`<button type="button" class="chip tagChip" data-k="tags" data-v="${esc(o.v)}">#${esc(o.v)}<span class="cnt">${o.cnt}</span></button>`).join('')+'</span></div>'}
  });
  html+='<div class="frow selectRow">'+[['year','年份'],['platform','平台'],['sort','排序・看完新到舊']].map(([k,l])=>`<button type="button" class="fSelBtn" id="${k}SelBtn" aria-label="${l}" aria-haspopup="listbox" aria-expanded="false" onclick="openFilmSel('${k}',this)"><span class="fSelVal">${l}</span><span class="fSelChev">▾</span></button>`).join('')+'</div>';
  $('#filterRows').innerHTML=html;
- document.querySelectorAll('.chip[data-k]').forEach(b=>b.onclick=()=>{let s=filters[b.dataset.k];s.has(b.dataset.v)?s.delete(b.dataset.v):s.add(b.dataset.v);syncChips();render()});
- document.querySelectorAll('.chip[data-all]').forEach(b=>b.onclick=()=>{filters[b.dataset.all].clear();syncChips();render()});
+ document.querySelectorAll('.chip[data-k]').forEach(b=>b.onclick=()=>pickDim(b.dataset.k,b.dataset.v));
+ document.querySelectorAll('.chip[data-all]').forEach(b=>b.onclick=()=>pickDim(b.dataset.all,''));
  let yc={};T.forEach(t=>{let y=(t.premiere||'').slice(0,4);if(y)yc[y]=(yc[y]||0)+1});
  FILM_OPTS.year=Object.keys(yc).sort().reverse().map(y=>({v:y,label:y,cnt:yc[y]}));
  let pc=counts('platforms');FILM_OPTS.platform=Object.keys(pc).sort().map(p=>({v:p,label:p,cnt:pc[p]}));
- $('#q').oninput=render;syncFilmSels();
+ $('#q').oninput=render;syncChips();syncFilmSels();
  render();sss();stats();paintGold();fillHome();if(statsArmed)animateHomeNums();
 }
 
 /* ===== 影視自訂選單元件（標籤膠囊／年份／平台／排序） ===== */
 const FILM_OPTS={tag:[],year:[],platform:[],sort:[{v:'finish',label:'排序・看完新到舊'},{v:'rating',label:'評分高到低'},{v:'imdb',label:'IMDb 高到低'},{v:'premiere',label:'首播新到舊'}]};
-const FILM_SEL={tag:{title:'選擇標籤',all:'全部標籤',get:()=>tagFilter,set:v=>tagFilter=v,btn:()=>$('#tagSelBtn'),disp:v=>v?'#'+v:'全部標籤'},
+const FILM_SEL={tag:{title:'選擇標籤',all:'全部標籤',btn:()=>$('#tagSelBtn')},
  year:{title:'選擇年份',all:'全部年份',get:()=>yearFilter,set:v=>yearFilter=v,btn:()=>$('#yearSelBtn'),disp:v=>v||'年份'},
  platform:{title:'選擇平台',all:'全部平台',get:()=>platformFilter,set:v=>platformFilter=v,btn:()=>$('#platformSelBtn'),disp:v=>v||'平台'},
  sort:{title:'選擇排序',all:null,get:()=>sortMode,set:v=>sortMode=v,btn:()=>$('#sortSelBtn'),disp:v=>(FILM_OPTS.sort.find(o=>o.v===v)||{}).label||'排序'}};
 let fSelOpenKey=null,fSelOpenAt=0,fSelW=innerWidth;
-function syncFilmSels(){Object.values(FILM_SEL).forEach(c=>{let b=c.btn();if(!b)return;let v=c.get();b.querySelector('.fSelVal').textContent=c.disp(v);b.classList.toggle('hasVal',!!v&&v!=='finish')});document.querySelectorAll('.tagChip').forEach(b=>b.classList.toggle('on',b.dataset.v===tagFilter))}
+function syncFilmSels(){['year','platform','sort'].forEach(k=>{let c=FILM_SEL[k],b=c.btn();if(!b)return;let v=c.get();b.querySelector('.fSelVal').textContent=c.disp(v);b.classList.toggle('hasVal',!!v&&v!=='finish')});
+ let tb=$('#tagSelBtn');if(tb){let a=[...filters.tags];tb.querySelector('.fSelVal').textContent=a.length?(a.length===1?'#'+a[0]:'#'+a[0]+' +'+(a.length-1)):'全部標籤';tb.classList.toggle('hasVal',a.length>0)}}
 function closeFilmSel(){let bd=$('#fSelBackdrop'),pn=$('#fSelPanel');if(bd)bd.remove();if(pn)pn.remove();document.querySelectorAll('.fSelBtn[aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));document.body.style.overflow='';fSelOpenKey=null}
-function pickFilmSel(key,v){FILM_SEL[key].set(v);closeFilmSel();syncFilmSels();render()}
+function pickFilmSel(key,v){if(key==='tag'){pickDim('tags',v);return}FILM_SEL[key].set(v);closeFilmSel();syncFilmSels();render()}
 function openFilmSel(key,btn){
  if(fSelOpenKey===key){closeFilmSel();return}
  closeFilmSel();fSelOpenKey=key;fSelOpenAt=Date.now();btn.setAttribute('aria-expanded','true');
- let c=FILM_SEL[key],cur=c.get(),mobile=innerWidth<=767;
+ let c=FILM_SEL[key],cur=key==='tag'?null:c.get(),mobile=innerWidth<=767;
  let bd=document.createElement('div');bd.id='fSelBackdrop';bd.onclick=()=>{if(Date.now()-fSelOpenAt>350)closeFilmSel()};
  if(!mobile){bd.style.background='transparent';bd.style.backdropFilter='none';bd.style.webkitBackdropFilter='none'}
  document.body.appendChild(bd);
  let pn=document.createElement('div');pn.id='fSelPanel';pn.setAttribute('role','listbox');pn.setAttribute('aria-label',c.title);
  let opts=(c.all!==null?[{v:'',label:c.all,cnt:null}]:[]).concat(FILM_OPTS[key]);
  let body=key==='tag'
-  ?`<div class="fSelTags">`+opts.map(o=>`<button type="button" class="fTagOpt${o.v===cur?' on':''}" role="option" aria-selected="${o.v===cur}" onclick="pickFilmSel('${key}',this.dataset.v)" data-v="${esc(o.v)}">${esc(o.label)}${o.cnt!=null?`<span class="cnt">${o.cnt}</span>`:''}</button>`).join('')+'</div>'
+  ?`<div class="fSelTags">`+opts.map(o=>{let st=o.v?relState('tags',o.v):(filters.tags.size?'':' on');return `<button type="button" class="fTagOpt${st==='on'?' on':st==='rel'?' rel':st==='dim'?' dim':''}" role="option" aria-selected="${o.v?filters.tags.has(o.v):!filters.tags.size}" onclick="pickDim('tags',this.dataset.v)" data-v="${esc(o.v)}">${esc(o.label)}${o.cnt!=null?`<span class="cnt">${o.cnt}</span>`:''}</button>`}).join('')+'</div>'
   :opts.map(o=>`<button type="button" class="fSelOpt${o.v===cur?' on':''}" role="option" aria-selected="${o.v===cur}" onclick="pickFilmSel('${key}',this.dataset.v)" data-v="${esc(o.v)}"><span>${esc(o.label)}</span><span style="display:inline-flex;align-items:center;gap:10px">${o.cnt!=null?`<span class="cnt">${o.cnt}</span>`:''}<span class="chk">${o.v===cur?'✓':''}</span></span></button>`).join('');
  pn.innerHTML=`<div class="fSelHead"><b>${c.title}</b><button type="button" class="fSelX" aria-label="關閉" onclick="closeFilmSel()">✕</button></div><div class="fSelBody">${body}</div>`;
  document.body.appendChild(pn);
@@ -1450,24 +1466,43 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fSelOpenKey)closeFi
 /* 手機網址列伸縮只改高度、會觸發 resize；只在寬度真的變（旋轉/視窗縮放）才關，否則點開就被關掉只閃一下 */
 addEventListener('resize',()=>{if(innerWidth!==fSelW){fSelW=innerWidth;if(fSelOpenKey)closeFilmSel()}});
 function paintGold(){document.querySelectorAll('.gold').forEach(e=>{e.style.setProperty('color','#000','important');e.style.setProperty('-webkit-text-fill-color','#000','important');e.style.setProperty('text-align','center','important')})}
-function syncChips(){document.querySelectorAll('.chip[data-k]').forEach(b=>b.classList.toggle('on',filters[b.dataset.k].has(b.dataset.v)));
+const DIMS=['rating','category','tags','status'];
+function matchExcept(t,except){return DIMS.every(d=>d===except||!filters[d].size||(d==='tags'?[...filters.tags].every(x=>t.tags.includes(x)):filters[d].has(t[d])))}
+function relState(dim,val){
+ if(filters[dim].has(val))return 'on';
+ if(!DIMS.some(d=>filters[d].size))return '';
+ if(dim==='tags')return T.some(t=>matchExcept(t,'tags')&&[...filters.tags,val].every(x=>t.tags.includes(x)))?'rel':'dim';
+ if(!DIMS.some(d=>d!==dim&&filters[d].size))return '';
+ return T.some(t=>matchExcept(t,dim)&&t[dim]===val)?'rel':'dim'}
+function pickDim(dim,val){
+ if(!val)filters[dim].clear();
+ else if(filters[dim].has(val))filters[dim].delete(val);
+ else{let compat=dim==='tags'
+   ?T.some(t=>matchExcept(t,'tags')&&[...filters.tags,val].every(x=>t.tags.includes(x)))
+   :T.some(t=>matchExcept(t,dim)&&t[dim]===val);
+  if(compat)filters[dim].add(val);
+  else{DIMS.forEach(d=>filters[d].clear());filters[dim].add(val)}}
+ syncChips();syncFilmSels();render();
+ if(fSelOpenKey==='tag')document.querySelectorAll('#fSelPanel .fTagOpt').forEach(b=>{let st=b.dataset.v?relState('tags',b.dataset.v):(filters.tags.size?'':'on');
+  b.classList.toggle('on',st==='on');b.classList.toggle('rel',st==='rel');b.classList.toggle('dim',st==='dim');
+  b.setAttribute('aria-selected',b.dataset.v?filters.tags.has(b.dataset.v):!filters.tags.size)})}
+function syncChips(){document.querySelectorAll('.chip[data-k]').forEach(b=>{let st=relState(b.dataset.k,b.dataset.v);
+  b.classList.toggle('on',st==='on');b.classList.toggle('rel',st==='rel');b.classList.toggle('dim',st==='dim')});
  document.querySelectorAll('.chip[data-all]').forEach(b=>b.classList.toggle('on',filters[b.dataset.all].size===0));paintGold()}
 const rank={SSS:7,SS:6,S:5,'A+':4,A:3,B:2,'C':1,'':0};
 function dateKey(v){let m=String(v||'').match(/(\d{4})(?:[/-](\d{1,2}))?(?:[/-](\d{1,2}))?/);return m?+m[1]*10000+(+m[2]||0)*100+(+m[3]||0):0}
 function filtered(){let q=$('#q').value.toLowerCase();
- return T.filter(t=>(!filters.rating.size||filters.rating.has(t.rating))&&(!filters.category.size||filters.category.has(t.category))&&(!filters.status.size||filters.status.has(t.status))&&(!tagFilter||t.tags.includes(tagFilter))&&(!yearFilter||(t.premiere||'').startsWith(yearFilter))&&(!platformFilter||t.platforms.includes(platformFilter))&&(!q||JSON.stringify(t).toLowerCase().includes(q)))}
+ return T.filter(t=>(!filters.rating.size||filters.rating.has(t.rating))&&(!filters.category.size||filters.category.has(t.category))&&(!filters.status.size||filters.status.has(t.status))&&(!filters.tags.size||[...filters.tags].every(x=>t.tags.includes(x)))&&(!yearFilter||(t.premiere||'').startsWith(yearFilter))&&(!platformFilter||t.platforms.includes(platformFilter))&&(!q||JSON.stringify(t).toLowerCase().includes(q)))}
 function render(){let list=filtered(),s=sortMode;
  list.sort((a,b)=>(s==='rating'?rank[b.rating]-rank[a.rating]:s==='imdb'?(b.imdbRating||0)-(a.imdbRating||0):s==='premiere'?dateKey(b.premiere)-dateKey(a.premiere):dateKey(b.finishDate)-dateKey(a.finishDate))||dateKey(b.finishDate)-dateKey(a.finishDate));
  $('#resultCount').textContent=list.length===T.length?`共 ${T.length} 部`:`共 ${list.length} 部（全部 ${T.length} 部）`;
- let act=[];Object.entries(filters).forEach(([k,set])=>set.forEach(v=>act.push(`<button class="chip on" onclick="removeFilter('${k}','${esc(v)}')">${esc(v)} ✕</button>`)));
- if(tagFilter)act.push(`<button class="chip on" onclick="removeTag()">${esc(tagFilter)} ✕</button>`);
+ let act=[];Object.entries(filters).forEach(([k,set])=>set.forEach(v=>act.push(`<button class="chip on" onclick="removeFilter('${k}','${esc(v)}')">${k==='tags'?'#':''}${esc(v)} ✕</button>`)));
  if(yearFilter)act.push(`<button class="chip on" onclick="yearFilter='';syncFilmSels();render()">${esc(yearFilter)} ✕</button>`);
  if(platformFilter)act.push(`<button class="chip on" onclick="platformFilter='';syncFilmSels();render()">${esc(platformFilter)} ✕</button>`);
  $('#activeChips').innerHTML=act.join('')+(act.length?'<button class="chip" onclick="clearFilters()">清除全部篩選</button>':'');
  $('#grid').innerHTML=list.map(card).join('')||'<p>沒有符合的作品</p>';paintGold()}
-function removeFilter(k,v){filters[k].delete(v);syncChips();render()}
-function removeTag(){tagFilter='';syncFilmSels();render()}
-function clearFilters(){Object.values(filters).forEach(s=>s.clear());tagFilter='';yearFilter='';platformFilter='';$('#q').value='';syncChips();syncFilmSels();render()}
+function removeFilter(k,v){filters[k].delete(v);syncChips();syncFilmSels();render()}
+function clearFilters(){Object.values(filters).forEach(s=>s.clear());yearFilter='';platformFilter='';$('#q').value='';syncChips();syncFilmSels();render()}
 function card(t){let date=t.finishDate||'不可考';
  return `<article class="card${t.rating==='SSS'?' sssCard':t.rating==='SS'?' ssCard':''}" onclick="openDetail(${t.id})"><div class="poster"><img loading="lazy" src="${t.coverThumb}" alt="${esc(t.title)}">
  ${t.rating?`<span class="badge rate ${t.rating==='SSS'?'b-sss':t.rating==='SS'?'b-ss':t.rating==='S'?'b-s':t.rating.startsWith('A')?'b-a':'b-other'}">${esc(t.rating)}</span>`:''}<span class="badge imdb">IMDb ${t.imdbRating??'—'}</span>
