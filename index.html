@@ -637,6 +637,9 @@ body.light .fSelOpt.on{background:rgba(184,134,11,.13);border-color:rgba(184,134
 body.light .fTagOpt{background:rgba(184,134,11,.08);border-color:rgba(184,134,11,.28);color:#7a5806}
 body.light .fTagOpt.on{background:rgba(184,134,11,.16);border-color:#b8860b;color:#5f4504}
 @media(min-width:768px){.fSelBody{max-height:360px}}
+/* PC 標籤全列膠囊、不用選單；手機維持選單抽屜 */
+.tagPills{display:none}
+@media(min-width:1024px){#tagSelBtn{display:none}.tagPills{display:contents}.tagPills .cnt{font-size:11.5px;opacity:.55;margin-left:5px;font-variant-numeric:tabular-nums}}
 @media(max-width:767px){
  #tagSelBtn{min-width:0}
  #fSelPanel{left:0!important;right:0;bottom:0;top:auto!important;width:100%!important;max-height:70vh;border-radius:18px 18px 0 0;border-bottom:none;animation:fSheetIn .22s ease both}
@@ -1397,7 +1400,7 @@ function init(){
   html+=`<div class="frow${k==='status'?' statusRow':''}"><span class="flabel">${label}</span><button class="chip on" data-all="${k}">${allLabel}</button>`+keys.map(v=>`<button class="chip" data-k="${k}" data-v="${esc(v)}">${esc(v)}</button>`).join('')+'</div>';
   if(k==='category'){let tc=counts('tags');
    FILM_OPTS.tag=Object.keys(tc).sort((a,b)=>tc[b]-tc[a]).map(v=>({v,label:'#'+v,cnt:tc[v]}));
-   html+=`<div class="frow"><span class="flabel">標籤</span><button type="button" class="fSelBtn" id="tagSelBtn" aria-haspopup="listbox" aria-expanded="false" onclick="openFilmSel('tag',this)"><span class="fSelVal">全部標籤</span><span class="fSelChev">▾</span></button></div>`}
+   html+=`<div class="frow"><span class="flabel">標籤</span><button type="button" class="fSelBtn" id="tagSelBtn" aria-haspopup="listbox" aria-expanded="false" onclick="openFilmSel('tag',this)"><span class="fSelVal">全部標籤</span><span class="fSelChev">▾</span></button><span class="tagPills"><button type="button" class="chip tagChip on" data-v="" onclick="pickFilmSel('tag','')">全部標籤</button>`+FILM_OPTS.tag.map(o=>`<button type="button" class="chip tagChip" data-v="${esc(o.v)}" onclick="pickFilmSel('tag',this.dataset.v)">#${esc(o.v)}<span class="cnt">${o.cnt}</span></button>`).join('')+'</span></div>'}
  });
  html+='<div class="frow selectRow">'+[['year','年份'],['platform','平台'],['sort','排序・看完新到舊']].map(([k,l])=>`<button type="button" class="fSelBtn" id="${k}SelBtn" aria-label="${l}" aria-haspopup="listbox" aria-expanded="false" onclick="openFilmSel('${k}',this)"><span class="fSelVal">${l}</span><span class="fSelChev">▾</span></button>`).join('')+'</div>';
  $('#filterRows').innerHTML=html;
@@ -1417,7 +1420,7 @@ const FILM_SEL={tag:{title:'選擇標籤',all:'全部標籤',get:()=>tagFilter,s
  platform:{title:'選擇平台',all:'全部平台',get:()=>platformFilter,set:v=>platformFilter=v,btn:()=>$('#platformSelBtn'),disp:v=>v||'平台'},
  sort:{title:'選擇排序',all:null,get:()=>sortMode,set:v=>sortMode=v,btn:()=>$('#sortSelBtn'),disp:v=>(FILM_OPTS.sort.find(o=>o.v===v)||{}).label||'排序'}};
 let fSelOpenKey=null,fSelOpenAt=0,fSelW=innerWidth;
-function syncFilmSels(){Object.values(FILM_SEL).forEach(c=>{let b=c.btn();if(!b)return;let v=c.get();b.querySelector('.fSelVal').textContent=c.disp(v);b.classList.toggle('hasVal',!!v&&v!=='finish')})}
+function syncFilmSels(){Object.values(FILM_SEL).forEach(c=>{let b=c.btn();if(!b)return;let v=c.get();b.querySelector('.fSelVal').textContent=c.disp(v);b.classList.toggle('hasVal',!!v&&v!=='finish')});document.querySelectorAll('.tagChip').forEach(b=>b.classList.toggle('on',b.dataset.v===tagFilter))}
 function closeFilmSel(){let bd=$('#fSelBackdrop'),pn=$('#fSelPanel');if(bd)bd.remove();if(pn)pn.remove();document.querySelectorAll('.fSelBtn[aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));document.body.style.overflow='';fSelOpenKey=null}
 function pickFilmSel(key,v){FILM_SEL[key].set(v);closeFilmSel();syncFilmSels();render()}
 function openFilmSel(key,btn){
