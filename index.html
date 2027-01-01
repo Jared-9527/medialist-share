@@ -1097,7 +1097,7 @@ body:not(.atHome) .homeBg .homeRow{animation-play-state:paused}
 .homeRow.rev{animation-direction:reverse}
 .homeRowSet{display:flex;gap:14px;padding-right:14px}
 .homeRow img{width:150px;aspect-ratio:2/3;object-fit:cover;border-radius:6px;flex:none;background:#1a1a1a;opacity:0;transition:opacity .6s ease}
-@keyframes homeFlow{from{transform:translate3d(0,0,0)}to{transform:translate3d(-33.3333%,0,0)}}
+@keyframes homeFlow{from{transform:translate3d(0,0,0)}to{transform:translate3d(-25%,0,0)}}
 .homeVeil{position:fixed;inset:0;z-index:1;pointer-events:none;display:none;background:radial-gradient(ellipse 78% 68% at 50% 42%,rgba(11,12,14,.38),rgba(11,12,14,.68) 82%),linear-gradient(180deg,rgba(11,12,14,.42),rgba(11,12,14,.16) 40%,rgba(11,12,14,.58))}
 body.atHome .homeVeil{display:block}
 .doorCta .doorArrow{display:inline-block;transition:transform .18s ease}
@@ -1573,7 +1573,8 @@ function buildHomeWall(forceRedraw){
  const pitch=mobile?114:164; /* 海報寬＋間距：手機 102+12／PC 150+14 */
  /* 每排專屬張數：至少 11 張，且單組寬度須蓋滿傾斜後的可視跨度（寬×cos12°＋高×sin12°），超寬螢幕自動加張 */
  const span=innerWidth*0.978+innerHeight*0.208;
- const perRow=Math.max(11,Math.ceil(span/pitch));
+ /* 單組須嚴格大於斜牆可視覆蓋寬度並加 3 張緩衝；上限全庫/8 維持跨排互斥 */
+ const perRow=Math.min(Math.floor(homeWallLibrary().length/8),Math.max(11,Math.ceil(span/pitch)+3));
  const sig=(mobile?'m':'p')+':'+perRow;
  if(forceRedraw||!homeWallDeck){
   /* 每次進入口全庫重新洗牌，依序發牌給 8 排：跨排 100% 互斥 */
@@ -1590,7 +1591,7 @@ function buildHomeWall(forceRedraw){
  for(let r=0;r<8;r++){
   const set=deck.slice(r*perRow,(r+1)*perRow);
   const imgs=set.map(p=>`<img src="${esc(p.wall)}" data-orig="${esc(p.orig)}" alt="" draggable="false" decoding="async" fetchpriority="low" onload="this.style.opacity=1" onerror="if(this.dataset.orig&&this.src.indexOf(this.dataset.orig)<0){this.src=this.dataset.orig}else{this.style.visibility='hidden'}">`).join('');
-  html+=`<div class="homeRow${r%2?' rev':''}" style="animation-duration:${(setW/speeds[r]).toFixed(1)}s"><div class="homeRowSet">${imgs}</div><div class="homeRowSet" aria-hidden="true">${imgs}</div><div class="homeRowSet" aria-hidden="true">${imgs}</div></div>`;
+  html+=`<div class="homeRow${r%2?' rev':''}" style="animation-duration:${(setW/speeds[r]).toFixed(1)}s"><div class="homeRowSet">${imgs}</div><div class="homeRowSet" aria-hidden="true">${imgs}</div><div class="homeRowSet" aria-hidden="true">${imgs}</div><div class="homeRowSet" aria-hidden="true">${imgs}</div></div>`;
  }
  $('#homeWall').innerHTML=html;homeWallSig=sig;
 }
