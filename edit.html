@@ -41,6 +41,9 @@ main{max-width:1180px;margin:0 auto;padding:14px 16px 90px}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;border:1px solid #3A332C;background:transparent;color:var(--muted);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:13.5px;min-height:36px}
 .chip.on{background:var(--gold);border-color:var(--gold);color:#171310;font-weight:700}
+.tagRow{display:flex;gap:8px;padding:10px 2px 2px;align-items:flex-start}
+.tagRow .tagList{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0}
+.tagRow .cnt{opacity:.55;font-size:11.5px;margin-left:5px}
 #count{font-size:13px;color:var(--dim);padding:8px 2px 0}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 12px;margin-top:10px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(5,1fr)}}
@@ -153,6 +156,7 @@ body{min-height:100vh;min-height:100dvh}
     <div class="chips" id="ratingChips"></div>
     <div class="chips" id="statusChips"></div>
     <div class="chips" id="catChips"></div>
+    <div class="tagRow" id="tagChips"></div>
     <div id="count"></div>
   </div>
   <div class="grid" id="grid"></div>
@@ -204,7 +208,7 @@ const EDITABLE=["title","rating","status","review","notes","finishDate","premier
 const FIELD_ZH={title:"片名",rating:"評分",status:"狀態",review:"簡評",notes:"心得",finishDate:"看完日期",premiere:"首映日期",category:"類別",season:"季別",episodes:"集數",episodeMinutes:"單集分鐘",tags:"標籤",platforms:"平台",actors:"演員"};
 
 let records=[], baseline=new Map(), edits=new Map(); // id -> {field:value}
-let fRating="", fStatus="", fCat="", query="";
+let fRating="", fStatus="", fCat="", fTag="", query="";
 let curId=null, saving=false;
 let newIds=new Set(); // 尚未存檔的新增作品 id
 
@@ -274,6 +278,16 @@ function buildChips(){
   chipRow($("statusChips"),[""].concat(STATUSES),fStatus,v=>{fStatus=v;buildChips();render();},v=>v===""?"全部狀態":v);
   const cats=[""].concat([...new Set(records.map(r=>r.category).filter(Boolean))]);
   chipRow($("catChips"),cats,fCat,v=>{fCat=v;buildChips();render();},v=>v===""?"全部類別":v);
+  const tc={};records.forEach(r=>(r.tags||[]).forEach(t=>{if(t)tc[t]=(tc[t]||0)+1}));
+  const tags=Object.keys(tc).sort((a,b)=>tc[b]-tc[a]);
+  const row=$("tagChips");row.innerHTML="";
+  const all=document.createElement("button");all.className="chip"+(fTag===""?" on":"");all.textContent="全部標籤";
+  all.onclick=()=>{fTag="";buildChips();render();};row.appendChild(all);
+  const list=document.createElement("div");list.className="tagList";
+  tags.forEach(t=>{const b=document.createElement("button");b.className="chip"+(t===fTag?" on":"");
+    b.innerHTML="#"+esc(t)+'<span class="cnt">'+tc[t]+"</span>";
+    b.onclick=()=>{fTag=t;buildChips();render();};list.appendChild(b);});
+  row.appendChild(list);
 }
 function finishKey(r){
   const m=String(r.finishDate||"").match(/^(\d{4})(?:\/(\d{1,2}))?(?:\/(\d{1,2}))?/);
@@ -283,7 +297,7 @@ function finishKey(r){
 function filtered(){
   const q=query.trim().toLowerCase();
   return records.slice().sort((a,b)=>finishKey(b)-finishKey(a)||b.id-a.id).filter(r=>
-    (!fRating||r.rating===fRating)&&(!fStatus||r.status===fStatus)&&(!fCat||r.category===fCat)&&
+    (!fRating||r.rating===fRating)&&(!fStatus||r.status===fStatus)&&(!fCat||r.category===fCat)&&(!fTag||(r.tags||[]).includes(fTag))&&
     (!q||(r.title+" "+(r.actors||[]).join(" ")+" "+(r.tags||[]).join(" ")+" "+r.category).toLowerCase().includes(q)));
 }
 function render(){
@@ -562,7 +576,7 @@ $("addBtn").onclick=()=>{
   records.unshift(r);
   baseline.set(r.id,JSON.parse(JSON.stringify(r)));
   newIds.add(r.id);edits.set(r.id,{});
-  fRating="";fStatus="";fCat="";query="";$("search").value="";
+  fRating="";fStatus="";fCat="";fTag="";query="";$("search").value="";
   buildChips();render();updateSaveState();persistDraft();
   openEditor(r.id);
   setTimeout(()=>$("title").focus(),60);
